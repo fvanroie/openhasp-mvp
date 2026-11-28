@@ -1,0 +1,9 @@
+# Name,     Type, SubType, Offset, Size, Flags
+# stage two bootloader,    4K,  28K, 
+# partition table sytem,   32K,  4K,
+otadata,    data, ota,     36K,  8K,
+nvs,        data, nvs,     44K,  20K,
+ota_0,      app,  ota_0,   64K, 2752K,
+ota_1,      app,  ota_1,   2816K, 2752K,
+storage, data, littlefs,   5568K, 27200K,
+# end of partition table, 32768K = 32 MB
