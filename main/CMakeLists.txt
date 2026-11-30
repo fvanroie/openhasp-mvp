@@ -2,10 +2,12 @@ idf_component_register(
     SRCS
         "mouse_cursor_icon.c"
         "main.cpp"
-        "board_lvgl.c"
+        "board_lvgl.cpp"
     INCLUDE_DIRS "."
     REQUIRES
+        ft_override
         gen_bmgr_codes
+        Hasp
         hasp_fs
         hasp_ftp
         hasp_http

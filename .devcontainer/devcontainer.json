@@ -3,12 +3,12 @@
 	"build": {
 		"dockerfile": "Dockerfile",
 		"args": {
-            "DOCKER_TAG": "latest"
-        }
+			"DOCKER_TAG": "latest"
+		}
 	},
 	"containerEnv": {
-        "IDF_EXTRA_ACTIONS_PATH": "/workspaces/sample_project/managed_components/espressif__esp_board_manager"
-    },
+		"IDF_EXTRA_ACTIONS_PATH": "${containerWorkspaceFolder}/managed_components/espressif__esp_board_manager;${containerWorkspaceFolder}/tools"
+	},
 	"customizations": {
 		"vscode": {
 			"settings": {

@@ -24,6 +24,7 @@ dependencies:
 # 3rd Party Libraries
   bblanchon/arduinojson: ^7.4.3
   cezap/simple_ftp_server: ^1.0.0
+  joltwallet/littlefs: "^1.14.8"
   lvgl/lvgl: 9.6.0
 # Manufacturer Board Configs
   espressif/esp_boards:
