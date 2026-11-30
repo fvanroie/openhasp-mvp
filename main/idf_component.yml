@@ -2,7 +2,7 @@
 dependencies:
   ## Required IDF version
   idf:
-    version: '>=6.0'
+    version: ">=6.1.0"
   # # Put list of dependencies here
   # # For components maintained by Espressif:
   # component: "~1.0.0"
@@ -14,12 +14,31 @@ dependencies:
   #   # `public` flag doesn't have an effect dependencies of the `main` component.
   #   # All dependencies of `main` are public by default.
   #   public: true
-  bblanchon/arduinojson: ^7.4.3
-  espressif/esp_lcd_touch: '*'
-  cezap/simple_ftp_server: ^1.0.0
-  espressif/esp_board_manager:
-    version: ^0.7.5
-    require: public
   espressif/button: ==4.2.1
+  espressif/esp_board_manager:
+    version: ^0.7.3
+    require: public
+  espressif/esp_lcd_touch: '*'
   espressif/esp_lvgl_adapter: "^0.7.4"
+  espressif/freetype: '*'
+# 3rd Party Libraries
+  bblanchon/arduinojson: ^7.4.3
+  cezap/simple_ftp_server: ^1.0.0
   lvgl/lvgl: 9.6.0
+# Manufacturer Board Configs
+  espressif/esp_boards:
+    version: ~0.6.0
+    rules:
+      - if: "$BSP_VENDOR == espressif"
+  espressif/m5stack_boards:
+    version: ~0.6.0
+    rules:
+      - if: "$BSP_VENDOR == m5stack"
+  guition/guition_boards:
+    version: ">=0.2.4"
+    rules:
+      - if: "$BSP_VENDOR == guition"
+  waveshare/waveshare_boards:
+    version: ">=0.3.3"
+    rules:
+      - if: "$BSP_VENDOR == waveshare"

@@ -1,7 +1,10 @@
 # ============================================================
-# ESP32-S2
+# ESP32-S2 common defaults
 # ============================================================
 
+CONFIG_OPENHASP_LVGL_BUFFER_SIZE=16384
+
+# LVGL software rendering, uses CONFIG_LV_DRAW_THREAD_STACK_SIZE
 CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=1
 
 # CONFIG_SPIRAM_XIP_FROM_PSRAM=y

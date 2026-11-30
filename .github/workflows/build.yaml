@@ -85,7 +85,7 @@ jobs:
         run: |
           source "$IDF_PATH/export.sh"
           python -m pip install -r requirements.txt
-
+         
       - name: Board Manager
         run: |
           source "$IDF_PATH/export.sh"
@@ -103,6 +103,7 @@ jobs:
       - name: Build
         run: |
           source "$IDF_PATH/export.sh"
+          echo "Running: idf.py --preset ${{ matrix.preset }} build"
           idf.py --preset "${{ matrix.preset }}" build
 
       - name: Merge firmware

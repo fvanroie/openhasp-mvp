@@ -1,22 +1,11 @@
 menu "openHASP Board Configuration"
 
-config BOARD_LVGL_USE_DSI
-    bool "Use DSI LCD support"
-    default n
+config OPENHASP_LVGL_BUFFER_SIZE
+    int "Total LVGL draw buffer size (bytes)"
+    default 32768 if IDF_TARGET_ESP32 || IDF_TARGET_ESP32S3 || IDF_TARGET_ESP32S31 || IDF_TARGET_ESP32P4
+    default 16384
     help
-        Enable LVGL support for DSI LCD panels.
-
-config BOARD_LVGL_USE_RGB
-    bool "Use RGB LCD support"
-    default n
-    help
-        Enable LVGL support for RGB LCD panels.
-
-config BOARD_LVGL_USE_RGB_3WIRE_SPI
-    bool "Use RGB+3-wire SPI LCD support"
-    default n
-    help
-        Enable LVGL support for LCD panels using an RGB pixel bus
-        with a 3-wire SPI command/initialization interface.
+        Total internal SRAM budget (in bytes) for LVGL draw buffers per display.
+        Halved per buffer when double_buffer is enabled for slow SPI panels.
 
 endmenu

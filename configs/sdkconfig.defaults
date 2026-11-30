@@ -1,4 +1,13 @@
 # ============================================================
+# Universal defaults
+# ============================================================
+
+# CONFIG_LOG_DEFAULT_LEVEL_DEBUG=y
+# CONFIG_LOG_DEFAULT_LEVEL=4
+# CONFIG_LOG_MAXIMUM_LEVEL_DEBUG=y
+# CONFIG_LOG_MAXIMUM_LEVEL=4
+
+# ============================================================
 # LVGL
 # ============================================================
 
@@ -14,17 +23,37 @@ CONFIG_LV_DEF_REFR_PERIOD=33
 
 CONFIG_LV_OBJ_STYLE_CACHE=y
 
+CONFIG_LV_USE_OBJ_NAME=y
+CONFIG_LV_USE_OBJ_PROPERTY=y
+CONFIG_LV_USE_OBJ_PROPERTY_NAME=y
+CONFIG_LV_USE_EXT_DATA=y
+
 CONFIG_LV_USE_LOG=y
 CONFIG_LV_LOG_LEVEL=LV_LOG_LEVEL_INFO
 CONFIG_LV_LOG_PRINTF=n
 
-CONFIG_LV_USE_FREETYPE=y
+# CONFIG_LV_USE_FS_POSIX=n
+
+# ============================================================
+# LVGL Fonts
+# ============================================================
+CONFIG_LV_USE_TINY_TTF=y
+CONFIG_LV_TINY_TTF_FILE_SUPPORT=y
+CONFIG_LV_USE_FREETYPE=n
+# Don't use LV_FS for FreeType
+CONFIG_LV_FREETYPE_USE_LVGL_PORT=n
+# 32768 PER DRAW UNIT recommended for FreeType:
 CONFIG_LV_DRAW_THREAD_STACK_SIZE=32768
 
+# ============================================================
+# LVGL Images
+# ============================================================
+CONFIG_LV_USE_BMP=y
 CONFIG_LV_USE_SVG=y
 
 # Don't compile LVGL example applications
 CONFIG_LV_BUILD_EXAMPLES=n
+CONFIG_LV_BUILD_DEMOS=n
 
 # Performance
 CONFIG_COMPILER_OPTIMIZATION_PERF=y
@@ -36,11 +65,10 @@ CONFIG_LV_USE_OBSERVER=y
 # ============================================================
 # LVGL Adapter
 # ============================================================
-
 # CONFIG_ESP_LVGL_ADAPTER_ENABLE_FPS_STATS=y
 CONFIG_ESP_LVGL_ADAPTER_ENABLE_FS=y
 CONFIG_ESP_LVGL_ADAPTER_ENABLE_DECODER=y
-CONFIG_ESP_LVGL_ADAPTER_ENABLE_FREETYPE=y
+CONFIG_ESP_LVGL_ADAPTER_ENABLE_FREETYPE=n
 CONFIG_ESP_LVGL_ADAPTER_FREETYPE_MINIMAL_BUILD=y
 CONFIG_ESP_LVGL_ADAPTER_FREETYPE_SMALL_RENDER_POOL=y
 
@@ -63,3 +91,10 @@ CONFIG_LWIP_SNTP_UPDATE_DELAY=3600000
 
 # Skip the random 1-5 min startup delay so the clock is valid quickly
 # CONFIG_LWIP_SNTP_STARTUP_DELAY is not set
+
+# ============================================================
+# Bootloader
+# ============================================================
+
+CONFIG_BOOTLOADER_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y

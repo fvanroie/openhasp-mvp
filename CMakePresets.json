@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "configurePresets": [
     {
       "name": "esp32-8048s043c",
@@ -8,11 +8,21 @@
       "cacheVariables": {
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "build/sdkconfig.esp32-8048s043c",
-        "SDKCONFIG_DEFAULTS": "esp/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;esp/sdkconfig.defaults.esp32s3;esp/partitions/sdkconfig.defaults.16mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
       },
       "environment": {
+        "BSP_VENDOR": "cyd",
         "BSP_BOARD": "esp32_8048s0xx",
         "BSP_AMEND": "esp32_8048s043c"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
       }
     },
     {
@@ -22,11 +32,21 @@
       "cacheVariables": {
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "build/sdkconfig.esp32-8048s050c",
-        "SDKCONFIG_DEFAULTS": "esp/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;esp/sdkconfig.defaults.esp32s3;esp/partitions/sdkconfig.defaults.16mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
       },
       "environment": {
+        "BSP_VENDOR": "cyd",
         "BSP_BOARD": "esp32_8048s0xx",
         "BSP_AMEND": "esp32_8048s050c"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
       }
     },
     {
@@ -36,57 +56,118 @@
       "cacheVariables": {
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "build/sdkconfig.esp32-8048s070c",
-        "SDKCONFIG_DEFAULTS": "esp/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;esp/sdkconfig.defaults.esp32s3;esp/partitions/sdkconfig.defaults.16mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
       },
       "environment": {
+        "BSP_VENDOR": "cyd",
         "BSP_BOARD": "esp32_8048s0xx",
         "BSP_AMEND": "esp32_8048s070c"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
       }
     },
-
+    {
+      "name": "advanced-p4-10p1",
+      "displayName": "Elecrow Advanced P4 10p1 - 16MB",
+      "binaryDir": "build/advanced-p4-10p1",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.advanced-p4-10p1",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "advanced_p4_10p1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    },
     {
       "name": "advanced-s3-8048c043",
-      "displayName": "Elecrow Advances S3 8048C043 - 16MB",
+      "displayName": "Elecrow Advanced S3 8048C043 - 16MB",
       "binaryDir": "build/advanced-s3-8048c043",
       "cacheVariables": {
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "build/sdkconfig.advanced-s3-8048c043",
-        "SDKCONFIG_DEFAULTS": "esp/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;esp/sdkconfig.defaults.esp32s3;esp/partitions/sdkconfig.defaults.16mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
       },
       "environment": {
+        "BSP_VENDOR": "elecrow",
         "BSP_BOARD": "advanced_s3_8048cxxx",
         "BSP_AMEND": "advanced_s3_8048c043"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
       }
     },
     {
       "name": "advanced-s3-8048c050",
-      "displayName": "Elecrow Advances S3 8048C050 - 16MB",
+      "displayName": "Elecrow Advanced S3 8048C050 - 16MB",
       "binaryDir": "build/advanced-s3-8048c050",
       "cacheVariables": {
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "build/sdkconfig.advanced-s3-8048c050",
-        "SDKCONFIG_DEFAULTS": "esp/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;esp/sdkconfig.defaults.esp32s3;esp/partitions/sdkconfig.defaults.16mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
       },
       "environment": {
+        "BSP_VENDOR": "elecrow",
         "BSP_BOARD": "advanced_s3_8048cxxx",
         "BSP_AMEND": "advanced_s3_8048c050"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
       }
     },
     {
       "name": "advanced-s3-8048c070",
-      "displayName": "Elecrow Advances S3 8048C070 - 16MB",
+      "displayName": "Elecrow Advanced S3 8048C070 - 16MB",
       "binaryDir": "build/advanced-s3-8048c070",
       "cacheVariables": {
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "build/sdkconfig.advanced-s3-8048c070",
-        "SDKCONFIG_DEFAULTS": "esp/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;esp/sdkconfig.defaults.esp32s3;esp/partitions/sdkconfig.defaults.16mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
       },
       "environment": {
+        "BSP_VENDOR": "elecrow",
         "BSP_BOARD": "advanced_s3_8048cxxx",
         "BSP_AMEND": "advanced_s3_8048c070"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
       }
     },
-
     {
       "name": "makerfabs-s3-tft-40-rgb",
       "displayName": "Makerfabs ESP32-S3 Parallel TFT With Touch 4.0 - 16MB",
@@ -94,13 +175,166 @@
       "cacheVariables": {
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "build/sdkconfig.makerfabs-s3-tft-40-rgb",
-        "SDKCONFIG_DEFAULTS": "esp/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;esp/sdkconfig.defaults.esp32s3;esp/partitions/sdkconfig.defaults.16mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
       },
       "environment": {
+        "BSP_VENDOR": "makerfabs",
         "BSP_BOARD": "makerfabs_s3_tft_40_rgb"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
       }
     },
-
+    {
+      "name": "esp32_s3_touch_lcd_043",
+      "displayName": "Waveshare ESP32-S3 4.3\" Touch LCD - 16MB",
+      "binaryDir": "build/esp32_s3_touch_lcd_043",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32_s3_touch_lcd_043",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_lcd",
+        "BSP_AMEND": "043"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    },
+    {
+      "name": "esp32_s3_touch_lcd_043b",
+      "displayName": "Waveshare ESP32-S3 4.3\" Touch LCD Type B - 16MB",
+      "binaryDir": "build/esp32_s3_touch_lcd_043b",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32_s3_touch_lcd_043b",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_lcd",
+        "BSP_AMEND": "043b"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    },
+    {
+      "name": "esp32_s3_touch_lcd_050",
+      "displayName": "Waveshare ESP32-S3 5\" Touch LCD - 16MB",
+      "binaryDir": "build/esp32_s3_touch_lcd_050",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32_s3_touch_lcd_050",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_lcd",
+        "BSP_AMEND": "050"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    },
+    {
+      "name": "esp32_s3_touch_lcd_050b",
+      "displayName": "Waveshare ESP32-S3 5\" Touch LCD Type B - 16MB",
+      "binaryDir": "build/esp32_s3_touch_lcd_050b",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32_s3_touch_lcd_050b",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_lcd",
+        "BSP_AMEND": "050b"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    },
+    {
+      "name": "esp32_s3_touch_lcd_070",
+      "displayName": "Waveshare ESP32-S3 7\" Touch LCD - 16MB",
+      "binaryDir": "build/esp32_s3_touch_lcd_070",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32_s3_touch_lcd_070",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_lcd",
+        "BSP_AMEND": "070"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    },
+    {
+      "name": "esp32_s3_touch_lcd_070b",
+      "displayName": "Waveshare ESP32-S3 7\" Touch LCD Type B - 16MB",
+      "binaryDir": "build/esp32_s3_touch_lcd_070b",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32_s3_touch_lcd_070b",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_lcd",
+        "BSP_AMEND": "070b"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    },
     {
       "name": "wt32-sc01-plus-8mb",
       "displayName": "WT32-SC01 Plus - 8MB",
@@ -108,10 +342,20 @@
       "cacheVariables": {
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "build/sdkconfig.wt32-sc01-plus-8mb",
-        "SDKCONFIG_DEFAULTS": "esp/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;esp/sdkconfig.defaults.esp32s3;esp/partitions/sdkconfig.defaults.8mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.8mb"
       },
       "environment": {
+        "BSP_VENDOR": "wirelesstag",
         "BSP_BOARD": "wt32_sc01_plus"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
       }
     },
     {
@@ -121,10 +365,20 @@
       "cacheVariables": {
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "build/sdkconfig.wt32-sc01-plus-16mb",
-        "SDKCONFIG_DEFAULTS": "esp/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;esp/sdkconfig.defaults.esp32s3;esp/partitions/sdkconfig.defaults.16mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
       },
       "environment": {
+        "BSP_VENDOR": "wirelesstag",
         "BSP_BOARD": "wt32_sc01_plus"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainer": "openHASP",
+          "testers": [],
+          "support": "maintained"
+        }
       }
     }
   ]
