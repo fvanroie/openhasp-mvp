@@ -1,0 +1,56 @@
+# ============================================================
+# ESP32-P4 Chip Revision 1
+# ============================================================
+
+# NOTE! Support of ESP32-P4 rev. <3.0 and >=3.0 is mutually exclusive
+
+#
+# Read the help text of the option below for explanation
+#
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+CONFIG_ESP32P4_REV_MIN_0=y
+# default:
+# CONFIG_ESP32P4_REV_MIN_1 is not set
+# default:
+# CONFIG_ESP32P4_REV_MIN_100 is not set
+# default:
+CONFIG_ESP32P4_REV_MIN_FULL=0
+# default:
+CONFIG_ESP_REV_MIN_FULL=0
+
+#
+# Maximum Supported ESP32-P4 Revision (Rev v1.99)
+#
+# default:
+CONFIG_ESP32P4_REV_MAX_FULL=199
+# default:
+CONFIG_ESP_REV_MAX_FULL=199
+# default:
+CONFIG_ESP_EFUSE_BLOCK_REV_MIN_FULL=0
+# default:
+CONFIG_ESP_EFUSE_BLOCK_REV_MAX_FULL=199
+
+# ============================================================
+# ESP32-P4 common defaults
+# ============================================================
+
+CONFIG_OPENHASP_LVGL_BUFFER_SIZE=40960
+
+# LVGL software rendering, uses twice CONFIG_LV_DRAW_THREAD_STACK_SIZE
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
+
+CONFIG_CACHE_L2_CACHE_256KB=y
+CONFIG_CACHE_L2_CACHE_LINE_128B=y
+
+# Use P4 Hardware Pixel-Processing Accelerator (PPA)
+CONFIG_LV_USE_PPA=y
+CONFIG_LV_DRAW_BUF_ALIGN=128
+
+# Redirect native Wi-Fi calls to hosted co-processor driver
+CONFIG_ESP_WIFI_REMOTE_ENABLED=y
+CONFIG_ESP_WIFI_REMOTE_TYPE_HOSTED=y
+
+# Disables native radio initialization attempts on P4
+# CONFIG_ESP_WIFI_ENABLED is not set
+
+CONFIG_LV_ATTRIBUTE_FAST_MEM_USE_IRAM=n

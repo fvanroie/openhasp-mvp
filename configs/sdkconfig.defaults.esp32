@@ -7,3 +7,17 @@ CONFIG_OPENHASP_LVGL_BUFFER_SIZE=32768
 # LVGL software rendering, uses twice CONFIG_LV_DRAW_THREAD_STACK_SIZE
 CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
 
+# Optimize compiler for size (reduces both IRAM and Flash binary size)
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# Move Wi-Fi and LWIP functions out of IRAM into Flash
+CONFIG_ESP_WIFI_IRAM_OPT=n
+CONFIG_ESP_WIFI_RX_IRAM_OPT=n
+CONFIG_LWIP_IRAM_OPTIMIZATION=n
+
+# Move FreeRTOS and SPI flash functions out of IRAM where safe
+CONFIG_FREERTOS_PLACE_FUNCTIONS_INTO_FLASH=y
+CONFIG_RINGBUF_PLACE_FUNCTIONS_INTO_FLASH=y
+
+# If using Bluetooth/NimBLE, ensure it's disabled when unused
+CONFIG_BT_ENABLED=n

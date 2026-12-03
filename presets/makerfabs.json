@@ -1,0 +1,14 @@
+{
+    "version": 4,
+    "configurePresets": [
+        {
+            "name": "makerfabs-s3-tft-40-rgb",
+            "displayName": "Makerfabs ESP32-S3 Parallel TFT With Touch 4.0 - 16MB",
+            "description": "ESP32-S3 version with 16MB octal PSRAM and 16MB flash",
+            "inherits": ["vendor-makerfabs","target-esp32s3","psram-octal","flash-16mb","tier-official","stage-dev"],
+            "environment": {
+                "BSP_BOARD": "makerfabs_s3_tft_40_rgb"
+            }
+        }
+    ]
+}

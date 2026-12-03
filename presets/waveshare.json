@@ -1,0 +1,185 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "esp32-c6-touch-amoled-2-06",
+      "displayName": "ESP32-C6-Touch-AMOLED-2.06 with SH8601 display and FT6146 or CST820B touch - 16MB",
+      "inherits": ["vendor-waveshare","target-esp32c6","psram-none","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_c6_touch_amoled_2_06",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_c6_touch_amoled_2_06/"
+      }
+    },
+    {
+      "name": "esp32-p4-knob-touch-amoled-1-75",
+      "displayName": "ESP32-P4-Knob-Touch-AMOLED-1.75 Development Board (CO5300 / CST9217 / ES8389 / ES7210) - 32MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-32mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_knob_touch_amoled_1_75",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_knob_touch_amoled_1_75/"
+      }
+    },
+    {
+      "name": "esp32-p4-nano",
+      "displayName": "Waveshare ESP32-P4-NANO - 16MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_nano",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_nano/"
+      }
+    },
+    {
+      "name": "esp32-p4-nano-wifi6-db",
+      "displayName": "ESP32-P4-NANO-WIFI6-DB - 16MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_nano_wifi6_db",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_nano_wifi6_db/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6",
+      "displayName": "ESP32-P4-WIFI6 - 32MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-32mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-db",
+      "displayName": "ESP32-P4-WIFI6-DB - 32MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-32mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6_db",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_db/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-db-poe-eth",
+      "displayName": "ESP32-P4-WIFI6-DB-POE-ETH - 32MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-32mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6_db_poe_eth",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_db_poe_eth/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-db-touch-lcd-7c",
+      "displayName": "ESP32-P4-WIFI6-DB-Touch-LCD-7C - 32MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-32mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6_db_touch_lcd_7c",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_db_touch_lcd_7c/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-3-5",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-3.5 - 0MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_3_5",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_3_5/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-4-3",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-4.3 - 0MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_4_3",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_4_3/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-4b",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-4B - 32MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-32mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_4b",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_4b/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-7b",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-7B - 32MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-32mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_7b",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_7b/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-x",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-X - 0MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_x",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_x/"
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-xc",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-XC - 0MB",
+      "inherits": ["vendor-waveshare","target-esp32p4v1","psram-hex","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_xc",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_xc/"
+      }
+    },
+    {
+      "name": "esp32-s31-touch-lcd-4-3c",
+      "displayName": "Waveshare ESP32-S31-Touch-LCD-4.3C - 0MB",
+      "inherits": ["vendor-waveshare","target-esp32s3","psram-octal","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_s31_touch_lcd_4_3c",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s31_touch_lcd_4_3c/"
+      }
+    },
+    {
+      "name": "esp32-s3-touch-amoled-1-75c",
+      "displayName": "ESP32-S3-Touch-AMOLED-1.75C Development Board - 16MB",
+      "inherits": ["vendor-waveshare","target-esp32s3","psram-octal","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_s3_touch_amoled_1_75c",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_amoled_1_75c/"
+      }
+    },
+    {
+      "name": "esp32-s3-touch-amoled-1-8",
+      "displayName": "ESP32-S3-Touch-AMOLED-1.8 V1 Development Board (SH8601 / FT3168) - 16MB",
+      "inherits": ["vendor-waveshare","target-esp32s3","psram-octal","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_s3_touch_amoled_1_8",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_amoled_1_8/"
+      }
+    },
+    {
+      "name": "esp32-s3-touch-amoled-2-06",
+      "displayName": "ESP32-S3-Touch-AMOLED-2.06 Development Board - 32MB",
+      "inherits": ["vendor-waveshare","target-esp32s3","psram-octal","flash-32mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_s3_touch_amoled_2_06",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_amoled_2_06/"
+      }
+    },
+    {
+      "name": "esp32-s3-touch-amoled-2-16",
+      "displayName": "ESP32-S3-Touch-AMOLED-2.16 Development Board - 16MB",
+      "inherits": ["vendor-waveshare","target-esp32s3","psram-octal","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_s3_touch_amoled_2_16",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_amoled_2_16/"
+      }
+    },
+    {
+      "name": "esp32-s3-touch-lcd-7",
+      "displayName": "Waveshare ESP32-S3-Touch-LCD-7 (N16R8) - 0MB",
+      "inherits": ["vendor-waveshare","target-esp32s3","psram-octal","flash-16mb","tier-community","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "esp32_s3_touch_lcd_7",
+        "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_lcd_7/"
+      }
+    }
+  ]
+}

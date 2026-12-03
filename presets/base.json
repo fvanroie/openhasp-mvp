@@ -1,0 +1,148 @@
+{
+  "version": 4,
+  "vendor": {
+    "openhasp.com": {
+      "warning": "GENERAL CONFIGURATION BLOCKS - Consumed by tools/generate_presets.py",
+      "source": "Edit the corresponding file in presets/<vendor>.json and re-run tools/generate_presets.py"
+    }
+  },
+  "configurePresets": [
+    {
+      "name": "openhasp-base",
+      "hidden": true,
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.${presetName}",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.$env{CHIP_FAMILY}$env{CHIP_REVISION};configs/psram/sdkconfig.defaults.$env{CHIP_FAMILY}.$env{PSRAM_MODE};components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.$env{FLASH_SIZE}"
+      },
+      "environment": {
+        "FLASH_SIZE": "4mb",
+        "PSRAM_MODE": "none",
+        "CHIP_REVISION": ""
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": ["nightly"],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    },
+
+    { "name": "flash-4mb", "hidden": true, "environment": { "FLASH_SIZE": "4mb" } },
+    { "name": "flash-8mb", "hidden": true, "environment": { "FLASH_SIZE": "8mb" } },
+    { "name": "flash-16mb", "hidden": true, "environment": { "FLASH_SIZE": "16mb" } },
+    { "name": "flash-32mb", "hidden": true, "environment": { "FLASH_SIZE": "32mb" } },
+
+    { "name": "psram-none", "hidden": true, "environment": { "PSRAM_MODE": "none" } },
+    { "name": "psram-quad", "hidden": true, "environment": { "PSRAM_MODE": "quad" } },
+    { "name": "psram-octal", "hidden": true, "environment": { "PSRAM_MODE": "octal" } },
+    { "name": "psram-hex", "hidden": true, "environment": { "PSRAM_MODE": "hex" } },
+
+    { "name": "target-esp32",   "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32" }, "environment": { "CHIP_FAMILY": "esp32" } },
+    { "name": "target-esp32c2", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32c2" }, "environment": { "CHIP_FAMILY": "esp32c2" } },
+    { "name": "target-esp32c3", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32c3" }, "environment": { "CHIP_FAMILY": "esp32c3" } },
+    { "name": "target-esp32c5", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32c5" }, "environment": { "CHIP_FAMILY": "esp32c5" } },
+    { "name": "target-esp32c6", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32c6" }, "environment": { "CHIP_FAMILY": "esp32c6" } },
+    { "name": "target-esp32s2", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32s2" }, "environment": { "CHIP_FAMILY": "esp32s2" } },
+    { "name": "target-esp32s3", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32s3" }, "environment": { "CHIP_FAMILY": "esp32s3" } },
+    { "name": "target-esp32s31", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32s31" }, "environment": { "CHIP_FAMILY": "esp32s31" } },
+
+    { "name": "target-esp32p4v1", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32p4" }, "environment": { "CHIP_FAMILY": "esp32p4", "CHIP_REVISION": ".v1" } },
+    { "name": "target-esp32p4v3", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32p4" }, "environment": { "CHIP_FAMILY": "esp32p4", "CHIP_REVISION": ".v3" } },
+
+    { "name": "vendor-elecrow", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "elecrow" } },
+    { "name": "vendor-espressif", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "espressif" } },
+    { "name": "vendor-guition", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "guition" } },
+    { "name": "vendor-lanbon", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "lanbon" } },
+    { "name": "vendor-m5stack", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "m5stack" } },
+    { "name": "vendor-makerfabs", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "makerfabs" } },
+    { "name": "vendor-seedstudio", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "seedstudio" } },
+    { "name": "vendor-ttgo", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "ttgo" } },
+    { "name": "vendor-waveshare", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "waveshare" } },
+    { "name": "vendor-wirelesstag", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "wirelesstag" } },
+
+    {
+      "name": "tier-official",
+      "hidden": true,
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "maintainers": ["openHASP"]
+        }
+      }
+    },
+    {
+      "name": "tier-community",
+      "hidden": true,
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "maintainers": []
+        }
+      }
+    },
+    {
+      "name": "stage-dev",
+      "hidden": true,
+      "vendor": {
+        "openhasp.com": {
+          "stage": "development",
+          "channels": []
+        }
+      }
+    },
+    {
+      "name": "stage-test",
+      "hidden": true,
+      "vendor": {
+        "openhasp.com": {
+          "stage": "testing",
+          "channels": ["nightly"]
+        }
+      }
+    },
+    {
+      "name": "stage-prod",
+      "hidden": true,
+      "vendor": {
+        "openhasp.com": {
+          "stage": "production",
+          "channels": ["nightly", "release"]
+        }
+      }
+    },
+    {
+      "name": "support-recommended",
+      "hidden": true,
+      "vendor": {
+        "openhasp.com": {
+          "support": "recommended",
+          "channels": ["nightly", "release"]
+        }
+      }
+    },
+    {
+      "name": "support-testing",
+      "hidden": true,
+      "vendor": {
+        "openhasp.com": {
+          "support": "testing",
+          "channels": ["nightly"]
+        }
+      }
+    },
+    {
+      "name": "support-legacy",
+      "hidden": true,
+      "vendor": {
+        "openhasp.com": {
+          "support": "legacy",
+          "channels": ["nightly", "release"]
+        }
+      }
+    }
+  ]
+}

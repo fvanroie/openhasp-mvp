@@ -7,7 +7,7 @@ idf_component_register(
     REQUIRES
         ft_override
         gen_bmgr_codes
-        Hasp
+        hasp
         hasp_fs
         hasp_ftp
         hasp_http

@@ -1,0 +1,37 @@
+{
+  "version": 4,
+  "configurePresets": [
+    { "name": "m5stack-core",
+      "displayName": "WT32-SC01 - 4MB",
+      "description": "ESP32 version with 4MB quad PSRAM and 4MB flash",
+      "inherits": ["vendor-m5stack","target-esp32","psram-quad","flash-4mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "m5stack-core"
+      }
+    },
+    { "name": "m5stack-core-2",
+      "displayName": "WT32-SC01 Plus - 8MB",
+      "description": "ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
+      "inherits": ["vendor-m5stack","target-esp32s3","psram-octal","flash-8mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "m5stack-core_2"
+      }
+    },
+    { "name": "m5stack-cores3",
+      "displayName": "WT32-SC01 Plus - 8MB",
+      "description": "ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
+      "inherits": ["vendor-m5stack","target-esp32s3","psram-octal","flash-8mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "m5stack_cores3"
+      }
+    },
+    { "name": "m5stack-tough",
+      "displayName": "WT32-SC01 Plus - 8MB",
+      "description": "ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
+      "inherits": ["vendor-m5stack","target-esp32s3","psram-octal","flash-8mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "m5stack_tough"
+      }
+    }
+  ]
+}

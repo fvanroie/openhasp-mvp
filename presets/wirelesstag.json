@@ -1,0 +1,48 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "wt32-sc01-4mb",
+      "displayName": "WT32-SC01 - 4MB",
+      "description": "ESP32 version with 4MB quad PSRAM and 4MB flash",
+      "inherits": ["vendor-wirelesstag","target-esp32","psram-quad","flash-4mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "wt32_sc01"
+      }
+    },
+    {
+      "name": "wt32-sc01-16mb",
+      "displayName": "WT32-SC01 - 16MB",
+      "description": "ESP32 version with 4MB quad PSRAM and 16MB flash",
+      "inherits": ["vendor-wirelesstag","target-esp32","psram-quad","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "wt32_sc01"
+      }
+    },
+    {
+      "name": "wt-86-32-3zw1",
+      "displayName": "Wireless-Tag WT-86-32-3ZW1 - 16MB",
+      "description": "ESP32-S2 wall switch with 3.95\" 320x320 ILI9488 8-bit parallel TFT and GSL1680 touch",
+      "inherits": ["vendor-wirelesstag", "target-esp32s2", "psram-quad", "flash-16mb"],
+      "hidden": true,
+      "environment": {
+        "BSP_BOARD": "wt_86_32_3zw1"
+      }
+    },
+    {
+      "name": "wt32-sc01-plus-8mb",
+      "displayName": "WT32-SC01 Plus - 8MB",
+      "description": "ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
+      "inherits": ["vendor-wirelesstag","target-esp32s3","psram-octal","flash-8mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "wt32_sc01_plus"
+      }
+    },
+    {
+      "name": "wt32-sc01-plus-16mb",
+      "displayName": "WT32-SC01 Plus - 16MB",
+      "description": "ESP32-S3 version with 16MB octal PSRAM and 16MB flash",
+      "inherits": ["wt32-sc01-plus-8mb","flash-16mb","tier-official"]
+    }
+  ]
+}

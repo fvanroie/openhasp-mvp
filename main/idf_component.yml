@@ -40,6 +40,6 @@ dependencies:
     rules:
       - if: "$BSP_VENDOR == guition"
   waveshare/waveshare_boards:
-    version: ">=0.3.3"
+    version: ">=0.3.8"
     rules:
       - if: "$BSP_VENDOR == waveshare"

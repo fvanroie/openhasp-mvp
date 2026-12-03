@@ -1,0 +1,405 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "esp32-c3-lcdkit",
+      "displayName": "ESP32-C3-LCDKit with GC9A01 LCD, speaker, knob, and LED - 4MB",
+      "binaryDir": "build/esp32-c3-lcdkit",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32c3",
+        "SDKCONFIG": "build/sdkconfig.esp32-c3-lcdkit",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32c3;configs/partitions/sdkconfig.defaults.4mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_c3_lcdkit",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_c3_lcdkit/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-lcdkit",
+      "displayName": "ESP32-LCDKit (HMI carrier board, ESP32-DevKitC seated in the socket rows) - 4MB",
+      "binaryDir": "build/esp32-lcdkit",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "build/sdkconfig.esp32-lcdkit",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32;configs/partitions/sdkconfig.defaults.4mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_lcdkit",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_lcdkit/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-eye",
+      "displayName": "ESP32-P4-EYE Development Board - 16MB",
+      "binaryDir": "build/esp32-p4-eye",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-eye",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_p4_eye",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_p4_eye/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-function-ev-board",
+      "displayName": "ESP32-P4-Function-EV-Board - 16MB",
+      "binaryDir": "build/esp32-p4-function-ev-board",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-function-ev-board",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_p4_function_ev_board",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_p4_function_ev_board/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4x-c5-function-ev",
+      "displayName": "ESP32-P4X-C5-Function-EV-Board (ESP32-P4 with ESP32-C5-MINI-1 dual-band companion, 1024x600 MIPI-DSI touch panel, MIPI-CSI camera) - 16MB",
+      "binaryDir": "build/esp32-p4x-c5-function-ev",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4x-c5-function-ev",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_p4x_c5_function_ev",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_p4x_c5_function_ev/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s31-korvo-1",
+      "displayName": "ESP32-S31-Korvo-1 - 16MB",
+      "binaryDir": "build/esp32-s31-korvo-1",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s31",
+        "SDKCONFIG": "build/sdkconfig.esp32-s31-korvo-1",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s31;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_s31_korvo_1",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_s31_korvo_1/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-box-3",
+      "displayName": "ESP32-S3-BOX-3 - 16MB",
+      "binaryDir": "build/esp32-s3-box-3",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-box-3",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_s3_box_3",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_s3_box_3/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-box-lite",
+      "displayName": "ESP32-S3-BOX-Lite - 16MB",
+      "binaryDir": "build/esp32-s3-box-lite",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-box-lite",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_s3_box_lite",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_s3_box_lite/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-eye",
+      "displayName": "ESP32-S3-EYE - 8MB",
+      "binaryDir": "build/esp32-s3-eye",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-eye",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.8mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_s3_eye",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_s3_eye/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-korvo-2-3",
+      "displayName": "ESP32-S3-Korvo-2 V3.1 - 16MB",
+      "binaryDir": "build/esp32-s3-korvo-2-3",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-korvo-2-3",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_s3_korvo_2_3",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_s3_korvo_2_3/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-lcd-ev-board",
+      "displayName": "ESP32-S3-LCD-EV-Board with sub-board 2 GC9503 RGB LCD and FT5x06 touch - 16MB",
+      "binaryDir": "build/esp32-s3-lcd-ev-board",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-lcd-ev-board",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_s3_lcd_ev_board",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_s3_lcd_ev_board/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-usb-otg",
+      "displayName": "ESP32-S3-USB-OTG (1.3-inch 240x240 ST7789 LCD, USB host/device switching) - 8MB",
+      "binaryDir": "build/esp32-s3-usb-otg",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-usb-otg",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.8mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp32_s3_usb_otg",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp32_s3_usb_otg/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp-mosaico",
+      "displayName": "ESP-Mosaico (ESP32-S31NRV16, 480x480 CO5300 AMOLED touch panel) - 16MB",
+      "binaryDir": "build/esp-mosaico",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s31",
+        "SDKCONFIG": "build/sdkconfig.esp-mosaico",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s31;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp_mosaico",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp_mosaico/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp-sensairshuttle",
+      "displayName": "ESP-SensairShuttle - 0MB",
+      "binaryDir": "build/esp-sensairshuttle",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32c5",
+        "SDKCONFIG": "build/sdkconfig.esp-sensairshuttle",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32c5;configs/partitions/sdkconfig.defaults.0mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp_sensairshuttle",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp_sensairshuttle/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp-vocat-1-0",
+      "displayName": "ESP-VoCat V1.0 - 16MB",
+      "binaryDir": "build/esp-vocat-1-0",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp-vocat-1-0",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp_vocat_1_0",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp_vocat_1_0/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp-vocat-1-2",
+      "displayName": "ESP-VoCat V1.2 - 16MB",
+      "binaryDir": "build/esp-vocat-1-2",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp-vocat-1-2",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif",
+        "BSP_BOARD": "esp_vocat_1_2",
+        "BSP_AMEND": "components/board_overlays/espressif_boards/esp_vocat_1_2/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "todo",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    }
+  ]
+}

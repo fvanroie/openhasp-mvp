@@ -1,0 +1,48 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "advanced-p4-10p1",
+      "displayName": "Elecrow Advanced P4 10p1 - 16MB",
+      "description": "   The ESP32-P4 rev1 with 16MB quad PSRAM and 16MB flash",
+      "inherits": ["vendor-elecrow","target-esp32p4v1","psram-hex","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "advanced_p4_10p1",
+        "ESPPORT": "/dev/ttyUSB0"
+      }
+    },
+    {
+      "name": "advanced-s3-8048c043",
+      "displayName": "Elecrow Advanced S3 8048C043 - 16MB",
+      "description": "   The ESP32-S3 version with 16MB octal PSRAM and 16MB flash",
+      "inherits": ["vendor-elecrow","target-esp32s3","psram-octal","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "advanced_s3_8048cxxx",
+        "BSP_AMEND": "advanced_s3_8048c043",
+        "ESPPORT": "/dev/ttyUSB0"
+      }
+    },
+    {
+      "name": "advanced-s3-8048c050",
+      "displayName": "Elecrow Advanced S3 8048C050 - 16MB",
+      "description": "   The ESP32-S3 version with 16MB octal PSRAM and 16MB flash",
+      "inherits": ["vendor-elecrow","target-esp32s3","psram-octal","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "advanced_s3_8048cxxx",
+        "BSP_AMEND": "advanced_s3_8048c050",
+        "ESPPORT": "/dev/ttyUSB0"
+      }
+    },
+    {
+      "name": "advanced-s3-8048c070",
+      "displayName": "Elecrow Advanced S3 8048C070 - 16MB",
+      "description": "   The ESP32-S3 version with 16MB octal PSRAM and 16MB flash",
+      "inherits": ["vendor-elecrow","target-esp32s3","psram-octal","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "advanced_s3_8048cxxx",
+        "BSP_AMEND": "advanced_s3_8048c070",
+        "ESPPORT": "/dev/ttyUSB0"
+      }
+    }
+  ]
+}

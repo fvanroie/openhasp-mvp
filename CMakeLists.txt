@@ -1,4 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
+
+foreach(var BSP_VENDOR BSP_BOARD BSP_AMEND)
+    if(DEFINED ${var} AND NOT "${${var}}" STREQUAL "")
+        set(ENV{${var}} "${${var}}")
+    endif()
+endforeach()
+
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 
 # Name bin file from CMAKE_BINARY_DIR
