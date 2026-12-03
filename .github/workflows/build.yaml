@@ -15,6 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Verify CMakePresets.json is up to date
+        run: python3 tools/generate_presets.py --check
+
       - name: Generate build matrix
         id: presets
         shell: bash
@@ -23,8 +26,10 @@ jobs:
             jq -c '
               [
                 .configurePresets[]
+                | select((.vendor["openhasp.com"].status // "official") != "deprecated")
                 | {
                     preset: .name,
+                    bsp_vendor: (.cacheVariables.BSP_VENDOR // .environment.BSP_VENDOR),
                     bsp_board: .environment.BSP_BOARD,
                     bsp_amend: (.environment.BSP_AMEND // "")
                   }
@@ -52,53 +57,40 @@ jobs:
         shell: bash
 
     container:
-      image: espressif/idf:v6.0.2
+      image: espressif/idf:latest
 
     steps:
       - uses: actions/checkout@v5
-
-      - name: Show ccache configuration
-        run: |
-          echo "CCACHE_DIR=$CCACHE_DIR"
-          ccache --show-config
-          ccache --show-stats
-
-      - name: Inspect Python environment
-        run: |
-          echo "PATH=$PATH"
-          echo "IDF_PATH=$IDF_PATH"
-          which python
-          python --version
-          which pip || true
-          find /opt/esp -maxdepth 4 -type f -name pip 2>/dev/null | head -20
-          find /opt/esp -maxdepth 4 -type f -name python 2>/dev/null | head -20
 
       - name: Restore ccache
         uses: actions/cache@v5
         with:
           path: /github/home/.cache/ccache
-          key: ccache-${{ runner.os }}-${{ hashFiles('CMakePresets.json', '**/CMakeLists.txt', 'esp/sdkconfig.defaults') }}
+          key: ccache-${{ runner.os }}-${{ matrix.preset }}-${{ hashFiles('CMakePresets.json', '**/CMakeLists.txt', 'configs/**') }}
           restore-keys: |
-            ccache-${{ runner.os }}-
+            ccache-${{ runner.os }}-${{ matrix.preset }}-
 
       - name: Install project requirements
         run: |
           source "$IDF_PATH/export.sh"
           python -m pip install -r requirements.txt
-         
+
       - name: Board Manager
+        env:
+          BSP_VENDOR: ${{ matrix.bsp_vendor }}
         run: |
           source "$IDF_PATH/export.sh"
 
-          args=(-b "${{ matrix.bsp_board }}")
+          # Populate managed_components so idf.py bmgr extension is available
+          idf.py --preset "${{ matrix.preset }}" reconfigure
 
+          args=(-b "${{ matrix.bsp_board }}")
           if [[ -n "${{ matrix.bsp_amend }}" ]]; then
             args+=(-a "${{ matrix.bsp_amend }}")
           fi
 
-          echo "Running: idf.py bmgr ${args[*]}"
-
-          idf.py bmgr "${args[@]}"
+          echo "Running: idf.py --preset ${{ matrix.preset }} bmgr ${args[*]}"
+          idf.py --preset "${{ matrix.preset }}" bmgr "${args[@]}"
 
       - name: Build
         run: |
@@ -122,4 +114,3 @@ jobs:
           name: openhasp-${{ matrix.preset }}
           path: build/${{ matrix.preset }}/openhasp-${{ matrix.preset }}.bin
           if-no-files-found: error
-
