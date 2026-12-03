@@ -1,92 +1,44 @@
 #include "hasp_fs.hpp"
 
-#include "esp_log.h"
+#include "esp_vfs_fat.h"
 #include "esp_littlefs.h"
 
-static const char* TAG = "HASP_FS";
+static const char *TAG = "HASP_FS";
 
-static bool s_ready = false;
-
-esp_err_t hasp_fs_init(void)
+// Unified info router based on mount path prefix
+esp_err_t hasp_fs_get_info(const char *mount_point, uint64_t *total, uint64_t *used)
 {
-    if (s_ready) {
-        return ESP_OK;
+    if (!mount_point || !total || !used)
+    {
+        return ESP_ERR_INVALID_ARG;
     }
 
-    esp_vfs_littlefs_conf_t conf = {};
-    conf.base_path              = HASP_FS_BASE_PATH;
-    conf.partition_label        = HASP_FS_PARTITION_LABEL;
-    conf.format_if_mount_failed = true;   // first boot / corrupt → format
-    conf.dont_mount             = false;
-    conf.read_only              = false;
-#if defined(ESP_LITTLEFS_VERSION) || 1
-    // Present in joltwallet/esp_littlefs recent versions
-    conf.grow_on_mount          = true;   // expand image if partition is larger
-#endif
+    *total = 0;
+    *used = 0;
 
-    ESP_LOGI(TAG, "Mounting LittleFS on '%s' at '%s'",
-             conf.partition_label, conf.base_path);
-
-    esp_err_t ret = esp_vfs_littlefs_register(&conf);
-    if (ret != ESP_OK) {
-        if (ret == ESP_FAIL) {
-            ESP_LOGE(TAG, "Mount/format failed");
-        } else if (ret == ESP_ERR_NOT_FOUND) {
-            ESP_LOGE(TAG, "Partition '%s' not found – check partition table",
-                     conf.partition_label);
-        } else {
-            ESP_LOGE(TAG, "esp_vfs_littlefs_register: %s", esp_err_to_name(ret));
+    if (strcmp(mount_point, "/sdcard") == 0)
+    {
+        uint64_t free_bytes = 0;
+        esp_err_t err = esp_vfs_fat_info("/sdcard", total, &free_bytes);
+        if (err == ESP_OK && used && total)
+        {
+            *used = *total - free_bytes;
         }
-        return ret;
+        return err;
+    }
+    else if (strcmp(mount_point, "/littlefs") == 0)
+    {
+        size_t t = 0, u = 0;
+        esp_err_t err = esp_littlefs_info("littlefs", &t, &u);
+        if (err == ESP_OK)
+        {
+            if (total)
+                *total = (uint64_t)t;
+            if (used)
+                *used = (uint64_t)u;
+        }
+        return err;
     }
 
-    size_t total = 0, used = 0;
-    ret = esp_littlefs_info(conf.partition_label, &total, &used);
-    if (ret != ESP_OK) {
-        ESP_LOGW(TAG, "esp_littlefs_info failed: %s", esp_err_to_name(ret));
-        // Still mounted; treat as success
-    } else {
-        ESP_LOGI(TAG, "LittleFS ready – total: %u, used: %u",
-                 (unsigned)total, (unsigned)used);
-    }
-
-    s_ready = true;
-    return ESP_OK;
-}
-
-bool hasp_fs_ready(void)
-{
-    return s_ready;
-}
-
-const char* hasp_fs_mount_point(void)
-{
-    return HASP_FS_BASE_PATH;
-}
-
-const char* hasp_fs_partition_label(void)
-{
-    return HASP_FS_PARTITION_LABEL;
-}
-
-esp_err_t hasp_fs_info(size_t* total, size_t* used)
-{
-    if (!s_ready) {
-        return ESP_ERR_INVALID_STATE;
-    }
-    return esp_littlefs_info(HASP_FS_PARTITION_LABEL, total, used);
-}
-
-esp_err_t hasp_fs_deinit(void)
-{
-    if (!s_ready) {
-        return ESP_OK;
-    }
-
-    esp_err_t ret = esp_vfs_littlefs_unregister(HASP_FS_PARTITION_LABEL);
-    if (ret == ESP_OK) {
-        s_ready = false;
-        ESP_LOGI(TAG, "LittleFS unmounted");
-    }
-    return ret;
+    return ESP_ERR_INVALID_ARG;
 }

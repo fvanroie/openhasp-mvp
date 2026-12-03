@@ -1,0 +1,15 @@
+## IDF Component Manager Manifest File
+description: openHASP core UI engine (pages, styles, fonts and properties)
+version: "0.1.0"
+dependencies:
+  ## Required IDF version
+  idf:
+    version: ">=6.1.0"
+  # Public headers (hasp.hpp, HaspPages.hpp, ...) expose LVGL and ArduinoJson types,
+  # so both are propagated to dependents with `require: public`.
+  lvgl/lvgl:
+    require: public
+    version: '*'
+  bblanchon/arduinojson:
+    require: public
+    version: ^7.4.3

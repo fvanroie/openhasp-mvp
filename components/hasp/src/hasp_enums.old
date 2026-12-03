@@ -1,0 +1,173 @@
+#pragma once
+#include <cstddef>
+#include <cstdint>
+#include <strings.h>  // strcasecmp
+
+/*
+// 1. Check of een string voorkomt in de opgegeven array (case-insensitive)
+template <size_t N> bool convert_exists(const EnumMapping (&mapping)[N], const char *str)
+{
+    if (!str)
+        return false;
+    for (size_t i = 0; i < N; i++) {
+        if (strcasecmp(mapping[i].str, str) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// 2. String -> Enum (JSON uitlezen). Geeft -1 bij ongeldige invoer.
+template <size_t N> int convert(const EnumMapping (&mapping)[N], const char *str, int fallback = -1)
+{
+    if (!str)
+        return fallback;
+    for (size_t i = 0; i < N; i++) {
+        if (strcasecmp(mapping[i].str, str) == 0) {
+            return mapping[i].value;
+        }
+    }
+    return fallback;
+}
+
+// 3. Enum -> String (JSON schrijven)
+template <size_t N> const char *convert(const EnumMapping (&mapping)[N], int value)
+{
+    for (size_t i = 0; i < N; i++) {
+        if (mapping[i].value == value) {
+            return mapping[i].str;
+        }
+    }
+    return "unknown";  // Fallback voor JSON export
+}
+*/
+
+static const char *TAG = "ENUM";
+
+/**
+ * @brief Decodes a string label into its integer enum value using a mapping table.
+ *
+ * Performs a case-insensitive match against `entries[0..count-1]`. On success,
+ * writes the matched value to `out_value` and returns true. On invalid input or
+ * no match, returns false and leaves `out_value` untouched.
+ *
+ * @param input     Null-terminated input string (e.g., from parsed JSONL).
+ * @param entries   Pointer to the first element of the mapping array.
+ * @param count     Number of entries in `entries`.
+ * @param out_value Output reference receiving the decoded `int32_t` enum value on match.
+ * @return true if a matching label was found, false otherwise.
+ */
+inline bool decode_enum(const char *input, const EnumMapping *entries, size_t count, int32_t &out_value)
+{
+    if (!input || !entries)
+        return false;
+    for (size_t i = 0; i < count; ++i) {
+        if (strcasecmp(input, entries[i].name) == 0) {
+            out_value = entries[i].value;
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * @brief Overload of `decode_enum` accepting a fixed-size mapping array by reference.
+ *
+ * Deduces the array length `N` automatically so callers do not need to pass `count`.
+ *
+ * @tparam N        Number of elements in `table`.
+ * @param input     Null-terminated input string to decode.
+ * @param table     Fixed-size array of `EnumMapping` entries.
+ * @param out_value Output reference receiving the decoded `int32_t` enum value on match.
+ * @return true if a matching label was found, false otherwise.
+ */
+template <size_t N> inline bool decode_enum(const char *input, const EnumMapping (&table)[N], int32_t &out_value)
+{
+    return decode_enum(input, table, N, out_value);
+}
+
+/**
+ * @brief Encodes an integer enum value into its first (canonical) string label.
+ *
+ * Scans `entries[0..count-1]` and returns the pointer to the first matching
+ * string literal in Flash (.rodata). Leaves `out_name` untouched if `value` is
+ * not found.
+ *
+ * @param value    Integer enum value to encode.
+ * @param entries  Pointer to the first element of the mapping array.
+ * @param count    Number of entries in `entries`.
+ * @param out_name Output reference receiving the canonical string pointer on match.
+ * @return true if `value` was found in the table, false otherwise.
+ */
+inline bool encode_enum(int32_t value, const EnumMapping *entries, size_t count, const char *&out_name)
+{
+    if (!entries)
+        return false;
+    for (size_t i = 0; i < count; ++i) {
+        if (entries[i].value == value) {
+            out_name = entries[i].name;
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * @brief Overload of `encode_enum` accepting a fixed-size mapping array by reference.
+ *
+ * Deduces the array length `N` automatically so callers do not need to pass `count`.
+ *
+ * @tparam N       Number of elements in `table`.
+ * @param value    Integer enum value to encode.
+ * @param table    Fixed-size array of `EnumMapping` entries.
+ * @param out_name Output reference receiving the canonical string pointer on match.
+ * @return true if `value` was found in the table, false otherwise.
+ */
+template <size_t N> inline bool encode_enum(int32_t value, const EnumMapping (&table)[N], const char *&out_name)
+{
+    return encode_enum(value, table, N, out_name);
+}
+
+/**
+ * @brief Populates an `lv_property_t` from a string value using a given enum table.
+ *
+ * Decodes `str` via `table`. If valid, sets `prop.id = prop_id` and stores the
+ * decoded enum in `prop.num`, returning true. If invalid, leaves `prop` unchanged
+ * and returns false so callers can log an error or handle invalid input cleanly.
+ *
+ * @tparam N       Number of elements in `table`.
+ * @param prop     Target `lv_property_t` to populate on success.
+ * @param prop_id  LVGL property ID to assign to `prop.id`.
+ * @param str      Input string value from JSONL.
+ * @param table    Enum mapping table for this property.
+ * @return true if decoded and applied, false if `str` is not in `table`.
+ */
+template <size_t N>
+inline bool apply_enum_prop(lv_property_t &prop, uint32_t prop_id, const char *str, const EnumMapping (&table)[N])
+{
+    int32_t val = 0;
+    if (!decode_enum(str, table, val)) {
+        return false;
+    }
+    prop.id = prop_id;
+    prop.num = val;
+    return true;
+}
+
+/**
+ * @brief Serializes an enum-backed `lv_property_t` to its canonical string label.
+ *
+ * Looks up `prop.num` in `table` and sets `out_str` to the canonical string
+ * pointer in Flash (.rodata). Returns false if `prop.num` has no matching entry.
+ *
+ * @tparam N       Number of elements in `table`.
+ * @param prop     Source `lv_property_t` holding the enum in `prop.num`.
+ * @param table    Enum mapping table for this property.
+ * @param out_str  Output reference receiving the canonical string pointer on success.
+ * @return true if serialized, false if `prop.num` is not found in `table`.
+ */
+template <size_t N>
+inline bool serialize_enum_prop(const lv_property_t &prop, const EnumMapping (&table)[N], const char *&out_str)
+{
+    return encode_enum(prop.num, table, out_str);
+}

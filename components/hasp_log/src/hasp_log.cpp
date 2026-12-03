@@ -3,8 +3,12 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include "driver/uart.h"
-#include "driver/usb_serial_jtag.h"
 #include "esp_log.h"
+#include "soc/soc_caps.h"
+
+#if SOC_USB_SERIAL_JTAG_SUPPORTED
+#include "driver/usb_serial_jtag.h"
+#endif
 
 #define HASP_LOG_UART_PORT      UART_NUM_0
 #define HASP_LOG_BUFFER_SIZE    384  // Allocate large enough array to handle full log formatting strings
@@ -44,12 +48,14 @@ static int hasp_log_vprintf_router(const char *fmt, va_list args)
         uart_write_bytes(HASP_LOG_UART_PORT, buf, write_len);
     }
 
+#if SOC_USB_SERIAL_JTAG_SUPPORTED
     if (s_destination & HASP_LOG_DEST_USB) {
         usb_serial_jtag_write_bytes(
             (const uint8_t *)buf,
             write_len,
             pdMS_TO_TICKS(10));
     }
+#endif // SOC_USB_SERIAL_JTAG_SUPPORTED
 
     return len;
 }
@@ -102,6 +108,7 @@ esp_err_t hasp_log_init(void)
     // Fallback default pins used for board console headers on WT32-SC01 Plus
     uart_set_pin(HASP_LOG_UART_PORT, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
 
+#if SOC_USB_SERIAL_JTAG_SUPPORTED
     // Configure and Install Native USB Serial/JTAG Peripheral
     usb_serial_jtag_driver_config_t usb_config = {
         .tx_buffer_size = 256,
@@ -114,6 +121,7 @@ esp_err_t hasp_log_init(void)
         uart_driver_delete(HASP_LOG_UART_PORT);
         return ret;
     }
+#endif // SOC_USB_SERIAL_JTAG_SUPPORTED
 
     // Hijack the main vprintf system pipeline
     s_original_vprintf = esp_log_set_vprintf(hasp_log_vprintf_router);
@@ -151,7 +159,9 @@ esp_err_t hasp_log_deinit(void)
     }
 
     uart_driver_delete(HASP_LOG_UART_PORT);
+#if SOC_USB_SERIAL_JTAG_SUPPORTED
     usb_serial_jtag_driver_uninstall();
+#endif // SOC_USB_SERIAL_JTAG_SUPPORTED
 
     s_ready = false;
     return ESP_OK;
