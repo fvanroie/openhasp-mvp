@@ -1,0 +1,114 @@
+devices:
+  - name: display_lcd
+    type: display_lcd
+    sub_type: spi
+    chip: st7796
+    version: 1.0.0
+
+    dependencies:
+      espressif/esp_lcd_st7796: "^1.4.0"
+      espressif/esp_board_manager: "*"
+
+    config:
+      swap_xy: false
+      mirror_y: false
+      mirror_x: false
+      x_max: 320
+      y_max: 480
+      invert_color: false
+      need_reset: true
+
+      io_spi_config:
+        cs_gpio_num: 15
+        dc_gpio_num: 21
+        spi_mode: 0
+        pclk_hz: 40000000
+        trans_queue_depth: 10
+        lcd_cmd_bits: 8
+        lcd_param_bits: 8
+        cs_ena_pretrans: 0
+        cs_ena_posttrans: 0
+
+        flags:
+          dc_high_on_cmd: false
+          dc_low_on_data: false
+          dc_low_on_param: false
+          octal_mode: false
+          quad_mode: false
+          sio_mode: false
+          psram_dma_direct: false
+          lsb_first: false
+          cs_high_active: false
+
+      lcd_panel_config:
+        reset_gpio_num: 22
+        rgb_ele_order: LCD_RGB_ELEMENT_ORDER_BGR
+        data_endian: LCD_RGB_DATA_ENDIAN_BIG
+        bits_per_pixel: 16
+
+        flags:
+          reset_active_high: false
+
+    peripherals:
+      - name: spi_master
+
+  - name: lcd_touch
+    type: lcd_touch
+    sub_type: i2c
+    chip: ft5x06
+    version: 1.0.0
+
+    dependencies:
+      espressif/esp_lcd_touch_ft5x06: "*"
+      espressif/esp_lcd_touch: "*"
+
+    config:
+      io_i2c_config:
+        lcd_cmd_bits: 8
+        scl_speed_hz: 400000
+
+      touch_config:
+        x_max: 320
+        y_max: 480
+        rst_gpio_num: -1
+        int_gpio_num: -1
+
+        levels:
+          reset: 0
+          interrupt: 0
+
+        flags:
+          swap_xy: false
+          mirror_x: false
+          mirror_y: false
+
+    peripherals:
+      - name: i2c_master
+        i2c_addr:
+          - 0x38
+
+  - name: lcd_brightness
+    type: ledc_ctrl
+    version: default
+    config:
+      default_percent: 75
+    peripherals:
+      - name: ledc_backlight
+
+  - name: lvgl
+    type: custom
+    init_skip: true
+    config:
+      displays:
+        - lcd: display_lcd
+          touch: lcd_touch
+          backlight: lcd_brightness
+          rotation: 0
+          double_buffer: true
+          use_psram: true
+          buffer_height: 40
+
+    depends_on:
+      - display_lcd
+      - lcd_touch
+      - lcd_brightness

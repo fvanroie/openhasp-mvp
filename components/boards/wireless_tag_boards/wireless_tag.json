@@ -1,0 +1,59 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "wt32-sc01",
+      "displayName": "Wireless-Tag WT32-SC01 with ST7796S display and FT6336U touch - 4MB",
+      "binaryDir": "build/wt32-sc01",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "build/sdkconfig.wt32-sc01",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32;configs/partitions/sdkconfig.defaults.4mb;components/boards/wireless_tag_boards/wt32_sc01/sdkconfig.defaults.board"
+      },
+      "environment": {
+        "BSP_VENDOR": "wirelesstag",
+        "BSP_BOARD": "wt32_sc01"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": [
+            "nightly"
+          ],
+          "maintainers": [
+            "openHASP"
+          ],
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    },
+    {
+      "name": "wt32-sc01-plus",
+      "displayName": "Wireless-Tag WT32-SC01 Plus - 8MB",
+      "binaryDir": "build/wt32-sc01-plus",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.wt32-sc01-plus",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.8mb;components/boards/wireless_tag_boards/wt32_sc01_plus/sdkconfig.defaults.board"
+      },
+      "environment": {
+        "BSP_VENDOR": "wirelesstag",
+        "BSP_BOARD": "wt32_sc01_plus"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": [
+            "nightly"
+          ],
+          "maintainers": [
+            "openHASP"
+          ],
+          "testers": [],
+          "support": "maintained"
+        }
+      }
+    }
+  ]
+}

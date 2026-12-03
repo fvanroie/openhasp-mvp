@@ -1,0 +1,5 @@
+board: wt32_sc01
+chip: esp32
+version: "1.0.0"
+description: "WT32-SC01 320x480 ESP32 display board"
+manufacturer: "Wireless-Tag"
