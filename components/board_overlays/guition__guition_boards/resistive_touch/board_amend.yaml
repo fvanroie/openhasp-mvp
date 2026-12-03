@@ -1,0 +1,6 @@
+version: "1.0"
+description: "Enable the resistive touch controller"
+apply:
+  - board_lvgl.yaml
+  - sdkconfig.defaults.board
+  - ../../littlefs.yaml

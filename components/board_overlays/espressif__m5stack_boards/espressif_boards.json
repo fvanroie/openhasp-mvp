@@ -1,0 +1,405 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "m5-atom-s3",
+      "displayName": "Espressif M5Stack AtomS3 with GC9A01 LCD and button - 16MB",
+      "binaryDir": "build/m5-atom-s3",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.m5-atom-s3",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5_atom_s3",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5-atom-s3r",
+      "displayName": "Espressif M5Stack AtomS3R with the current ST7735 LCD revision, LP5562 backlight, and button - 16MB",
+      "binaryDir": "build/m5-atom-s3r",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.m5-atom-s3r",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5_atom_s3r",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5dial",
+      "displayName": "Espressif M5Dial with GC9A01 LCD, FT5x06 touch, button, and rotary knob - 16MB",
+      "binaryDir": "build/m5dial",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.m5dial",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5dial",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-cardputer",
+      "displayName": "Espressif M5Stack Cardputer (1.14 inch 240x135 ST7789V2 LCD, 56-key keyboard, microSD) - 8MB",
+      "binaryDir": "build/m5stack-cardputer",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.m5stack-cardputer",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.8mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_cardputer",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-cardputer-adv",
+      "displayName": "Espressif M5Stack Cardputer Adv (1.14 inch 240x135 ST7789V2 LCD, TCA8418 keyboard, ES8311 audio, microSD) - 8MB",
+      "binaryDir": "build/m5stack-cardputer-adv",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.m5stack-cardputer-adv",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.8mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_cardputer_adv",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-core",
+      "displayName": "Espressif M5Stack Core with ILI9341 LCD, buttons, speaker, and SPI microSD - 16MB",
+      "binaryDir": "build/m5stack-core",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "build/sdkconfig.m5stack-core",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_core",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "development",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": ["fvanroie"],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-core-2",
+      "displayName": "Espressif M5Stack Core2 v1.0 with ILI9341 LCD, FT5x06 touch, speaker, and SPI microSD - 16MB",
+      "binaryDir": "build/m5stack-core-2",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "build/sdkconfig.m5stack-core-2",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_core_2",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "development",
+          "channels": [],
+          "maintainers": ["fvanroie"],
+          "testers": ["fvanroie"],
+          "owners": ["fvanroie"],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-cores3",
+      "displayName": "Espressif CoreS3 Development Board - 16MB",
+      "binaryDir": "build/m5stack-cores3",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.m5stack-cores3",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_cores3",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "development",
+          "channels": [],
+          "maintainers": ["fvanroie"],
+          "testers": ["fvanroie"],
+          "owners": ["fvanroie"],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-dinmeter",
+      "displayName": "Espressif M5Stack Din Meter (1.14 inch 135x240 ST7789V2 LCD, rotary encoder, buzzer, DIN rail) - 8MB",
+      "binaryDir": "build/m5stack-dinmeter",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.m5stack-dinmeter",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.8mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_dinmeter",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-fire",
+      "displayName": "Espressif M5Stack Fire v2.7 (2.0 inch 320x240 ILI9342C LCD, 3 buttons, 2x5 SK6812 RGB bars, speaker, microSD, 8 MB PSRAM) - 16MB",
+      "binaryDir": "build/m5stack-fire",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "build/sdkconfig.m5stack-fire",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_fire",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-station-485",
+      "displayName": "Espressif M5Station-485 industrial controller (1.14 inch 240x135 ST7789V2 LCD, RS-485, 7x SK6812) - 16MB",
+      "binaryDir": "build/m5stack-station-485",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "build/sdkconfig.m5stack-station-485",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_station_485",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-stickc-plus",
+      "displayName": "Espressif M5StickC PLUS (1.14 inch 135x240 ST7789v2 LCD, AXP192 PMU, IMU, PDM mic, buzzer, IR) - 4MB",
+      "binaryDir": "build/m5stack-stickc-plus",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "build/sdkconfig.m5stack-stickc-plus",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32;configs/partitions/sdkconfig.defaults.4mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_stickc_plus",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-stickc-plus2",
+      "displayName": "Espressif M5StickC PLUS2 (1.14 inch 135x240 ST7789V2 LCD, power latch, IMU, PDM mic, buzzer, IR) - 8MB",
+      "binaryDir": "build/m5stack-stickc-plus2",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "build/sdkconfig.m5stack-stickc-plus2",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32;configs/partitions/sdkconfig.defaults.8mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_stickc_plus2",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-sticks3",
+      "displayName": "Espressif M5StickS3 (1.14 inch 135x240 ST7789P3 LCD, ES8311 codec, BMI270 IMU, IR TX/RX) - 8MB",
+      "binaryDir": "build/m5stack-sticks3",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.m5stack-sticks3",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.8mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_sticks3",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-tab5",
+      "displayName": "Espressif m5stack_tab5 - 16MB",
+      "binaryDir": "build/m5stack-tab5",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.m5stack-tab5",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_tab5",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "m5stack-tough",
+      "displayName": "Espressif M5Stack Tough (sealed 2.0 inch 320x240 ILI9342C touch LCD, NS4168 speaker, microSD, RS485, AXP192 PMU) - 16MB",
+      "binaryDir": "build/m5stack-tough",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "build/sdkconfig.m5stack-tough",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "espressif_boards",
+        "BSP_BOARD": "m5stack_tough",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "development",
+          "channels": [],
+          "maintainers": ["fvanroie"],
+          "testers": ["fvanroie"],
+          "owners": ["fvanroie"],
+          "support": "unsupported"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+version: "1.0"
+description: "TODO: Target group (display_lcd + lcd_touch)"
+apply:
+  - board_lvgl.yaml
+  - ../../littlefs.yaml

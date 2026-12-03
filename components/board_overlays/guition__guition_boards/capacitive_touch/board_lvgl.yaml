@@ -1,0 +1,19 @@
+devices:
+  - name: lcd_touch
+    init_skip: false
+
+  - name: lvgl
+    type: custom
+    init_skip: true
+    config:
+      displays:
+        - lcd: display_lcd
+          touch: lcd_touch
+          backlight: lcd_brightness
+          rotation: 0
+    depends_on:
+      - display_lcd
+      - lcd_touch
+      - lcd_brightness
+    dependencies:
+      guition/guition_boards: "*"

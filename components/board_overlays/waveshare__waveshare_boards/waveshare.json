@@ -1,0 +1,505 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "esp32-c6-touch-amoled-2-06",
+      "displayName": "Waveshare ESP32-C6-Touch-AMOLED-2.06 with SH8601 display and FT6146 or CST820B touch - 16MB",
+      "binaryDir": "build/esp32-c6-touch-amoled-2-06",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32c6",
+        "SDKCONFIG": "build/sdkconfig.esp32-c6-touch-amoled-2-06",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32c6;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_c6_touch_amoled_2_06",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-knob-touch-amoled-1-75",
+      "displayName": "Waveshare ESP32-P4-Knob-Touch-AMOLED-1.75 Development Board (CO5300 / CST9217 / ES8389 / ES7210) - 32MB",
+      "binaryDir": "build/esp32-p4-knob-touch-amoled-1-75",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-knob-touch-amoled-1-75",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.32mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_knob_touch_amoled_1_75",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-nano",
+      "displayName": "Waveshare ESP32-P4-NANO - 16MB",
+      "binaryDir": "build/esp32-p4-nano",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-nano",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_nano",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-nano-wifi6-db",
+      "displayName": "Waveshare ESP32-P4-NANO-WIFI6-DB - 16MB",
+      "binaryDir": "build/esp32-p4-nano-wifi6-db",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-nano-wifi6-db",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_nano_wifi6_db",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6",
+      "displayName": "Waveshare ESP32-P4-WIFI6 - 32MB",
+      "binaryDir": "build/esp32-p4-wifi6",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.32mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-db",
+      "displayName": "Waveshare ESP32-P4-WIFI6-DB - 32MB",
+      "binaryDir": "build/esp32-p4-wifi6-db",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-db",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.32mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6_db",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-db-poe-eth",
+      "displayName": "Waveshare ESP32-P4-WIFI6-DB-POE-ETH - 32MB",
+      "binaryDir": "build/esp32-p4-wifi6-db-poe-eth",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-db-poe-eth",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.32mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6_db_poe_eth",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-db-touch-lcd-7c",
+      "displayName": "Waveshare ESP32-P4-WIFI6-DB-Touch-LCD-7C - 32MB",
+      "binaryDir": "build/esp32-p4-wifi6-db-touch-lcd-7c",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-db-touch-lcd-7c",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.32mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6_db_touch_lcd_7c",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-3-5",
+      "displayName": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 - 16MB",
+      "binaryDir": "build/esp32-p4-wifi6-touch-lcd-3-5",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-3-5",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_3_5",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-4-3",
+      "displayName": "Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 - 16MB",
+      "binaryDir": "build/esp32-p4-wifi6-touch-lcd-4-3",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-4-3",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_4_3",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-4b",
+      "displayName": "Waveshare ESP32-P4-WIFI6-Touch-LCD-4B - 32MB",
+      "binaryDir": "build/esp32-p4-wifi6-touch-lcd-4b",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-4b",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.32mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_4b",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-7b",
+      "displayName": "Waveshare ESP32-P4-WIFI6-Touch-LCD-7B - 32MB",
+      "binaryDir": "build/esp32-p4-wifi6-touch-lcd-7b",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-7b",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.32mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_7b",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-x",
+      "displayName": "Waveshare ESP32-P4-WIFI6-Touch-LCD-X - 16MB",
+      "binaryDir": "build/esp32-p4-wifi6-touch-lcd-x",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-x",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_x",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-p4-wifi6-touch-lcd-xc",
+      "displayName": "Waveshare ESP32-P4-WIFI6-Touch-LCD-XC - 16MB",
+      "binaryDir": "build/esp32-p4-wifi6-touch-lcd-xc",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32p4",
+        "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-xc",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32p4;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_xc",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s31-touch-lcd-4-3c",
+      "displayName": "Waveshare ESP32-S31-Touch-LCD-4.3C - 16MB",
+      "binaryDir": "build/esp32-s31-touch-lcd-4-3c",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s31",
+        "SDKCONFIG": "build/sdkconfig.esp32-s31-touch-lcd-4-3c",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s31;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s31_touch_lcd_4_3c",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-touch-amoled-1-75c",
+      "displayName": "Waveshare ESP32-S3-Touch-AMOLED-1.75C Development Board - 16MB",
+      "binaryDir": "build/esp32-s3-touch-amoled-1-75c",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-amoled-1-75c",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_amoled_1_75c",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-touch-amoled-1-8",
+      "displayName": "Waveshare ESP32-S3-Touch-AMOLED-1.8 V1 Development Board (SH8601 / FT3168) - 16MB",
+      "binaryDir": "build/esp32-s3-touch-amoled-1-8",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-amoled-1-8",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_amoled_1_8",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-touch-amoled-2-06",
+      "displayName": "Waveshare ESP32-S3-Touch-AMOLED-2.06 Development Board - 32MB",
+      "binaryDir": "build/esp32-s3-touch-amoled-2-06",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-amoled-2-06",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.32mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_amoled_2_06",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-touch-amoled-2-16",
+      "displayName": "Waveshare ESP32-S3-Touch-AMOLED-2.16 Development Board - 16MB",
+      "binaryDir": "build/esp32-s3-touch-amoled-2-16",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-amoled-2-16",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_amoled_2_16",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "new",
+          "channels": [],
+          "maintainers": ["openHASP"],
+          "testers": [],
+          "owners": [],
+          "support": "unsupported"
+        }
+      }
+    },
+    {
+      "name": "esp32-s3-touch-lcd-7",
+      "displayName": "Waveshare ESP32-S3-Touch-LCD-7 (N16R8) - 16MB",
+      "binaryDir": "build/esp32-s3-touch-lcd-7",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-lcd-7",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32s3;configs/partitions/sdkconfig.defaults.16mb"
+      },
+      "environment": {
+        "BSP_VENDOR": "waveshare",
+        "BSP_BOARD": "esp32_s3_touch_lcd_7",
+        "BSP_AMEND": "unknown/todo/"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "development",
+          "channels": [],
+          "maintainers": ["fvanroie"],
+          "testers": ["fvanroie"],
+          "owners": ["fvanroie"],
+          "support": "unsupported"
+        }
+      }
+    }
+  ]
+}

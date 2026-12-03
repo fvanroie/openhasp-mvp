@@ -1,0 +1,5 @@
+version: "1.0"
+description: "Don't enable any touch controller"
+apply:
+  - board_lvgl.yaml
+  - ../../littlefs.yaml

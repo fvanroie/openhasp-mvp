@@ -1,0 +1,265 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "esp32-2424s012",
+      "displayName": "Guition ESP32-2424S012 SPI display (hardware unverified) - 4MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_2424s012",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "esp32-2432s024",
+      "displayName": "Guition ESP32-2432S024 SPI display (hardware unverified) - 4MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_2432s024",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "esp32-2432s028",
+      "displayName": "Guition ESP32-2432S028 SPI display (hardware unverified) - 4MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_2432s028",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "esp32-2432s032",
+      "displayName": "Guition ESP32-2432S032 SPI display (hardware unverified) - 4MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_2432s032",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "esp32-3248s035",
+      "displayName": "Guition ESP32-3248S035 SPI display (hardware unverified) - 4MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_3248s035",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "esp32-4827s043",
+      "displayName": "Guition ESP32-4827S043 RGB display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_4827s043",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "esp32-4848s040",
+      "displayName": "Guition ESP32-4848S040 RGB_3WIRE_SPI display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_4848s040",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "esp32-8048s043",
+      "displayName": "Guition ESP32-8048S043 RGB display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_8048s043",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "esp32-8048s050",
+      "displayName": "Guition ESP32-8048S050 RGB display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_8048s050",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "esp32-8048s070",
+      "displayName": "Guition ESP32-8048S070 RGB display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "esp32_8048s070",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc1060f570c",
+      "displayName": "Guition JC1060F570C_I - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc1060f570c",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc1060p470",
+      "displayName": "Guition JC1060P470C_I_W (without enclosure) - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc1060p470",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc1060p470-i-w-y",
+      "displayName": "Guition JC1060P470C_I_W_Y (with enclosure, IP101 Ethernet) - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc1060p470_i_w_y",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc2432w328",
+      "displayName": "Guition JC2432W328 SPI display (hardware unverified) - 4MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc2432w328",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc3248w535",
+      "displayName": "Guition JC3248W535 QSPI display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc3248w535",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc3636f118",
+      "displayName": "Guition JC3636F118 QSPI display with CST816S capacitive touch - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc3636f118",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc3636k518",
+      "displayName": "Guition JC3636K518 QSPI display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc3636k518",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc3636k718",
+      "displayName": "Guition JC3636K718 QSPI display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc3636k718",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc3636w518",
+      "displayName": "Guition JC3636W518 QSPI display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc3636w518",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc4827w543",
+      "displayName": "Guition JC4827W543 QSPI display (hardware unverified) - 4MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc4827w543",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc4880p443",
+      "displayName": "Guition JC4880P443C_I_W_Y - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc4880p443",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc5454f328",
+      "displayName": "Guition JC5454F328 540x540 RGB display with AXS15260 capacitive touch - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc5454f328",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc8012p4a1",
+      "displayName": "Guition JC8012P4A1C_I_W_Y - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc8012p4a1",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc8048f543",
+      "displayName": "Guition JC8048F543 - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc8048f543",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc8048f550",
+      "displayName": "Guition JC8048F550C_I - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc8048f550",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    },
+    {
+      "name": "jc8048w550",
+      "displayName": "Guition JC8048W550 RGB display (hardware unverified) - 16MB",
+      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_VENDOR": "guition",
+        "BSP_BOARD": "jc8048w550",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+      }
+    }
+  ]
+}
