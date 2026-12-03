@@ -1,0 +1,18 @@
+# ---------------------------------------------------------
+# LittleFS filesystem
+# ---------------------------------------------------------
+devices:
+  - name: littlefs
+    type: littlefs
+    version: 1.0.0
+    sub_type: flash
+    dependencies:
+      joltwallet/littlefs: "^1.14.8"
+    config:
+      vfs_config:
+        base_path: "/littlefs"          # Matches HASP_FS_BASE_PATH
+        partition_label: "storage"      # Matches your partition table label
+        format_if_mount_failed: true    # Format on first boot or corruption
+        read_only: false
+        dont_mount: false
+        grow_on_mount: true             # Expand image if partition is larger
