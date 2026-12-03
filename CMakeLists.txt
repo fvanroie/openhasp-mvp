@@ -55,3 +55,9 @@ if(${target} STREQUAL "esp32p4" OR ${target} STREQUAL "esp32s31")
         target_link_libraries(${lvgl_lib} PUBLIC idf::esp_driver_ppa)
     endif()
 endif()
+
+
+# Expose joltwallet__littlefs headers to espressif__esp_board_manager (needed for dev_littlefs_sub_flash.c)
+if(TARGET __idf_espressif__esp_board_manager AND TARGET __idf_joltwallet__littlefs)
+    target_link_libraries(__idf_espressif__esp_board_manager PRIVATE __idf_joltwallet__littlefs)
+endif()
