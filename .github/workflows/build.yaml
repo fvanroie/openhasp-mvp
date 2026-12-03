@@ -99,6 +99,9 @@ jobs:
           echo "Running: idf.py --preset ${{ matrix.preset }} bmgr ${args[*]}"
           idf.py --preset "${{ matrix.preset }}" bmgr "${args[@]}"
 
+          echo "Removing build intermediate artifacts for preset ${{ matrix.preset }}"
+          rm -rf "build/${{ matrix.preset }}" "build/sdkconfig.${{ matrix.preset }}"
+
       - name: Build
         run: |
           source "$IDF_PATH/export.sh"
