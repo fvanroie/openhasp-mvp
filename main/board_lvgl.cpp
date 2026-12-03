@@ -259,8 +259,13 @@ static lv_display_t *board_lvgl_register_display(const dev_display_lcd_handles_t
 
         // Enable double buffering only for standard 1-bit SPI where DMA transfer time
         // benefits from CPU/DMA pipelining (and total buffer is at least 16 KB).
-        const bool is_standard_spi =
-            (strcmp(lcd_cfg->sub_type, ESP_BOARD_DEVICE_LCD_SUB_TYPE_SPI) == 0) && (lcd_cfg->bus.spi.data_width <= 1);
+        bool is_standard_spi = false;
+#if CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUB_SPI_SUPPORT == 1
+        if (strcmp(lcd_cfg->sub_type, ESP_BOARD_DEVICE_LCD_SUB_TYPE_SPI) == 0) {
+            is_standard_spi = !lcd_cfg->sub_cfg.spi.io_spi_config.flags.quad_mode &&
+                              !lcd_cfg->sub_cfg.spi.io_spi_config.flags.octal_mode;
+        }
+#endif
         // only enable double_buffer for slow SPI panels and over 16kB buffers
         const bool double_buffer = is_standard_spi && (total_buffer_size >= 16384);
         buffer_height = double_buffer ? (buffer_height / 2) : buffer_height;
@@ -418,8 +423,9 @@ static esp_err_t board_lvgl_resolve_devices(board_lvgl_display_t *d)
         return ret;
     }
 
-    if (d->lvgl_cfg->touch && d->lvgl_cfg->touch[0]) {
-        ret = esp_board_manager_get_device_handle(d->lvgl_cfg->touch, &handle);
+    const char *touch_name = static_cast<const char *>(d->lvgl_cfg->touch);
+    if (touch_name && touch_name[0]) {
+        ret = esp_board_manager_get_device_handle(touch_name, &handle);
         if (ret != ESP_OK) {
             return ret;
         }
