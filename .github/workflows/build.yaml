@@ -81,9 +81,12 @@ jobs:
         run: |
           source "$IDF_PATH/export.sh"
 
-          # Create stub so initial reconfigure succeeds before bmgr generates the real file
+          # Create minimal stub component so initial reconfigure downloads managed_components
           mkdir -p components/gen_bmgr_codes
           touch components/gen_bmgr_codes/board_manager.defaults
+          if [[ ! -f components/gen_bmgr_codes/CMakeLists.txt ]]; then
+            echo 'idf_component_register()' > components/gen_bmgr_codes/CMakeLists.txt
+          fi
 
           # Populate managed_components so idf.py bmgr extension is available
           idf.py --preset "${{ matrix.preset }}" reconfigure
