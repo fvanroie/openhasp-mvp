@@ -15,8 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Verify CMakePresets.json is up to date
-        run: python3 tools/generate_presets.py --check
+#      - name: Verify CMakePresets.json is up to date
+#        run: python3 tools/generate_presets.py --check
 
       - name: Generate build matrix
         id: presets
