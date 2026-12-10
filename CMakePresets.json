@@ -8,13 +8,22 @@
   },
   "configurePresets": [
     {
-      "name": "advanced-p4-10p1",
-      "displayName": "Elecrow Advanced P4 10p1 - 16MB",
-      "description": "    The ESP32-P4 rev1 with 16MB quad PSRAM and 16MB flash",
-      "binaryDir": "build/advanced-p4-10p1",
+      "name": "elecrow-boards",
+      "displayName": "\u2500\u2500\u2500 ELECROW BOARDS \u2500\u2500\u2500",
+      "vendor": {
+        "openhasp.com": {
+          "sourceFile": "presets/elecrow.json"
+        }
+      }
+    },
+    {
+      "name": "advanced-p4-7-v1",
+      "displayName": "Elecrow Advanced P4 7\" v1.x - 16MB",
+      "description": "    The ESP32-P4 rev1 with 16MB PSRAM and 16MB flash",
+      "binaryDir": "build/advanced-p4-7-v1",
       "cacheVariables": {
-        "SDKCONFIG": "build/sdkconfig.advanced-p4-10p1",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG": "build/sdkconfig.advanced-p4-7-v1",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "elecrow",
         "IDF_TARGET": "esp32p4"
       },
@@ -22,6 +31,177 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "elecrow",
+        "CHIP_FAMILY": "esp32p4",
+        "BSP_BOARD": "advanced_p4_10p1",
+        "ESPPORT": "/dev/ttyUSB0"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": [],
+          "maintainers": [
+            "openHASP"
+          ],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/elecrow.json"
+        }
+      }
+    },
+    {
+      "name": "advanced-p4-7-v2",
+      "displayName": "Elecrow Advanced P4 7\" v2.x - 16MB",
+      "description": "    The ESP32-P4 rev3 with 16MB PSRAM and 16MB flash",
+      "binaryDir": "build/advanced-p4-7-v2",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.advanced-p4-7-v2",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v3;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "elecrow",
+        "IDF_TARGET": "esp32p4"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "hex",
+        "CHIP_REVISION": ".v3",
+        "BSP_VENDOR": "elecrow",
+        "CHIP_FAMILY": "esp32p4",
+        "BSP_BOARD": "advanced_p4_10p1",
+        "ESPPORT": "/dev/ttyUSB0"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": [],
+          "maintainers": [
+            "openHASP"
+          ],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/elecrow.json"
+        }
+      }
+    },
+    {
+      "name": "advanced-p4-9-v1",
+      "displayName": "Elecrow Advanced P4 9\" v1.x - 16MB",
+      "description": "    The ESP32-P4 rev1 with 16MB PSRAM and 16MB flash",
+      "binaryDir": "build/advanced-p4-9-v1",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.advanced-p4-9-v1",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "elecrow",
+        "IDF_TARGET": "esp32p4"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "hex",
+        "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "elecrow",
+        "CHIP_FAMILY": "esp32p4",
+        "BSP_BOARD": "advanced_p4_10p1",
+        "ESPPORT": "/dev/ttyUSB0"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": [],
+          "maintainers": [
+            "openHASP"
+          ],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/elecrow.json"
+        }
+      }
+    },
+    {
+      "name": "advanced-p4-9-v2",
+      "displayName": "Elecrow Advanced P4 9\" v2.x - 16MB",
+      "description": "    The ESP32-P4 rev3 with 16MB PSRAM and 16MB flash",
+      "binaryDir": "build/advanced-p4-9-v2",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.advanced-p4-9-v2",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v3;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "elecrow",
+        "IDF_TARGET": "esp32p4"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "hex",
+        "CHIP_REVISION": ".v3",
+        "BSP_VENDOR": "elecrow",
+        "CHIP_FAMILY": "esp32p4",
+        "BSP_BOARD": "advanced_p4_10p1",
+        "ESPPORT": "/dev/ttyUSB0"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": [],
+          "maintainers": [
+            "openHASP"
+          ],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/elecrow.json"
+        }
+      }
+    },
+    {
+      "name": "advanced-p4-10p1-v1",
+      "displayName": "Elecrow Advanced P4 10.1\" v1.x - 16MB",
+      "description": "    The ESP32-P4 rev1 with 16MB PSRAM and 16MB flash",
+      "binaryDir": "build/advanced-p4-10p1-v1",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.advanced-p4-10p1-v1",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "elecrow",
+        "IDF_TARGET": "esp32p4"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "hex",
+        "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "elecrow",
+        "CHIP_FAMILY": "esp32p4",
+        "BSP_BOARD": "advanced_p4_10p1",
+        "ESPPORT": "/dev/ttyUSB0"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "official",
+          "channels": [],
+          "maintainers": [
+            "openHASP"
+          ],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/elecrow.json"
+        }
+      }
+    },
+    {
+      "name": "advanced-p4-10p1-v2",
+      "displayName": "Elecrow Advanced P4 10.1\" v2.x - 16MB",
+      "description": "    The ESP32-P4 rev3 with 16MB PSRAM and 16MB flash",
+      "binaryDir": "build/advanced-p4-10p1-v2",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.advanced-p4-10p1-v2",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v3;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "elecrow",
+        "IDF_TARGET": "esp32p4"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "hex",
+        "CHIP_REVISION": ".v3",
+        "BSP_VENDOR": "elecrow",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "advanced_p4_10p1",
         "ESPPORT": "/dev/ttyUSB0"
@@ -47,7 +227,7 @@
       "binaryDir": "build/advanced-s3-8048c043",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.advanced-s3-8048c043",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "elecrow",
         "IDF_TARGET": "esp32s3"
       },
@@ -55,6 +235,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "elecrow",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "advanced_s3_8048cxxx",
         "BSP_AMEND": "advanced_s3_8048c043",
@@ -81,7 +262,7 @@
       "binaryDir": "build/advanced-s3-8048c050",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.advanced-s3-8048c050",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "elecrow",
         "IDF_TARGET": "esp32s3"
       },
@@ -89,6 +270,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "elecrow",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "advanced_s3_8048cxxx",
         "BSP_AMEND": "advanced_s3_8048c050",
@@ -115,7 +297,7 @@
       "binaryDir": "build/advanced-s3-8048c070",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.advanced-s3-8048c070",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "elecrow",
         "IDF_TARGET": "esp32s3"
       },
@@ -123,6 +305,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "elecrow",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "advanced_s3_8048cxxx",
         "BSP_AMEND": "advanced_s3_8048c070",
@@ -139,6 +322,15 @@
           "support": "maintained",
           "stage": "development",
           "sourceFile": "presets/elecrow.json"
+        }
+      }
+    },
+    {
+      "name": "espressif-boards",
+      "displayName": "\u2500\u2500\u2500 ESPRESSIF BOARDS \u2500\u2500\u2500",
+      "vendor": {
+        "openhasp.com": {
+          "sourceFile": "presets/espressif.json"
         }
       }
     },
@@ -591,12 +783,21 @@
       }
     },
     {
+      "name": "guition-boards",
+      "displayName": "\u2500\u2500\u2500 GUITION BOARDS \u2500\u2500\u2500",
+      "vendor": {
+        "openhasp.com": {
+          "sourceFile": "presets/guition.json"
+        }
+      }
+    },
+    {
       "name": "esp32-2424s012",
       "displayName": "Guition ESP32-2424S012 SPI display (hardware unverified) - 4MB",
       "binaryDir": "build/esp32-2424s012",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-2424s012",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -604,6 +805,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "esp32_2424s012",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -628,7 +830,7 @@
       "binaryDir": "build/esp32-2432s024c",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-2432s024c",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -636,6 +838,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "esp32_2432s024",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
@@ -660,7 +863,7 @@
       "binaryDir": "build/esp32-2432s024r",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-2432s024r",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -668,6 +871,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "esp32_2432s024",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/resistive_touch"
@@ -692,7 +896,7 @@
       "binaryDir": "build/esp32-2432s028",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-2432s028",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -700,6 +904,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "esp32_2432s028",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -724,7 +929,7 @@
       "binaryDir": "build/esp32-2432s032",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-2432s032",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -732,6 +937,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "esp32_2432s032",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -756,7 +962,7 @@
       "binaryDir": "build/esp32-3248s035",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-3248s035",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -764,6 +970,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "esp32_3248s035",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -788,7 +995,7 @@
       "binaryDir": "build/esp32-4827s043",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-4827s043",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32s3"
       },
@@ -796,6 +1003,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_4827s043",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -820,7 +1028,7 @@
       "binaryDir": "build/esp32-4848s040",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-4848s040",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32s3"
       },
@@ -828,6 +1036,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_4848s040",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -852,7 +1061,7 @@
       "binaryDir": "build/esp32-8048s043",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-8048s043",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32s3"
       },
@@ -860,6 +1069,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_8048s043",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -884,7 +1094,7 @@
       "binaryDir": "build/esp32-8048s050",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-8048s050",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32s3"
       },
@@ -892,6 +1102,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_8048s050",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -916,7 +1127,7 @@
       "binaryDir": "build/esp32-8048s070",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-8048s070",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32s3"
       },
@@ -924,6 +1135,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_8048s070",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -948,7 +1160,7 @@
       "binaryDir": "build/jc1060f570c",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc1060f570c",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -956,6 +1168,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc1060f570c",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -980,7 +1193,7 @@
       "binaryDir": "build/jc1060p470",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc1060p470",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -988,6 +1201,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc1060p470",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1012,7 +1226,7 @@
       "binaryDir": "build/jc1060p470-i-w-y",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc1060p470-i-w-y",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1020,6 +1234,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc1060p470_i_w_y",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1044,7 +1259,7 @@
       "binaryDir": "build/jc2432w328",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc2432w328",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1052,6 +1267,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc2432w328",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1076,7 +1292,7 @@
       "binaryDir": "build/jc3248w535",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc3248w535",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1084,6 +1300,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc3248w535",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1108,7 +1325,7 @@
       "binaryDir": "build/jc3636f118",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc3636f118",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1116,6 +1333,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc3636f118",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1140,7 +1358,7 @@
       "binaryDir": "build/jc3636k518",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc3636k518",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1148,6 +1366,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc3636k518",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1172,7 +1391,7 @@
       "binaryDir": "build/jc3636k718",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc3636k718",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1180,6 +1399,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc3636k718",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1204,7 +1424,7 @@
       "binaryDir": "build/jc3636w518",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc3636w518",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1212,6 +1432,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc3636w518",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1236,7 +1457,7 @@
       "binaryDir": "build/jc4827w543",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc4827w543",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1244,6 +1465,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc4827w543",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1268,7 +1490,7 @@
       "binaryDir": "build/jc4880p443",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc4880p443",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1276,6 +1498,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc4880p443",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1300,7 +1523,7 @@
       "binaryDir": "build/jc5454f328",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc5454f328",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1308,6 +1531,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc5454f328",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1332,7 +1556,7 @@
       "binaryDir": "build/jc8012p4a1",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc8012p4a1",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1340,6 +1564,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc8012p4a1",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1364,7 +1589,7 @@
       "binaryDir": "build/jc8048f543",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc8048f543",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1372,6 +1597,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc8048f543",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1396,7 +1622,7 @@
       "binaryDir": "build/jc8048f550",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc8048f550",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1404,6 +1630,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc8048f550",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1428,7 +1655,7 @@
       "binaryDir": "build/jc8048w550",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc8048w550",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
         "IDF_TARGET": "esp32"
       },
@@ -1436,6 +1663,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "guition",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "jc8048w550",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -1455,13 +1683,22 @@
       }
     },
     {
+      "name": "m5stack-boards",
+      "displayName": "\u2500\u2500\u2500 M5STACK BOARDS \u2500\u2500\u2500",
+      "vendor": {
+        "openhasp.com": {
+          "sourceFile": "presets/m5stack.json"
+        }
+      }
+    },
+    {
       "name": "m5stack-core",
       "displayName": "WT32-SC01 - 4MB",
       "description": "    ESP32 version with 4MB quad PSRAM and 4MB flash",
       "binaryDir": "build/m5stack-core",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.m5stack-core",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "m5stack",
         "IDF_TARGET": "esp32"
       },
@@ -1469,6 +1706,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "quad",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "m5stack-core"
       },
@@ -1493,7 +1731,7 @@
       "binaryDir": "build/m5stack-core-2",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.m5stack-core-2",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.8mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.8mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "m5stack",
         "IDF_TARGET": "esp32s3"
       },
@@ -1501,6 +1739,7 @@
         "FLASH_SIZE": "8mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "m5stack-core_2"
       },
@@ -1525,7 +1764,7 @@
       "binaryDir": "build/m5stack-cores3",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.m5stack-cores3",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.8mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.8mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "m5stack",
         "IDF_TARGET": "esp32s3"
       },
@@ -1533,6 +1772,7 @@
         "FLASH_SIZE": "8mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "m5stack_cores3"
       },
@@ -1557,7 +1797,7 @@
       "binaryDir": "build/m5stack-tough",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.m5stack-tough",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.8mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.8mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "m5stack",
         "IDF_TARGET": "esp32s3"
       },
@@ -1565,6 +1805,7 @@
         "FLASH_SIZE": "8mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "m5stack_tough"
       },
@@ -1583,13 +1824,22 @@
       }
     },
     {
+      "name": "makerfabs-boards",
+      "displayName": "\u2500\u2500\u2500 MAKERFABS BOARDS \u2500\u2500\u2500",
+      "vendor": {
+        "openhasp.com": {
+          "sourceFile": "presets/makerfabs.json"
+        }
+      }
+    },
+    {
       "name": "makerfabs-s3-tft-40-rgb",
       "displayName": "Makerfabs ESP32-S3 Parallel TFT With Touch 4.0 - 16MB",
       "description": "    ESP32-S3 version with 16MB octal PSRAM and 16MB flash",
       "binaryDir": "build/makerfabs-s3-tft-40-rgb",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.makerfabs-s3-tft-40-rgb",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "makerfabs",
         "IDF_TARGET": "esp32s3"
       },
@@ -1597,6 +1847,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "makerfabs",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "makerfabs_s3_tft_40_rgb"
       },
@@ -1615,12 +1866,21 @@
       }
     },
     {
+      "name": "waveshare-boards",
+      "displayName": "\u2500\u2500\u2500 WAVESHARE BOARDS \u2500\u2500\u2500",
+      "vendor": {
+        "openhasp.com": {
+          "sourceFile": "presets/waveshare.json"
+        }
+      }
+    },
+    {
       "name": "esp32-c6-touch-amoled-2-06",
       "displayName": "ESP32-C6-Touch-AMOLED-2.06 with SH8601 display and FT6146 or CST820B touch - 16MB",
       "binaryDir": "build/esp32-c6-touch-amoled-2-06",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-c6-touch-amoled-2-06",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32c6;configs/psram/sdkconfig.defaults.esp32c6.none;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32c6;configs/psram/sdkconfig.defaults.esp32c6.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32c6"
       },
@@ -1628,6 +1888,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32c6",
         "BSP_BOARD": "esp32_c6_touch_amoled_2_06",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_c6_touch_amoled_2_06/"
@@ -1650,7 +1911,7 @@
       "binaryDir": "build/esp32-p4-knob-touch-amoled-1-75",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-knob-touch-amoled-1-75",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.32mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.32mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1658,6 +1919,7 @@
         "FLASH_SIZE": "32mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_knob_touch_amoled_1_75",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_knob_touch_amoled_1_75/"
@@ -1680,7 +1942,7 @@
       "binaryDir": "build/esp32-p4-nano",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-nano",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1688,6 +1950,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_nano",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_nano/"
@@ -1710,7 +1973,7 @@
       "binaryDir": "build/esp32-p4-nano-wifi6-db",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-nano-wifi6-db",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1718,6 +1981,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_nano_wifi6_db",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_nano_wifi6_db/"
@@ -1740,7 +2004,7 @@
       "binaryDir": "build/esp32-p4-wifi6",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.32mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.32mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1748,6 +2012,7 @@
         "FLASH_SIZE": "32mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6/"
@@ -1770,7 +2035,7 @@
       "binaryDir": "build/esp32-p4-wifi6-db",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-db",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.32mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.32mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1778,6 +2043,7 @@
         "FLASH_SIZE": "32mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_db",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_db/"
@@ -1800,7 +2066,7 @@
       "binaryDir": "build/esp32-p4-wifi6-db-poe-eth",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-db-poe-eth",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.32mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.32mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1808,6 +2074,7 @@
         "FLASH_SIZE": "32mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_db_poe_eth",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_db_poe_eth/"
@@ -1830,7 +2097,7 @@
       "binaryDir": "build/esp32-p4-wifi6-db-touch-lcd-7c",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-db-touch-lcd-7c",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.32mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.32mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1838,6 +2105,7 @@
         "FLASH_SIZE": "32mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_db_touch_lcd_7c",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_db_touch_lcd_7c/"
@@ -1860,7 +2128,7 @@
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-3-5",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-3-5",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1868,6 +2136,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_3_5",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_3_5/"
@@ -1890,7 +2159,7 @@
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-4-3",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-4-3",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1898,6 +2167,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_4_3",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_4_3/"
@@ -1920,7 +2190,7 @@
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-4b",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-4b",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.32mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.32mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1928,6 +2198,7 @@
         "FLASH_SIZE": "32mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_4b",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_4b/"
@@ -1950,7 +2221,7 @@
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-7b",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-7b",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.32mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.32mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1958,6 +2229,7 @@
         "FLASH_SIZE": "32mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_7b",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_7b/"
@@ -1980,7 +2252,7 @@
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-x",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-x",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -1988,6 +2260,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_x",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_x/"
@@ -2010,7 +2283,7 @@
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-xc",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-xc",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32p4"
       },
@@ -2018,6 +2291,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "hex",
         "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_xc",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_p4_wifi6_touch_lcd_xc/"
@@ -2040,7 +2314,7 @@
       "binaryDir": "build/esp32-s31-touch-lcd-4-3c",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-s31-touch-lcd-4-3c",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32s3"
       },
@@ -2048,6 +2322,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s31_touch_lcd_4_3c",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s31_touch_lcd_4_3c/"
@@ -2070,7 +2345,7 @@
       "binaryDir": "build/esp32-s3-touch-amoled-1-75c",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-amoled-1-75c",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32s3"
       },
@@ -2078,6 +2353,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_amoled_1_75c",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_amoled_1_75c/"
@@ -2100,7 +2376,7 @@
       "binaryDir": "build/esp32-s3-touch-amoled-1-8",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-amoled-1-8",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32s3"
       },
@@ -2108,6 +2384,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_amoled_1_8",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_amoled_1_8/"
@@ -2130,7 +2407,7 @@
       "binaryDir": "build/esp32-s3-touch-amoled-2-06",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-amoled-2-06",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.32mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.32mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32s3"
       },
@@ -2138,6 +2415,7 @@
         "FLASH_SIZE": "32mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_amoled_2_06",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_amoled_2_06/"
@@ -2160,7 +2438,7 @@
       "binaryDir": "build/esp32-s3-touch-amoled-2-16",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-amoled-2-16",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32s3"
       },
@@ -2168,6 +2446,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_amoled_2_16",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_amoled_2_16/"
@@ -2190,7 +2469,7 @@
       "binaryDir": "build/esp32-s3-touch-lcd-7",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-lcd-7",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "waveshare",
         "IDF_TARGET": "esp32s3"
       },
@@ -2198,6 +2477,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_lcd_7",
         "BSP_AMEND": "components/board_overlays/waveshare_boards/esp32_s3_touch_lcd_7/"
@@ -2215,13 +2495,22 @@
       }
     },
     {
+      "name": "wirelesstag-boards",
+      "displayName": "\u2500\u2500\u2500 WIRELESS-TAG BOARDS \u2500\u2500\u2500",
+      "vendor": {
+        "openhasp.com": {
+          "sourceFile": "presets/wirelesstag.json"
+        }
+      }
+    },
+    {
       "name": "wt32-sc01-4mb",
       "displayName": "WT32-SC01 - 4MB",
       "description": "    ESP32 version with 4MB quad PSRAM and 4MB flash",
       "binaryDir": "build/wt32-sc01-4mb",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.wt32-sc01-4mb",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.4mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "wirelesstag",
         "IDF_TARGET": "esp32"
       },
@@ -2229,6 +2518,7 @@
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "quad",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "wirelesstag",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "wt32_sc01"
       },
@@ -2253,7 +2543,7 @@
       "binaryDir": "build/wt32-sc01-16mb",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.wt32-sc01-16mb",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "wirelesstag",
         "IDF_TARGET": "esp32"
       },
@@ -2261,6 +2551,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "quad",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "wirelesstag",
         "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "wt32_sc01"
       },
@@ -2285,7 +2576,7 @@
       "binaryDir": "build/wt32-sc01-plus-8mb",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.wt32-sc01-plus-8mb",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.8mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.8mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "wirelesstag",
         "IDF_TARGET": "esp32s3"
       },
@@ -2293,6 +2584,7 @@
         "FLASH_SIZE": "8mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "wirelesstag",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "wt32_sc01_plus"
       },
@@ -2317,7 +2609,7 @@
       "binaryDir": "build/wt32-sc01-plus-16mb",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.wt32-sc01-plus-16mb",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.16mb",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "wirelesstag",
         "IDF_TARGET": "esp32s3"
       },
@@ -2325,6 +2617,7 @@
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "octal",
         "CHIP_REVISION": "",
+        "BSP_VENDOR": "wirelesstag",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "wt32_sc01_plus"
       },

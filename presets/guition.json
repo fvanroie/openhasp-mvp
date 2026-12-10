@@ -2,6 +2,10 @@
   "version": 4,
   "configurePresets": [
     {
+      "name": "guition-boards",
+      "displayName": "─── GUITION BOARDS ───"
+    },
+    {
       "name": "esp32-2424s012",
       "displayName": "Guition ESP32-2424S012 SPI display (hardware unverified) - 4MB",
       "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],

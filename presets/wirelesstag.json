@@ -2,6 +2,10 @@
   "version": 4,
   "configurePresets": [
     {
+      "name": "wirelesstag-boards",
+      "displayName": "─── WIRELESS-TAG BOARDS ───"
+    },
+    {
       "name": "wt32-sc01-4mb",
       "displayName": "WT32-SC01 - 4MB",
       "description": "ESP32 version with 4MB quad PSRAM and 4MB flash",

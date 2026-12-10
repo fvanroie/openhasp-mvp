@@ -173,8 +173,6 @@ def main() -> int:
     data = json.loads(generated)
     presets = data["configurePresets"]
 
-    OUTPUT_FILE.write_text(generated, encoding="utf-8")
-
     counts = Counter(
         p.get("environment", {}).get("BSP_VENDOR")
         or Path(p.get("vendor", {}).get("openhasp.com", {}).get("sourceFile", "unknown")).stem

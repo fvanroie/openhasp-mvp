@@ -13,7 +13,7 @@
       "binaryDir": "build/${presetName}",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.${presetName}",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.$env{CHIP_FAMILY}$env{CHIP_REVISION};configs/psram/sdkconfig.defaults.$env{CHIP_FAMILY}.$env{PSRAM_MODE};components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.$env{FLASH_SIZE}"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.$env{CHIP_FAMILY}$env{CHIP_REVISION};configs/psram/sdkconfig.defaults.$env{CHIP_FAMILY}.$env{PSRAM_MODE};configs/partitions/sdkconfig.defaults.$env{FLASH_SIZE};components/gen_bmgr_codes/board_manager.defaults"
       },
       "environment": {
         "FLASH_SIZE": "4mb",
@@ -53,16 +53,16 @@
     { "name": "target-esp32p4v1", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32p4" }, "environment": { "CHIP_FAMILY": "esp32p4", "CHIP_REVISION": ".v1" } },
     { "name": "target-esp32p4v3", "hidden": true, "cacheVariables": { "IDF_TARGET": "esp32p4" }, "environment": { "CHIP_FAMILY": "esp32p4", "CHIP_REVISION": ".v3" } },
 
-    { "name": "vendor-elecrow", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "elecrow" } },
-    { "name": "vendor-espressif", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "espressif" } },
-    { "name": "vendor-guition", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "guition" } },
-    { "name": "vendor-lanbon", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "lanbon" } },
-    { "name": "vendor-m5stack", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "m5stack" } },
-    { "name": "vendor-makerfabs", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "makerfabs" } },
-    { "name": "vendor-seedstudio", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "seedstudio" } },
-    { "name": "vendor-ttgo", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "ttgo" } },
-    { "name": "vendor-waveshare", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "waveshare" } },
-    { "name": "vendor-wirelesstag", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "wirelesstag" } },
+    { "name": "vendor-elecrow", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "elecrow" }, "environment": { "BSP_VENDOR": "elecrow"} },
+    { "name": "vendor-espressif", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "espressif" }, "environment": { "BSP_VENDOR": "espressif"} },
+    { "name": "vendor-guition", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "guition" }, "environment": { "BSP_VENDOR": "guition"} },
+    { "name": "vendor-lanbon", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "lanbon" }, "environment": { "BSP_VENDOR": "lanbon"} },
+    { "name": "vendor-m5stack", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "m5stack" }, "environment": { "BSP_VENDOR": "m5stack"} },
+    { "name": "vendor-makerfabs", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "makerfabs" }, "environment": { "BSP_VENDOR": "makerfabs"} },
+    { "name": "vendor-seedstudio", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "seedstudio" }, "environment": { "BSP_VENDOR": "seedstudio"} },
+    { "name": "vendor-ttgo", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "ttgo" }, "environment": { "BSP_VENDOR": "ttgo"} },
+    { "name": "vendor-waveshare", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "waveshare" }, "environment": { "BSP_VENDOR": "waveshare"} },
+    { "name": "vendor-wirelesstag", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "wirelesstag" }, "environment": { "BSP_VENDOR": "wirelesstag"} },
 
     {
       "name": "tier-official",
@@ -84,6 +84,7 @@
         }
       }
     },
+
     {
       "name": "stage-dev",
       "hidden": true,
@@ -114,6 +115,7 @@
         }
       }
     },
+
     {
       "name": "support-recommended",
       "hidden": true,

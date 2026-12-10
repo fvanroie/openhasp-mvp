@@ -2,6 +2,10 @@
   "version": 4,
   "configurePresets": [
     {
+      "name": "espressif-boards",
+      "displayName": "─── ESPRESSIF BOARDS ───"
+    },
+    {
       "name": "esp32-c3-lcdkit",
       "displayName": "ESP32-C3-LCDKit with GC9A01 LCD, speaker, knob, and LED - 4MB",
       "binaryDir": "build/esp32-c3-lcdkit",

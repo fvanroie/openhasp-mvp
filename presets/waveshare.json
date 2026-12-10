@@ -2,6 +2,10 @@
   "version": 4,
   "configurePresets": [
     {
+      "name": "waveshare-boards",
+      "displayName": "─── WAVESHARE BOARDS ───"
+    },
+    {
       "name": "esp32-c6-touch-amoled-2-06",
       "displayName": "ESP32-C6-Touch-AMOLED-2.06 with SH8601 display and FT6146 or CST820B touch - 16MB",
       "inherits": ["vendor-waveshare","target-esp32c6","psram-none","flash-16mb","tier-community","stage-dev"],
