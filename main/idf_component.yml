@@ -28,7 +28,7 @@ dependencies:
   lvgl/lvgl: 9.6.0
 # Manufacturer Board Configs
   espressif/esp_boards:
-    version: ~0.6.0
+    version: ">=0.7.3"
     rules:
       - if: "$BSP_VENDOR == espressif"
   espressif/m5stack_boards:
@@ -36,7 +36,7 @@ dependencies:
     rules:
       - if: "$BSP_VENDOR == m5stack"
   guition/guition_boards:
-    version: ">=0.2.4"
+    version: ">=0.3.0"
     rules:
       - if: "$BSP_VENDOR == guition"
   waveshare/waveshare_boards:

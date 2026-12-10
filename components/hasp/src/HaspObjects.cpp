@@ -1,6 +1,13 @@
 #include "HaspObjects.hpp"
 #include "Hasp.hpp"  // Complete definition of Hasp
 
+#include "src/widgets/roller/lv_roller_private.h"
+
+#include "props/HaspColors.hpp"
+#include "props/HaspCoords.hpp"
+#include "props/HaspEnums.hpp"
+#include "props/HaspProperties.hpp"
+
 #include <cctype>
 #include <cstring>
 #include <string>
@@ -12,6 +19,60 @@
 static const char *TAG = "OBJS";
 
 using lv_create_fn_t = lv_obj_t *(*)(lv_obj_t *);
+
+/** Roller missing getter/setters **/
+
+lv_roller_mode_t my_roller_get_mode(const lv_obj_t *obj)
+{
+    LV_CHECK_OBJ(obj, &lv_roller_class, return LV_ROLLER_MODE_NORMAL);
+
+    const lv_roller_t *roller = (const lv_roller_t *)obj;
+    return roller->mode;
+}
+
+const char *my_roller_get_options(const lv_obj_t *obj)
+{
+    LV_CHECK_OBJ(obj, &lv_roller_class, return NULL);
+
+    const lv_roller_t *roller = (const lv_roller_t *)obj;
+    const char *options = lv_roller_get_options(obj);
+
+    if (roller->mode == LV_ROLLER_MODE_INFINITE) {
+        for (uint32_t i = 1; i < roller->inf_page_cnt; i++) {
+            options = strchr(options, '\n') + 1;
+        }
+    }
+
+    return options;
+}
+
+void my_roller_set_options(lv_obj_t *obj, const char *options)
+{
+    LV_CHECK_OBJ(obj, &lv_roller_class, return);
+    LV_CHECK_ARG(options != NULL, return);
+
+    lv_roller_set_options(obj, options, my_roller_get_mode(obj));
+}
+
+void my_roller_set_mode(lv_obj_t *obj, lv_roller_mode_t mode)
+{
+    LV_CHECK_OBJ(obj, &lv_roller_class, return);
+
+    const char *options = my_roller_get_options(obj);
+    lv_roller_set_options(obj, options, mode);
+}
+
+static lv_obj_t *my_roller_create(lv_obj_t *parent)
+{
+    lv_obj_t *obj = lv_roller_create(parent);
+    if (obj == NULL)
+        return NULL;
+
+    lv_roller_set_options(obj, "", LV_ROLLER_MODE_NORMAL);
+    return obj;
+}
+
+/** Object Factory **/
 
 struct lv_obj_factory_entry_t
 {
@@ -31,7 +92,7 @@ static const lv_obj_factory_entry_t lv_obj_factory[] = {
     {"slider",       lv_slider_create,       &lv_slider_class},
     {"arc",          lv_arc_create,          &lv_arc_class},
     {"arclabel",     lv_arclabel_create,     &lv_arclabel_class},
-    {"roller",       lv_roller_create,       &lv_roller_class},
+    {"roller",       my_roller_create,       &lv_roller_class},
     {"dropdown",     lv_dropdown_create,     &lv_dropdown_class},
     {"object",       lv_obj_create,          &lv_obj_class},
     {"textarea",     lv_textarea_create,     &lv_textarea_class},
@@ -65,8 +126,8 @@ static bool is_metadata_key(const char *key)
         return false;
     }
 
-    return strcmp(key, "name") == 0 || strcmp(key, "class") == 0 || strcmp(key, "page") == 0 ||
-           strcmp(key, "delete") == 0;
+    return strcmp(key, "name") == 0 || strcmp(key, "class") == 0 || strcmp(key, "comment") == 0 ||
+           strcmp(key, "page") == 0 || strcmp(key, "delete") == 0;
 }
 }  // namespace
 
@@ -129,7 +190,7 @@ bool HaspObjects::parse(JsonObjectConst json, HaspParseContext &ctx)
         }
 
         // Decode json value into the property struct, true on success
-        if (json_to_property(obj, key, val, part, state, &prop, ctx)) {
+        if (json_to_property(obj, key, val, part, state, prop, ctx)) {
             lv_obj_set_property(obj, &prop);
             continue;
         }
@@ -504,7 +565,23 @@ lv_obj_t *HaspObjects::find_and_delete_or_create(JsonObjectConst json, HaspParse
 
     /* Skip line detection */
     if (!json["skip"].isNull() && json["skip"].as<bool>())
-        return nullptr;
+        return nullptr;  // Skip this object directive
+
+    // If a "page" field is present, attempt to resolve it and update the current page context
+    if (!json["page"].isNull()) {
+        if (const char *page_name = json["page"].as<const char *>()) {
+            lv_obj_t *page_obj = parent.pages.getByName(page_name);
+            if (page_obj) {
+                ctx.current_page = page_obj;
+                ESP_LOGI(TAG, "Page %s found, changing context", page_name);
+            } else {
+                ESP_LOGW(TAG, "Page %s does not exist", page_name);
+            }
+        } else {
+            ESP_LOGW(TAG, "Invalid page name in JSON, skipping...");
+            return nullptr;  // Invalid page name, skip this object
+        }
+    }
 
     /* Page is the default parent_obj */
     lv_obj_t *parent_obj = ctx.current_page;
@@ -515,14 +592,14 @@ lv_obj_t *HaspObjects::find_and_delete_or_create(JsonObjectConst json, HaspParse
         parent_obj = resolve_identifier(parentname, ctx);
         if (!parent_obj) {
             ESP_LOGW(TAG, "Parent %s not found, skipping...", parentname ? parentname : "nullptr");
-            return nullptr;
+            return nullptr;  // Invalid parent, skip this object
         }
         ESP_LOGD(TAG, "Parent %s found", parentname);
     }
 
     const char *name = json["name"].as<const char *>();
     if (!name || !*name) {
-        return nullptr;
+        return nullptr;  // Invalid name, skip this object
     }
 
     lv_obj_t *obj = find(parent_obj, name);
@@ -535,17 +612,17 @@ lv_obj_t *HaspObjects::find_and_delete_or_create(JsonObjectConst json, HaspParse
         } else {
             ESP_LOGW(TAG, "Object '%s' not found", name);
         }
-        return nullptr;
+        return nullptr;  // Deleted or not found, skip further processing
     }
 
     if (!obj) {
         if (!is_valid_base_name(name, false)) {
             ESP_LOGW(TAG, "Invalid object name: %s", name);
-            return nullptr;
+            return nullptr;  // Invalid name, skip this object
         }
         if (!name_is_available(parent_obj, name)) {
             ESP_LOGW(TAG, "Conflicting object name: %s", name);
-            return nullptr;
+            return nullptr;  // Name conflict, skip this object
         }
         const char *cls = json["class"].as<const char *>();
         ESP_LOGD(TAG, "Object %s not found, creating %s...", name, cls ? cls : "nullptr");
@@ -584,15 +661,44 @@ bool HaspObjects::reset_property(lv_obj_t *obj, const char *name, lv_part_t part
     return true;
 }
 
+static inline bool decode_boolean(JsonVariantConst value, lv_property_t &prop)
+{
+    if (value.is<bool>()) {
+        prop.enable = value.as<bool>();
+    } else if (value.is<int32_t>()) {
+        prop.enable = (value.as<int32_t>() != 0);
+    } else {
+        return false;
+    }
+    return true;
+}
+
+// Returns true if `prop.id` was found in `table`, storing decode success/failure in `result`.
+static bool try_decode_mapping(const HaspProperties::Mapping *items,
+    size_t count,
+    lv_property_t &prop,
+    JsonVariantConst value,
+    const char *name,
+    bool &result)
+{
+    const HaspProperties::Mapping *mapping = HaspProperties::find_mapping(items, count, prop.id);
+    if (mapping == nullptr) {
+        return false;
+    }
+
+    result = (mapping->decode != nullptr) && mapping->decode(prop, value, name);
+    return true;
+}
+
 bool HaspObjects::json_to_property(lv_obj_t *obj,
     const char *name,
     JsonVariantConst value,
     lv_part_t part,
     lv_state_t state,
-    lv_property_t *prop,
+    lv_property_t &prop,
     HaspParseContext &ctx)
 {
-    if (!obj || !name || !*name || !prop) {
+    if (!obj || !name || !*name) {
         return false;
     }
 
@@ -609,11 +715,12 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
         return false;
     }
 
-    // Initialize the 2 common fields up front; each branch writes its value and
+    // Initialize the 3 common fields up front; each branch writes its value and
     // any 2-word field (point, arg1/arg2) overwrites the selector 32-bit slot.
-    prop->id = prop_id;
-    prop->selector = static_cast<uint32_t>(part) | static_cast<uint32_t>(state);
-    // Set the 3rd field which holds the actual value below
+    prop.id = prop_id;
+    prop.num_u = 0U;
+    prop.selector = static_cast<uint32_t>(part) | static_cast<uint32_t>(state);
+    // Overwrite the field which holds the actual value below
 
     // Coordinates that allow lv_pct() and/or LV_SIZE_CONTENT
     switch (prop_id) {
@@ -629,7 +736,7 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
             //     return false;
             // }
 
-            if (value.is<int>()) {
+            if (value.is<int64_t>()) {
                 // Plain pixel coordinate
                 const int64_t num = value.as<int64_t>();
 
@@ -638,8 +745,8 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
                     return false;
                 }
 
-                prop->num = static_cast<int32_t>(num);
-                ESP_LOGD(TAG, "  # (0x%08" PRIX32 ") %s = %d", prop_id, name, prop->num);
+                prop.num = static_cast<int32_t>(num);
+                ESP_LOGD(TAG, "  # (0x%08" PRIX32 ") %s = %d", prop_id, name, prop.num);
                 return true;
             }
             if (value.is<const char *>()) {
@@ -653,7 +760,7 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
                         ESP_LOGW(TAG, "Content sizing not supported for %s", name);
                         return false;
                     }
-                    prop->num = LV_SIZE_CONTENT;
+                    prop.num = LV_SIZE_CONTENT;
                     ESP_LOGD(TAG, "  # (0x%08" PRIX32 ") %s = content", prop_id, name);
                     return true;
                 }
@@ -673,8 +780,8 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
                     return false;
                 }
 
-                prop->num = LV_PCT(static_cast<int32_t>(num));
-                ESP_LOGD(TAG, "  # (0x%08" PRIX32 ") %s = %d%%", prop_id, name, LV_COORD_GET_PCT(prop->num));
+                prop.num = LV_PCT(static_cast<int32_t>(num));
+                ESP_LOGD(TAG, "  # (0x%08" PRIX32 ") %s = %d%%", prop_id, name, LV_COORD_GET_PCT(prop.num));
                 return true;
             }
 
@@ -692,58 +799,78 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
 
     // The value type is encoded in the upper bits of the property ID.
     switch (prop_type) {
-        case LV_PROPERTY_TYPE_INT:
-            if (!value.is<int>()) {
+        case LV_PROPERTY_TYPE_INT: {
+            bool result = false;
+
+            if (try_decode_mapping(HaspCoords::property_handlers,
+                    HaspCoords::property_handler_count,
+                    prop,
+                    value,
+                    name,
+                    result)) {
+                return result;
+            }
+
+            if (try_decode_mapping(HaspEnums::property_handlers,
+                    HaspEnums::property_handler_count,
+                    prop,
+                    value,
+                    name,
+                    result)) {
+                return result;
+            }
+
+            if (!value.is<int32_t>()) {
                 ESP_LOGW(TAG, "Property not int");
                 return false;
             }
-            ESP_LOGD(TAG, "  * (0x%08" PRIX32 ") %s = %d", prop_id, name, prop->num);
+            prop.num = value.as<int32_t>();
+            ESP_LOGD(TAG, "  * (0x%08" PRIX32 ") %s = %d", prop_id, name, prop.num);
             return true;
+        }
 
         case LV_PROPERTY_TYPE_BOOL:
-            if (value.is<bool>()) {
-                prop->enable = value.as<bool>();
-            } else if (value.is<int>()) {
-                prop->enable = (value.as<int>() != 0);
-            } else {
-                ESP_LOGW(TAG, "Property not bool");
-                return false;
+            if (decode_boolean(value, prop)) {
+                ESP_LOGD(TAG, "  * (0x%08" PRIX32 ") %s = %s", prop_id, name, prop.enable ? "true" : "false");
+                return true;
             }
-            ESP_LOGD(TAG, "  * (0x%08" PRIX32 ") %s = %s", prop_id, name, prop->enable ? "true" : "false");
-            return true;
+            ESP_LOGW(TAG, "Property not bool");
+            return false;
 
         case LV_PROPERTY_TYPE_PRECISE:
-            if (!value.is<float>() && !value.is<int>()) {
+            if (!value.is<float>() && !value.is<int32_t>()) {
                 ESP_LOGW(TAG, "Property not precise");
                 return false;
             }
-            prop->precise = value.as<float>();
-            ESP_LOGD(TAG, "  * (0x%08" PRIX32 ") %s = %f", prop_id, name, prop->precise);
+            prop.precise = value.as<float>();
+            ESP_LOGD(TAG, "  * (0x%08" PRIX32 ") %s = %f", prop_id, name, prop.precise);
             return true;
 
         case LV_PROPERTY_TYPE_COLOR:
-            if (!parent.colors.fromJson(value, prop->color)) {
-                ESP_LOGW(TAG, "Property value is not a valid color string");
-                return false;
+            // if (!parent.colors.fromJson(value, prop.color)) {
+            //     ESP_LOGW(TAG, "Property value is not a valid color string");
+            //     return false;
+            // }
+            if (HaspColors::decode_color(prop, value, name)) {
             }
             ESP_LOGD(TAG,
                 "  * (0x%08" PRIX32 ") %s = #%02X%02X%02X",
                 prop_id,
                 name,
-                prop->color.red,
-                prop->color.green,
-                prop->color.blue);
+                prop.color.red,
+                prop.color.green,
+                prop.color.blue);
             return true;
 
         case LV_PROPERTY_TYPE_POINT: {
             const JsonVariantConst x = value["x"];
             const JsonVariantConst y = value["y"];
-            if (!x.is<int>() || !y.is<int>()) {
+            if (!x.is<int32_t>() || !y.is<int32_t>()) {
                 ESP_LOGW(TAG, "Property not point with x and y");
                 return false;
             }
-            prop->point.x = x.as<int>();
-            prop->point.y = y.as<int>();
+            prop.point.x = x.as<int32_t>();
+            prop.point.y = y.as<int32_t>();
             return true;
         }
 
@@ -753,7 +880,7 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
                 return false;
             }
             const char *str = value.as<const char *>();
-            prop->ptr = str;
+            prop.ptr = str;
             ESP_LOGD(TAG, "  * (0x%08" PRIX32 ") %s = %s", prop_id, name, str);
             return true;
         }
@@ -763,8 +890,8 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
                 return false;
             }
             const char *obj_name = value.as<const char *>();
-            prop->ptr = resolve_identifier(obj_name, ctx);
-            if (!prop->ptr) {
+            prop.ptr = resolve_identifier(obj_name, ctx);
+            if (!prop.ptr) {
                 ESP_LOGW(TAG, "Object %s not found", obj_name);
                 return false;
             }
@@ -777,8 +904,8 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
                 return false;
             }
             const char *font_name = value.as<const char *>();
-            prop->ptr = parent.fonts.getByName(font_name);
-            if (!prop->ptr) {
+            prop.ptr = parent.fonts.getByName(font_name);
+            if (!prop.ptr) {
                 ESP_LOGW(TAG, "Font %s not found", font_name);
                 return false;
             }
@@ -850,4 +977,22 @@ bool HaspObjects::property_to_json(lv_obj_t *obj, const char *property, JsonVari
 
     return true;
 #endif  // LV_USE_OBJ_PROPERTY
+}
+
+const char *HaspObjects::getAction(lv_obj_t *obj)
+{
+    // Implementation for getting action
+    return nullptr;  // Placeholder return value
+}
+
+const char *HaspObjects::getTag(lv_obj_t *obj)
+{
+    // Implementation for getting tag
+    return nullptr;  // Placeholder return value
+}
+
+const char *HaspObjects::getSwipe(lv_obj_t *obj)
+{
+    // Implementation for getting swipe
+    return nullptr;  // Placeholder return value
 }

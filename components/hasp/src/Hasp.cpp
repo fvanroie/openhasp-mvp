@@ -12,7 +12,7 @@ static const char *TAG = "HASP";
 #define HASP_PROPERTY_ID_TYPE2(id) (((id) >> LV_PROPERTY_TYPE2_SHIFT) & 0x0F)
 #define HASP_PROPERTY_ID_TYPE2(id) (((id) >> LV_PROPERTY_TYPE2_SHIFT) & 0x0F)
 
-Hasp::Hasp() : colors(*this), fonts(*this), objects(*this), pages(*this), styles(*this), parser(*this)
+Hasp::Hasp() : fonts(*this), objects(*this), pages(*this), styles(*this), parser(*this)
 {}
 
 void Hasp::test_property_ids()
@@ -50,12 +50,15 @@ void Hasp::init()
 
     lv_display_set_theme(display, th); /* Assign theme to display */
 
-    fonts.init();    // first so that styles can reference fonts
-    styles.init();   // second so that pages can reference styles
-    pages.init();    // third so that the current page can be set
+    fonts.init();   // first so that styles can reference fonts
+    styles.init();  // second so that pages can reference styles
+    // themes.init();   // third so that themes can reference styles
+    pages.init();    // fourth so that the current page can be set and uses the default theme
     objects.init();  // last so that objects can be created and referenced by name
     parser.init(QUEUE_LENGTH);
 
+    backlight.init("lcd_brightness");  // first so that idle can reference the backlight
+    idle.init(display, nullptr);       // last so that idle can reference the backlight
     // test_property_ids(); // for GitHub issue
 
     ESP_LOGI(TAG, "HASP initialized");

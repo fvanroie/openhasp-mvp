@@ -3,15 +3,16 @@
 #include <ArduinoJson.h>
 #include <string.h>
 
-#include "HaspColors.hpp"
 #include "HaspFonts.hpp"
 #include "HaspObjects.hpp"
 #include "HaspPages.hpp"
 #include "HaspParser.hpp"
 #include "HaspStyles.hpp"
 
+#include "HaspBacklight.hpp"
+#include "HaspIdle.hpp"
+
 #include "utils/HaspParseContext.hpp"
-#include "utils/hasp_enums.hpp"
 
 #include "utils/HaspMessage.hpp"
 #include "utils/HaspMessageReader.hpp"
@@ -50,12 +51,14 @@ class Hasp {
     bool parse_json_array(const char *topic, JsonArrayConst json, HaspParseContext &ctx);
     bool parse_json_string(const char *topic, const char *value, HaspParseContext &ctx);
 
-    HaspColors colors;
     HaspFonts fonts;
     HaspObjects objects;
     HaspPages pages;
     HaspStyles styles;
     HaspParser parser;
+
+    HaspBacklight backlight{ *this };
+    HaspIdle idle{ *this, backlight };
 
     bool enqueue(HaspMessage &msg);
 

@@ -35,11 +35,15 @@ class HaspObjects {
         JsonVariantConst value,
         lv_part_t part,
         lv_state_t state,
-        lv_property_t *prop,
+        lv_property_t &prop,
         HaspParseContext &ctx);
 #endif
 
     bool property_to_json(lv_obj_t *obj, const char *property, JsonVariant output);
+
+    const char *getAction(lv_obj_t *obj);
+    const char *getTag(lv_obj_t *obj);
+    const char *getSwipe(lv_obj_t *obj);
 
   private:
     friend class HaspParser;
