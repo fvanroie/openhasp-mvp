@@ -2,7 +2,7 @@
 # ESP32 common defaults
 # ============================================================
 
-CONFIG_OPENHASP_LVGL_BUFFER_SIZE=32768
+CONFIG_OPENHASP_LVGL_BUFFER_SIZE=24576
 
 # LVGL software rendering, uses twice CONFIG_LV_DRAW_THREAD_STACK_SIZE
 CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
