@@ -26,18 +26,31 @@ extern "C" {
 // #include "dev_ledc_ctrl.h"
 #include "gen_board_device_custom.h"
 
+typedef struct {
+    void *brightness_handle;
+    const char *brightness_device;
+    const char *power_device;
+
+    uint8_t brightness;
+    bool power;
+
+    bool has_brightness;
+    bool has_power;
+} board_lvgl_backlight_t;
+
 typedef struct
 {
     /* Immutable board policy for this LVGL display. */
     const dev_custom_lvgl_displays_t *lvgl_cfg;
 
     /* BMGR-resolved device objects. */
-    dev_display_lcd_handles_t *lcd;
+    dev_display_lcd_handles_t *lcd_handles;
     dev_display_lcd_config_t *lcd_cfg;
-    dev_lcd_touch_handles_t *touch;
+    dev_lcd_touch_handles_t *touch_handles; // Pointer to the touch handles for this display, if any.
 
     /* Optional backlight BMGR object. */
-    void *backlight;
+    // void *backlight;
+    board_lvgl_backlight_t backlight;
 
     /* LVGL object created from the above. */
     lv_display_t *lv_display;

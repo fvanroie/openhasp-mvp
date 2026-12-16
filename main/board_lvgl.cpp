@@ -93,19 +93,37 @@ static void apply_touch_rotation(esp_lcd_touch_handle_t tp, esp_lv_adapter_rotat
     }
 }
 
-static esp_err_t board_lvgl_attach_touch(board_lvgl_display_t *d)
+static esp_err_t board_lvgl_get_device_handle(const char *name, void **handle)
 {
-    if (!d->touch) {
-        return ESP_OK;
+    if (!name || !name[0] || !handle) {
+        return ESP_ERR_INVALID_ARG;
     }
 
-    if (!d->touch->touch_handle) {
+    *handle = nullptr;
+    return esp_board_manager_get_device_handle(name, handle);
+}
+
+static esp_err_t board_lvgl_attach_touch(board_lvgl_display_t *d)
+{
+    const char *touch_name = static_cast<const char *>(d->lvgl_cfg->touch);
+    if (!touch_name || !touch_name[0]) {
+        return ESP_OK;  // No touch device configured for this display, so nothing to attach.
+    }
+
+    // Resolve the touch device handle from BMGR
+    dev_lcd_touch_handles_t *touch_handles = nullptr;
+    esp_err_t ret = board_lvgl_get_device_handle(touch_name, (void **)&touch_handles);
+    if (ret != ESP_OK) {
+        return ret;
+    }
+
+    if (!touch_handles || !touch_handles->touch_handle) {
         ESP_LOGE(TAG, "Touch device '%s' has no touch handle", d->lvgl_cfg->touch);
         return ESP_ERR_INVALID_STATE;
     }
 
-    apply_touch_rotation(d->touch->touch_handle, ESP_LV_ADAPTER_ROTATE_0);
-    esp_lv_adapter_touch_config_t cfg = ESP_LV_ADAPTER_TOUCH_DEFAULT_CONFIG(d->lv_display, d->touch->touch_handle);
+    apply_touch_rotation(touch_handles->touch_handle, ESP_LV_ADAPTER_ROTATE_0);
+    esp_lv_adapter_touch_config_t cfg = ESP_LV_ADAPTER_TOUCH_DEFAULT_CONFIG(d->lv_display, touch_handles->touch_handle);
 
     cfg.callbacks = (typeof(cfg.callbacks)){ 0 };
 
@@ -125,28 +143,34 @@ static esp_err_t board_lvgl_attach_touch(board_lvgl_display_t *d)
 
 static esp_err_t board_lvgl_attach_backlight(board_lvgl_display_t *d)
 {
-    if (!d->backlight) {
-        return ESP_OK;
+    auto &bl = d->backlight;
+
+    bl.brightness = 50;
+    bl.power = true;
+
+    const char *brightness = static_cast<const char *>(d->lvgl_cfg->backlight);
+    const char *power = static_cast<const char *>(d->lvgl_cfg->backlight_power);
+
+    if (brightness && brightness[0]) {
+        esp_err_t ret = esp_board_manager_get_device_handle(brightness, &bl.brightness_handle);
+
+        if (ret != ESP_OK) {
+            return ret;
+        }
+
+        bl.brightness_device = brightness;
+        bl.has_brightness = true;
     }
 
-    /*
-     * Do NOT initialize LEDC here.
-     *
-     * BMGR already initialized:
-     *
-     *     ledc_backlight
-     *
-     * and initialized:
-     *
-     *     lcd_brightness
-     *
-     * We merely associate that device with this LVGL display.
-     */
+    if (power && power[0]) {
+        bl.power_device = power;
+        bl.has_power = true;
+    }
+
+    // Apply initial hardware state.
+    // Implementation depends on the underlying device APIs.
 
     return ESP_OK;
-    /* return dev_ledc_ctrl_set_percent(
-        d->backlight,
-        100); */
 }
 
 /*
@@ -244,11 +268,11 @@ static lv_display_t *board_lvgl_register_display(const dev_display_lcd_handles_t
     const bool enable_ppa_accel = false;
 #endif
 
-    /*
-     * SPI/I80/PARLIO use the "OTHER" adapter path.
-     *
-     * This is also the path used by the adapter for SPI/I2C/I80/QSPI.
-     */
+/*
+ * SPI/I80/PARLIO use the "OTHER" adapter path.
+ *
+ * This is also the path used by the adapter for SPI/I2C/I80/QSPI.
+ */
 #if CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUB_PARLIO_SUPPORT == 1 || \
     CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUB_I80_SUPPORT == 1 || CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUB_SPI_SUPPORT == 1
 
@@ -406,61 +430,31 @@ static lv_display_t *board_lvgl_register_display(const dev_display_lcd_handles_t
     return NULL;
 }
 
-static esp_err_t board_lvgl_resolve_devices(board_lvgl_display_t *d)
-{
-    esp_err_t ret;
-    void *handle = NULL;
-
-    ret = esp_board_manager_get_device_handle(d->lvgl_cfg->lcd, &handle);
-    if (ret != ESP_OK) {
-        return ret;
-    }
-
-    d->lcd = (dev_display_lcd_handles_t *)handle;
-
-    ret = esp_board_manager_get_device_config(d->lvgl_cfg->lcd, (void **)&d->lcd_cfg);
-    if (ret != ESP_OK) {
-        return ret;
-    }
-
-    const char *touch_name = static_cast<const char *>(d->lvgl_cfg->touch);
-    if (touch_name && touch_name[0]) {
-        ret = esp_board_manager_get_device_handle(touch_name, &handle);
-        if (ret != ESP_OK) {
-            return ret;
-        }
-
-        d->touch = (dev_lcd_touch_handles_t *)handle;
-    }
-
-    /*
-     * Backlight is another BMGR device dependency.
-     * It can be NULL or "" if there is not backlight control.
-     */
-    const char *backlight = (const char *)d->lvgl_cfg->backlight;
-    if (backlight && backlight[0] != '\0') {
-        ret = esp_board_manager_get_device_handle(backlight, &handle);
-        if (ret != ESP_OK) {
-            return ret;
-        }
-
-        d->backlight = handle;
-    }
-
-    return ESP_OK;
-}
-
 static esp_err_t board_lvgl_create_lv_display(board_lvgl_display_t *d)
 {
-    d->lv_display = board_lvgl_register_display(d->lcd, d->lcd_cfg, d->lvgl_cfg);
+    dev_display_lcd_handles_t *lcd_handles;
+    dev_display_lcd_config_t *lcd_cfg;
+    const char *lcd_name = static_cast<const char *>(d->lvgl_cfg->lcd);
 
+    // Resolve the LCD device handle and configuration from BMGR.
+    esp_err_t ret = board_lvgl_get_device_handle(lcd_name, (void **)&lcd_handles);
+    if (ret != ESP_OK) {
+        return ret;
+    }
+
+    ret = esp_board_manager_get_device_config(lcd_name, (void **)&lcd_cfg);
+    if (ret != ESP_OK) {
+        return ret;
+    }
+
+    // Create the LVGL display object using the resolved LCD handles and configuration.
+    d->lv_display = board_lvgl_register_display(lcd_handles, lcd_cfg, d->lvgl_cfg);
     if (!d->lv_display) {
         return ESP_FAIL;
     }
 
     /*
      * esp_lv_adapter owns LVGL user_data.
-     *
      * driver_data is our application-owned context.
      */
     lv_display_set_driver_data(d->lv_display, d);
@@ -477,19 +471,13 @@ static esp_err_t board_lvgl_display_create(const dev_custom_lvgl_displays_t *lvg
     *out = NULL;
 
     board_lvgl_display_t *d = (board_lvgl_display_t *)calloc(1, sizeof(*d));
-
-    if (!d) {
+    if (d) {
+        d->lvgl_cfg = lvgl_cfg;
+    } else {
         return ESP_ERR_NO_MEM;
     }
 
-    d->lvgl_cfg = lvgl_cfg;
-
-    esp_err_t ret = board_lvgl_resolve_devices(d);
-    if (ret != ESP_OK) {
-        goto fail;
-    }
-
-    ret = board_lvgl_create_lv_display(d);
+    esp_err_t ret = board_lvgl_create_lv_display(d);
     if (ret != ESP_OK) {
         goto fail;
     }
@@ -525,33 +513,29 @@ fail:
 esp_err_t board_lvgl_init(void)
 {
     dev_custom_lvgl_config_t *cfg = NULL;
-
     esp_err_t ret = esp_board_manager_get_device_config("lvgl", (void **)&cfg);
-
     if (ret != ESP_OK) {
         return ret;
-    }
-
-    if (!cfg) {
+    } else if (!cfg) {
         return ESP_ERR_INVALID_STATE;
     }
 
+    // Initialize the LVGL adapter with default configuration.
     esp_lv_adapter_config_t adapter_cfg = ESP_LV_ADAPTER_DEFAULT_CONFIG();
-
     ret = esp_lv_adapter_init(&adapter_cfg);
     if (ret != ESP_OK) {
         return ret;
     }
 
+    // Create and register each LVGL display defined in the board configuration.
     for (size_t i = 0; i < BOARD_LVGL_ARRAY_SIZE(cfg->displays); ++i) {
         const dev_custom_lvgl_displays_t *lvgl_cfg = &cfg->displays[i];
 
         if (!lvgl_cfg->lcd || !lvgl_cfg->lcd[0]) {
-            continue;
+            continue;  // Skip empty display entries.
         }
 
         board_lvgl_display_t *d = NULL;
-
         ret = board_lvgl_display_create(lvgl_cfg, &d);
         if (ret != ESP_OK) {
             ESP_LOGE(TAG, "Failed to create LVGL display '%s': %s", lvgl_cfg->lcd, esp_err_to_name(ret));
