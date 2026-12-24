@@ -30,7 +30,7 @@
 #include "hasp_wifi.hpp"
 
 #include "Hasp.hpp"
-#include "credentials.hpp"
+// #include "credentials.hpp"
 
 static const char *TAG = "main";
 
