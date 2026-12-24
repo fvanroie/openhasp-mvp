@@ -136,6 +136,7 @@ devices:
         - lcd: display_lcd
           touch: touch
           backlight: lcd_brightness
+          backlight_power: null
           rotation: 0
     depends_on:                  # Optional; initialization dependencies (list of device names)
       - display_lcd

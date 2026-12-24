@@ -10,6 +10,7 @@ devices:
         - lcd: display_lcd
           touch: lcd_touch
           backlight: lcd_brightness
+          backlight_power: null
           rotation: 0
     depends_on:
       - display_lcd

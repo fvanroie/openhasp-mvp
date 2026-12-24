@@ -6,7 +6,8 @@ devices:
     displays:
     - lcd: display_lcd
       touch: lcd_touch
-      backlight: NULL  # Always on, no backlight control
+      backlight: null  # Always on, no backlight control
+      backlight_power: null
       rotation: 0
   depends_on:
   - display_lcd
