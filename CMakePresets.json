@@ -1193,16 +1193,16 @@
       "binaryDir": "build/jc1060p470",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc1060p470",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
-        "IDF_TARGET": "esp32"
+        "IDF_TARGET": "esp32p4"
       },
       "environment": {
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
-        "CHIP_REVISION": "",
+        "CHIP_REVISION": ".v1",
         "BSP_VENDOR": "guition",
-        "CHIP_FAMILY": "esp32",
+        "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "jc1060p470",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
       },
@@ -1226,16 +1226,16 @@
       "binaryDir": "build/jc1060p470-i-w-y",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc1060p470-i-w-y",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
-        "IDF_TARGET": "esp32"
+        "IDF_TARGET": "esp32p4"
       },
       "environment": {
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
-        "CHIP_REVISION": "",
+        "CHIP_REVISION": ".v1",
         "BSP_VENDOR": "guition",
-        "CHIP_FAMILY": "esp32",
+        "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "jc1060p470_i_w_y",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
       },

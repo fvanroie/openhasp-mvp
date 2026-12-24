@@ -116,7 +116,7 @@
     {
       "name": "jc1060p470",
       "displayName": "Guition JC1060P470C_I_W (without enclosure) - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32p4v1","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc1060p470",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -125,7 +125,7 @@
     {
       "name": "jc1060p470-i-w-y",
       "displayName": "Guition JC1060P470C_I_W_Y (with enclosure, IP101 Ethernet) - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32p4v1","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc1060p470_i_w_y",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"

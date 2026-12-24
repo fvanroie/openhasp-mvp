@@ -3,7 +3,7 @@
 	"build": {
 		"dockerfile": "Dockerfile",
 		"args": {
-			"DOCKER_TAG": "latest"
+			"DOCKER_TAG": "v6.1.1"
 		}
 	},
 	"containerEnv": {
