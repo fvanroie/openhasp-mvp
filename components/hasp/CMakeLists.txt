@@ -16,6 +16,7 @@ idf_component_register(
         bblanchon__arduinojson
         lvgl__lvgl
         espressif__esp_lvgl_adapter
+        espressif__esp_board_manager  # HaspBacklight
     PRIV_REQUIRES
         esp_timer
         heap
