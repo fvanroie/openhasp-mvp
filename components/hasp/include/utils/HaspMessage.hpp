@@ -115,107 +115,169 @@ class HaspMessage {
     }
 
     /**
-     * @brief Assigns an existing topic buffer pointer, optionally transferring ownership.
-     * @param ptr Topic buffer pointer.
-     * @param owned `true` if `release()` should free `ptr` with `heap_caps_free`.
+     * @brief Assigns an existing topic buffer, optionally taking ownership.
+     *
+     * Replaces the current topic pointer. Ownership transfers to this message
+     * when owned is true. Otherwise, the caller retains responsibility for
+     * the buffer lifetime.
+     *
+     * If ptr is the same pointer already stored, ownership is updated without
+     * freeing the buffer.
+     *
+     * @param ptr Null-terminated topic buffer, or nullptr to clear the topic.
+     * @param owned True to transfer ownership; release() will use heap_caps_free().
      */
     void set_topic_ptr(char *ptr, bool owned = true)
     {
-        free_topic();
-        _topic = ptr;
-        _free_topic = (ptr != nullptr && owned) ? 1U : 0U;
+        if (ptr != _topic) {
+            free_topic();
+            _topic = ptr;
+        }
+
+        _free_topic = (ptr && owned) ? 1U : 0U;
     }
 
     /**
-     * @brief Attaches a non-owned binary payload buffer without freeing it.
-     * @param bytes Pointer to payload bytes.
-     * @param size Payload length in bytes (must not exceed `kMaxPayloadBytes`).
-     * @return `true` if set, `false` if `size` exceeds `kMaxPayloadBytes`.
+     * @brief Attaches a non-owned binary payload buffer.
+     *
+     * Replaces the current payload without taking ownership of the supplied
+     * memory. The caller must ensure that the buffer remains valid for the
+     * lifetime of the message.
+     *
+     * A nullptr with zero length represents an empty payload.
+     *
+     * @param bytes Pointer to payload bytes (may be nullptr if size is zero).
+     * @param size Payload length in bytes (must not exceed kMaxPayloadBytes).
+     * @return True on success. On failure, the message remains unchanged.
      */
     bool static_msg_bin(const void *bytes, size_t size)
     {
-        free_payload();
-        if (size > kMaxPayloadBytes) {
+        if (size > kMaxPayloadBytes || (!bytes && size > 0)) {
             return false;
         }
-        _payload = static_cast<char *>(const_cast<void *>(bytes));
-        _payload_len = static_cast<uint32_t>(size);
+
+        char *ptr = const_cast<char *>(static_cast<const char *>(bytes));
+
+        if (ptr != _payload) {
+            free_payload();
+            _payload = ptr;
+        }
+
+        _payload_len = ptr ? static_cast<uint32_t>(size) : 0U;
         _free_payload = 0U;
+
         return true;
     }
 
     /**
-     * @brief Attaches a non-owned null-terminated text payload without freeing it.
-     * @param str Null-terminated text string (must not exceed `kMaxPayloadBytes`).
-     * @return `true` if set, `false` if length exceeds `kMaxPayloadBytes`.
+     * @brief Attaches a non-owned null-terminated text payload.
+     *
+     * The supplied string is not copied or freed. Its lifetime must exceed
+     * the lifetime of the message or until the payload is replaced.
+     *
+     * @param str Null-terminated text string (must not exceed kMaxPayloadBytes).
+     * @return True if attached successfully, false if str is null or too large.
+     *         On failure, the message remains unchanged.
      */
     bool static_msg_txt(const char *str)
     {
-        return static_msg_bin(str, str ? std::strlen(str) : 0);
+        if (!str) {
+            return false;
+        }
+
+        return static_msg_bin(str, std::strlen(str));
     }
 
     /**
-     * @brief Allocates and copies a binary payload, preferring PSRAM and appending `'\0'`.
-     * @param bytes Source bytes to copy.
-     * @param size Number of payload bytes (must not exceed `kMaxPayloadBytes`).
-     * @param prefer_psram `true` to try PSRAM (`MALLOC_CAP_SPIRAM`) before internal RAM.
-     * @return `true` on success, `false` on invalid arguments, oversized payload, or OOM.
+     * @brief Allocates and copies a binary payload, preferring PSRAM.
+     *
+     * Allocates size + 1 bytes and appends a null terminator while preserving
+     * the original binary payload length. The existing message is replaced
+     * only after allocation and copying succeed.
+     *
+     * @param bytes Source data (may be nullptr only when size is zero).
+     * @param size Number of payload bytes (must not exceed kMaxPayloadBytes).
+     * @param prefer_psram Try PSRAM before internal RAM when true.
+     * @return True on success. On failure, the existing message is unchanged.
      */
     bool copy_msg_bin(const void *bytes, size_t size, bool prefer_psram = true)
     {
-        free_payload();
         if (size > kMaxPayloadBytes || (!bytes && size > 0)) {
             return false;
         }
-        // Reserve 1 byte for '\0' for text/JSONL consumers while storing raw `size`.
+
         char *buf = alloc_buffer(size + 1, prefer_psram);
         if (!buf) {
             return false;
         }
+
         if (size > 0) {
             std::memcpy(buf, bytes, size);
         }
         buf[size] = '\0';
+
+        free_payload();
+
         _payload = buf;
         _payload_len = static_cast<uint32_t>(size);
         _free_payload = 1U;
+
         return true;
     }
 
     /**
      * @brief Allocates and copies a null-terminated text payload, preferring PSRAM.
-     * @param str Null-terminated text string (length must not exceed `kMaxPayloadBytes`).
-     * @param prefer_psram `true` to try PSRAM (`MALLOC_CAP_SPIRAM`) before internal RAM.
-     * @return `true` on success, `false` if `str` is null, too large, or OOM.
+     *
+     * The existing payload is replaced only if allocation and copying succeed.
+     * The allocated buffer includes a trailing null terminator and is owned
+     * by this message.
+     *
+     * @param str Null-terminated source string (must not be nullptr).
+     * @param prefer_psram Try PSRAM before internal RAM when true.
+     * @return True on success, false if str is null, too large, or allocation
+     *         fails. On failure, the existing payload remains unchanged.
      */
     bool copy_msg_txt(const char *str, bool prefer_psram = true)
     {
         if (!str) {
-            free_payload();
             return false;
         }
+
         return copy_msg_bin(str, std::strlen(str), prefer_psram);
     }
 
     /**
-     * @brief Assigns an existing payload buffer pointer, optionally transferring ownership.
-     * @param ptr Payload buffer pointer.
-     * @param size Payload byte length (must not exceed `kMaxPayloadBytes`).
-     * @param owned `true` if `release()` should free `ptr` with `heap_caps_free`.
-     * @return `true` on success, `false` if `size` exceeds `kMaxPayloadBytes`.
+     * @brief Assigns an existing payload buffer, optionally taking ownership.
+     *
+     * Replaces the current payload pointer and length. Ownership transfers to
+     * this message only when the operation succeeds and `owned` is true.
+     *
+     * If `ptr` is the same pointer already stored, its length and ownership
+     * flag are updated without freeing the buffer.
+     *
+     * @param ptr Payload buffer pointer. May be nullptr only when size is zero.
+     * @param size Payload length in bytes (must not exceed kMaxPayloadBytes).
+     * @param owned True to transfer ownership; release() will use heap_caps_free().
+     * @return True on success. On failure, the message remains unchanged and
+     *         no ownership transfer occurs.
      */
     bool set_msg_ptr(char *ptr, size_t size, bool owned = true)
     {
-        free_payload();
-        if (size > kMaxPayloadBytes) {
-            if (ptr && owned) {
-                heap_caps_free(ptr);
-            }
+        if (size > kMaxPayloadBytes || (!ptr && size > 0)) {
             return false;
         }
-        _payload = ptr;
+
+        if (ptr != _payload) {
+            free_payload();
+            _payload = ptr;
+        }
+
+        // if the same pointer was previously owned and you call this with owned=false,
+        // ownership is deliberately relinquished. The caller must then take responsibility
+        // for freeing it.
         _payload_len = ptr ? static_cast<uint32_t>(size) : 0U;
-        _free_payload = (ptr != nullptr && owned) ? 1U : 0U;
+        _free_payload = (ptr && owned) ? 1U : 0U;
+
         return true;
     }
 
@@ -247,7 +309,11 @@ class HaspMessage {
     }
 
     /**
-     * @brief Frees any owned topic/payload buffers and resets message fields.
+     * @brief Releases all owned buffers and resets the message.
+     *
+     * Frees the topic and payload only when their respective ownership flags
+     * are set. Non-owned buffers are never freed.
+     * Safe to call repeatedly.
      */
     void release()
     {
@@ -257,9 +323,14 @@ class HaspMessage {
     }
 
     /**
-     * @brief Clears internal buffer pointers and lengths without freeing memory.
+     * @brief Detaches all buffers without freeing them.
      *
-     * Use after transferring ownership of a trivially copied envelope into a FreeRTOS queue.
+     * Clears all pointers, lengths, source and ownership flags. The memory
+     * previously referenced by this message is left untouched.
+     *
+     * Use after transferring ownership of a trivially copied envelope to
+     * another object or a successfully submitted FreeRTOS queue.
+     * The receiving copy becomes responsible for releasing the buffers.
      */
     void detach()
     {
@@ -267,16 +338,18 @@ class HaspMessage {
         _payload = nullptr;
         _payload_len = 0U;
         _source = 0U;
+        _free_topic = 0U;
+        _free_payload = 0U;
     }
 
   private:
     char *_topic = nullptr;
     char *_payload = nullptr;
-    uint32_t _payload_len : 20;
-    uint32_t _reserved : 6;
-    uint32_t _source : 4;
-    uint32_t _free_topic : 1;
-    uint32_t _free_payload : 1;
+    uint32_t _payload_len : 20 = 0;
+    uint32_t _reserved : 6 = 0;
+    uint32_t _source : 4 = 0;
+    uint32_t _free_topic : 1 = 0;
+    uint32_t _free_payload : 1 = 0;
 
     static char *alloc_buffer(size_t bytes, bool prefer_psram)
     {

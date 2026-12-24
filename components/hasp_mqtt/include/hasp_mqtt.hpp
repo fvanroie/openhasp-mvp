@@ -90,9 +90,5 @@ class HaspMqtt : public HaspService {
     void on_network_down();
 
     void on_mqtt_data(esp_mqtt_event_handle_t event);
-    void handle_single_frame_mqtt(const char *topic, const char *data, size_t len);
-    void handle_chunked_mqtt(
-        const char *topic, const char *data, size_t chunk_len, size_t offset, size_t total_len, uint32_t now_ms);
-
     void subscribe_to_topics();
 };

@@ -288,89 +288,42 @@ void HaspMqtt::mqtt_event_handler(void *arg, esp_event_base_t, int32_t id, void 
  */
 void HaspMqtt::on_mqtt_data(esp_mqtt_event_handle_t event)
 {
-    if (!event) {
+    // Input validation: negative lengths or null pointers for non-zero lengths are invalid
+    if (!event || event->topic_len < 0 || event->data_len < 0 || event->current_data_offset < 0 ||
+        event->total_data_len < 0 || (event->topic_len > 0 && !event->topic) || (event->data_len > 0 && !event->data)) {
+        ESP_LOGW(TAG, "Ignoring MQTT event with invalid metadata");
         return;
     }
 
-    char topic_buf[128];
-    const char *topic_ptr = nullptr;
-    if (event->topic && event->topic_len > 0) {
-        const size_t tlen = static_cast<size_t>(event->topic_len);
-        const size_t copy_len = (tlen < sizeof(topic_buf) - 1) ? tlen : (sizeof(topic_buf) - 1);
-        std::memcpy(topic_buf, event->topic, copy_len);
-        topic_buf[copy_len] = '\0';
-        topic_ptr = topic_buf;
-    }
-
-    const size_t chunk_len = (event->data && event->data_len > 0) ? static_cast<size_t>(event->data_len) : 0U;
-    const size_t offset = (event->current_data_offset > 0) ? static_cast<size_t>(event->current_data_offset) : 0U;
-    const size_t total_len =
-        (event->total_data_len > 0) ? static_cast<size_t>(event->total_data_len) : (offset + chunk_len);
-    const bool is_split = (offset > 0) || (total_len > chunk_len);
-
-    if (offset == 0 && _writer.is_assembling()) {
+    if (event->current_data_offset == 0 && _writer.is_assembling()) {
         ESP_LOGW(TAG, "Aborting unfinished previous MQTT chunk stream before new message");
         _writer.abort_stream();
     }
 
-    if (is_split) {
-        if (offset > 0 && !_writer.is_assembling()) {
-            ESP_LOGW(TAG,
-                "Ignoring orphan MQTT chunk at offset %u with no active stream",
-                static_cast<unsigned>(offset));
-            return;
-        }
-        const uint32_t now_ms = static_cast<uint32_t>(xTaskGetTickCount() * portTICK_PERIOD_MS);
-        handle_chunked_mqtt(topic_ptr, event->data, chunk_len, offset, total_len, now_ms);
-    } else {
-        handle_single_frame_mqtt(topic_ptr, event->data, chunk_len);
-    }
-}
+    const uint32_t now_ms = static_cast<uint32_t>(xTaskGetTickCount() * portTICK_PERIOD_MS);
+    const auto status = _writer.append_chunk(event->topic,
+        event->topic_len,
+        event->data,
+        event->data_len,
+        event->current_data_offset,
+        event->total_data_len,
+        now_ms);
 
-/**
- * @brief Constructs and enqueues a complete single-frame MQTT `HaspMessage`.
- * @param topic Null-terminated topic string (may be `nullptr`).
- * @param data Pointer to payload bytes.
- * @param len Payload length in bytes.
- */
-void HaspMqtt::handle_single_frame_mqtt(const char *topic, const char *data, size_t len)
-{
-    HaspMessage msg;
-    if (!_writer.build_copied_bin(msg, topic, data, len, true, true)) {
-        ESP_LOGE(TAG, "Failed to build single-frame MQTT HaspMessage (%u bytes)", static_cast<unsigned>(len));
-        return;
-    }
-
-    if (!hasp.enqueue(msg)) {
-        msg.release();
-    }
-}
-
-/**
- * @brief Appends a chunk to the PSRAM reassembler and enqueues once the full payload arrives.
- * @param topic Topic string for the first chunk of a stream (may be `nullptr`).
- * @param data Pointer to chunk bytes.
- * @param chunk_len Number of bytes in `data`.
- * @param offset Byte offset of `data` within the full MQTT message.
- * @param total_len Total byte length of the full MQTT message.
- * @param now_ms Current monotonic timestamp in milliseconds for stream timeout tracking.
- */
-void HaspMqtt::handle_chunked_mqtt(
-    const char *topic, const char *data, size_t chunk_len, size_t offset, size_t total_len, uint32_t now_ms)
-{
-    const auto status = _writer.append_chunk(topic, data, chunk_len, now_ms);
     if (status != HaspMessageWriter::AppendStatus::Ok) {
         ESP_LOGE(TAG, "MQTT chunk append failed (%u)", static_cast<unsigned>(status));
         _writer.abort_stream();
         return;
     }
 
-    if (offset + chunk_len >= total_len) {
+    if (_writer.is_complete()) {
         HaspMessage msg;
         if (_writer.finalize_chunked(msg)) {
             if (!hasp.enqueue(msg)) {
                 msg.release();
+                ESP_LOGW(TAG, "Failed to enqueue MQTT message");
             }
+        } else {
+            ESP_LOGE(TAG, "Failed to finalize chunked MQTT HaspMessage");
         }
     }
 }

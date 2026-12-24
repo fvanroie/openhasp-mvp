@@ -46,6 +46,8 @@ class LvfsFileReader final : public HaspStreamReader {
         _position = 0;
         _open_res = LV_FS_RES_NOT_EX;
 
+        reset_buffered_state();
+
         if (!path || !*path) {
             return false;
         }
@@ -62,6 +64,7 @@ class LvfsFileReader final : public HaspStreamReader {
             lv_fs_close(&_file);
             _is_open = false;
         }
+        reset_buffered_state();
     }
 
     /**
@@ -82,10 +85,11 @@ class LvfsFileReader final : public HaspStreamReader {
         return _open_res;
     }
 
-    int read() override
+  protected:
+    int rawRead() override
     {
         if (!_is_open) {
-            return -1;
+            return -2;
         }
         uint8_t byte = 0;
         uint32_t bytes_read = 0;
@@ -97,34 +101,44 @@ class LvfsFileReader final : public HaspStreamReader {
         return static_cast<int>(byte);
     }
 
-    size_t readBytes(char *buffer, size_t length) override
+    size_t rawReadBytes(char *buffer, size_t length) override
     {
         if (!_is_open || !buffer || length == 0) {
             return 0;
         }
-        uint32_t bytes_read = 0;
-        const lv_fs_res_t res = lv_fs_read(&_file, buffer, static_cast<uint32_t>(length), &bytes_read);
-        if (res != LV_FS_RES_OK || bytes_read == 0) {
+
+        if (length > UINT32_MAX) {
             return 0;
         }
-        _position += static_cast<size_t>(bytes_read);
-        return static_cast<size_t>(bytes_read);
+
+        uint32_t bytes_read = 0;
+        const lv_fs_res_t res = lv_fs_read(&_file, buffer, static_cast<uint32_t>(length), &bytes_read);
+
+        if (res != LV_FS_RES_OK) {
+            return 0;
+        }
+
+        _position += bytes_read;
+        return bytes_read;
     }
 
-    bool seek_to(size_t offset) override
+    bool rawSeekTo(size_t offset) override
     {
-        if (!_is_open) {
+        if (!_is_open || offset > UINT32_MAX) {
             return false;
         }
+
         const lv_fs_res_t res = lv_fs_seek(&_file, static_cast<uint32_t>(offset), LV_FS_SEEK_SET);
+
         if (res != LV_FS_RES_OK) {
             return false;
         }
+
         _position = offset;
         return true;
     }
 
-    size_t position() const override
+    size_t rawPosition() const override
     {
         return _position;
     }

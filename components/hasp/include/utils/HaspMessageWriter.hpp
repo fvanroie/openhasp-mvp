@@ -21,16 +21,18 @@ class HaspMessageWriter {
   public:
     /** @brief Outcome status returned by `append_chunk()`. */
     enum class AppendStatus : uint8_t {
-        Ok,           //!< Chunk accepted and appended (or stream started/refreshed).
-        Overflow,     //!< Appending chunk would exceed allocated capacity; stream was aborted.
-        AllocFailed,  //!< PSRAM or heap allocation failed when starting a stream.
+        Ok,            //!< Chunk accepted and appended (or stream started/refreshed).
+        Overflow,      //!< Appending chunk would exceed allocated capacity; stream was aborted.
+        AllocFailed,   //!< PSRAM or heap allocation failed when starting a stream.
+        InvalidInput,  //!< Invalid chunk pointer or length (exceeds `HaspMessage::kMaxPayloadBytes`).
+        Timeout,       //!< Stream timeout exceeded.
     };
 
     /**
      * @brief Constructs a message builder and chunk reassembler.
      * @param source Default `MessageSource` tag applied to constructed or finalized messages.
-     * @param max_chunk_bytes Maximum buffer capacity allocated per chunked stream (clamped to
-     *        `HaspMessage::kMaxPayloadBytes`).
+     * @param max_chunk_bytes The maximum reassembly buffer capacity, excluding the null terminator.
+     *        (clamped to `HaspMessage::kMaxPayloadBytes`).
      * @param stream_timeout_ms Maximum idle duration between chunks before an active stream resets.
      * @param log_tag ESP-IDF log tag emitted on stream timeouts, overflows, and allocation errors.
      * @param prefer_psram `true` to attempt PSRAM allocation first and fall back to internal RAM.
@@ -50,7 +52,7 @@ class HaspMessageWriter {
           _timeout_ms(stream_timeout_ms), _prefer_psram(prefer_psram), _tag(log_tag)
     {}
 
-    /** @brief Destroys the constructor and frees any active PSRAM reassembly buffers. */
+    /** @brief Destroys the writer and releases any active reassembly buffers. */
     ~HaspMessageWriter()
     {
         abort_stream();
@@ -96,21 +98,52 @@ class HaspMessageWriter {
     }
 
     /**
-     * @brief Returns the total capacity in bytes allocated for the active stream buffer.
-     * @return Allocated buffer capacity (`0` when no stream is active).
+     * @brief Returns the maximum payload bytes the active buffer can hold.
+     *
+     * Excludes the additional byte allocated for the null terminator.
+     *
+     * @return Payload capacity in bytes, or zero when inactive.
      */
-    size_t assembled_capacity() const
+    size_t capacity() const
     {
         return _capacity;
     }
 
     /**
-     * @brief Populates `out` with a non-owned (static/flash) text message.
-     * @param out Destination message (released first if it already holds resources).
+     * @brief Indicates whether the active stream has completed.
+     * @return `true` if the stream is complete, `false` otherwise.
+     */
+    bool is_complete() const
+    {
+        return _active && _len == _capacity;
+    }
+
+    /**
+     * @brief Returns the current payload bytes in the active buffer.
+     *
+     * Excludes the additional byte allocated for the null terminator.
+     *
+     * @return Current payload length in bytes, or zero when empty.
+     */
+    size_t length() const
+    {
+        return _len;
+    }
+
+    /**
+     * @brief Builds a message containing a non-owned (static) text payload.
+     *
+     * Releases any resources currently owned by out before building.
+     * The payload is attached without copying and must remain valid for the
+     * lifetime of the message. The optional topic can be copied or attached
+     * as a non-owned pointer.
+     *
+     * @param out Destination message; existing contents are released first.
      * @param topic Optional topic or route string.
-     * @param txt Null-terminated text payload pointer whose lifetime outlives `out`.
-     * @param copy_topic_str `true` to copy `topic` into heap memory, `false` to keep it static.
-     * @return `true` on success, `false` if topic allocation or payload length check fails.
+     * @param txt Null-terminated text payload (must not be nullptr).
+     * @param copy_topic_str True to copy the topic; false to attach it non-owned.
+     * @return True on success, false if txt is null or topic allocation fails.
+     *         On failure, out is left empty.
      */
     bool build_static_txt(HaspMessage &out, const char *topic, const char *txt, bool copy_topic_str = false)
     {
@@ -134,13 +167,17 @@ class HaspMessageWriter {
     }
 
     /**
-     * @brief Populates `out` with a copied text payload (preferring PSRAM) and optional topic.
-     * @param out Destination message (released first if it already holds resources).
+     * @brief Builds a message containing a copied text payload.
+     *
+     * Releases any resources currently owned by out before building.
+     * On success, out owns the copied payload and optionally the copied topic.
+     *
+     * @param out Destination message; existing contents are released first.
      * @param topic Optional topic or route string.
-     * @param txt Null-terminated text payload to copy.
-     * @param copy_topic_str `true` to copy `topic` onto heap, `false` to attach as static.
-     * @param prefer_psram `true` to allocate the payload in PSRAM before internal 8-bit RAM.
-     * @return `true` on success, `false` if `txt` is null, too large, or allocation fails.
+     * @param txt Null-terminated text payload.
+     * @param copy_topic_str True to copy the topic; false to attach it non-owned.
+     * @param prefer_psram Prefer PSRAM for payload allocation.
+     * @return True on success, false on invalid input or allocation failure.
      */
     bool build_copied_txt(
         HaspMessage &out, const char *topic, const char *txt, bool copy_topic_str = true, bool prefer_psram = true)
@@ -165,14 +202,21 @@ class HaspMessageWriter {
     }
 
     /**
-     * @brief Populates `out` with a copied binary payload (preferring PSRAM) and optional topic.
-     * @param out Destination message (released first if it already holds resources).
+     * @brief Builds a message containing a copied binary payload.
+     *
+     * Releases any resources currently owned by out before building.
+     * The payload is copied into newly allocated memory, preferring PSRAM
+     * when requested. On success, out owns the copied payload and optionally
+     * the copied topic.
+     *
+     * @param out Destination message; existing contents are released first.
      * @param topic Optional topic or route string.
-     * @param bytes Source binary data pointer.
-     * @param size Number of payload bytes to copy.
-     * @param copy_topic_str `true` to copy `topic` onto heap, `false` to attach as static.
-     * @param prefer_psram `true` to allocate the payload in PSRAM before internal 8-bit RAM.
-     * @return `true` on success, `false` on invalid pointer/size, oversized payload, or OOM.
+     * @param bytes Source binary data (may be nullptr only when size is zero).
+     * @param size Number of payload bytes to copy (must not exceed kMaxPayloadBytes).
+     * @param copy_topic_str True to copy the topic; false to attach it non-owned.
+     * @param prefer_psram Prefer PSRAM before internal 8-bit RAM for payload allocation.
+     * @return True on success, false on invalid input, oversized payload, or allocation
+     *         failure. On failure, out is left empty.
      */
     bool build_copied_bin(HaspMessage &out,
         const char *topic,
@@ -201,44 +245,93 @@ class HaspMessageWriter {
     }
 
     /**
-     * @brief Appends a chunk to the active PSRAM stream, starting a new stream if needed.
+     * @brief Appends a chunk to the active stream, starting a new stream if needed.
      *
-     * Resets an in-progress stream automatically if `(now_ms - _last_rx_ms) > _timeout_ms`.
-     * Reserves one trailing byte for `'\0'` so finalized text payloads remain null-terminated.
+     * Resets an in-progress stream when its idle timeout expires.
+     * Reserves one trailing byte for '\0' in the reassembly buffer.
      *
-     * @param topic_if_first Topic or URI recorded when starting a new stream (ignored after start).
-     * @param chunk Pointer to incoming chunk bytes (may be `nullptr` when `chunk_len == 0`).
-     * @param chunk_len Number of bytes in `chunk` to append.
+     * @param topic_if_first Topic or URI recorded when starting a new stream.
+     * @param topic_len Length of the topic string.
+     * @param chunk Incoming chunk data (may be nullptr only when chunk_len is zero).
+     * @param chunk_len Number of bytes to append.
      * @param now_ms Current monotonic time in milliseconds.
-     * @return `AppendStatus::Ok` on success, `Overflow` if capacity is exceeded, or `AllocFailed`
-     *         if starting the stream fails.
+     * @return Ok on success, Overflow if capacity is exceeded, AllocFailed if
+     *         allocation fails, or InvalidInput for an invalid chunk pointer.
      */
-    AppendStatus append_chunk(const char *topic_if_first, const char *chunk, size_t chunk_len, uint32_t now_ms)
+    AppendStatus append_chunk(const char *topic_if_first,
+        int topic_len,
+        const char *chunk,
+        int chunk_len,
+        int offset,
+        int total_len,
+        uint32_t now_ms)
     {
-        if (_active && (now_ms - _last_rx_ms) > _timeout_ms) {
+        // Input validation: negative lengths, null chunk pointer with non-zero length, and offset/length
+        // consistency checks. Also ensure that the topic pointer is valid when starting a new stream.
+        if (offset < 0 || total_len < 0 || topic_len < 0 || chunk_len < 0 || (!chunk && chunk_len > 0) ||
+            (!topic_if_first && topic_len > 0) || (offset > total_len || chunk_len > total_len - offset)) {
+            return AppendStatus::InvalidInput;
+        }
+
+        if (_active) {
+            // Check for stream timeout and reset if exceeded.
+            if (/* _active && */ (now_ms - _last_rx_ms) > _timeout_ms) {
+                ESP_LOGW(_tag,
+                    "[%s] Chunk stream timed out after %u ms; resetting",
+                    message_source_name(_source),
+                    static_cast<unsigned>(now_ms - _last_rx_ms));
+                abort_stream();
+                return AppendStatus::Timeout;
+            }
+
+            // Validate that the total length hasn't changed mid-stream.
+            if (/* _active && */ static_cast<size_t>(total_len) != _capacity) {
+                ESP_LOGE(_tag, "[%s] MQTT total length changed during stream", message_source_name(_source));
+                abort_stream();
+                return AppendStatus::InvalidInput;
+            }
+
+            // Ensure that the stream is not already complete before appending more data.
+            if (/* _active && */ is_complete()) {
+                ESP_LOGE(_tag, "[%s] MQTT stream is already complete", message_source_name(_source));
+                abort_stream();
+                return AppendStatus::InvalidInput;
+            }
+
+        } else {
+            // Start a new stream as no active stream exists.
+            AppendStatus status = start_stream(topic_if_first, topic_len, total_len);
+            if (status != AppendStatus::Ok) {
+                return status;
+            }
+        }
+
+        // Validate that the incoming chunk offset matches the current length of the assembled stream.
+        if (offset != _len) {
             ESP_LOGW(_tag,
-                "[%s] Chunk stream timed out after %u ms; resetting",
+                "[%s] Unexpected chunk offset %u (expected %u)",
                 message_source_name(_source),
-                static_cast<unsigned>(now_ms - _last_rx_ms));
-            abort_stream();
+                static_cast<unsigned>(offset),
+                static_cast<unsigned>(_len));
+
+            return AppendStatus::InvalidInput;
         }
 
-        if (!_active && !start_stream(topic_if_first)) {
-            return AppendStatus::AllocFailed;
-        }
-
-        if (chunk && chunk_len > 0) {
-            // Reserve 1 byte for '\0'.
-            if (_len + chunk_len + 1 > _capacity) {
+        // Append the chunk to the active stream, ensuring that it does not exceed the allocated capacity.
+        if (chunk_len > 0) {
+            // Reserve one byte for the null terminator.
+            if (_len > _capacity || static_cast<size_t>(chunk_len) > (_capacity - _len)) {
                 ESP_LOGE(_tag,
-                    "[%s] Chunk overflow (%u + %u + 1 > %u); aborting",
+                    "[%s] Chunk overflow (%u + %u > %u); aborting",
                     message_source_name(_source),
                     static_cast<unsigned>(_len),
                     static_cast<unsigned>(chunk_len),
                     static_cast<unsigned>(_capacity));
+
                 abort_stream();
                 return AppendStatus::Overflow;
             }
+
             std::memcpy(_buf + _len, chunk, chunk_len);
             _len += chunk_len;
             _buf[_len] = '\0';
@@ -249,10 +342,19 @@ class HaspMessageWriter {
     }
 
     /**
-     * @brief Finalizes the active chunked stream and hands buffer ownership to `out_msg`.
-     * @param out_msg Target message that takes ownership of the PSRAM payload and saved topic.
-     * @return `true` if a stream was finalized into `out_msg`, `false` if no active stream exists
-     *         or payload handoff fails.
+     * @brief Finalizes the active chunked stream and transfers its buffers to out_msg.
+     *
+     * Transfers ownership of the assembled payload and optional topic from
+     * this writer to the destination message. The writer relinquishes ownership
+     * before the destination is populated.
+     *
+     * The destination's existing resources are released first.
+     *
+     * If payload attachment fails, both detached buffers are freed locally.
+     *
+     * @param out_msg Destination message that takes ownership of the buffers.
+     * @return True if successfully finalized; false if no active stream exists
+     *         or payload attachment fails.
      */
     bool finalize_chunked(HaspMessage &out_msg)
     {
@@ -262,27 +364,33 @@ class HaspMessageWriter {
         }
 
         char *payload = _buf;
-        const size_t len = _len;
         char *topic = _topic;
+        const size_t len = _len;
 
+        // Relinquish ownership before transferring the buffers.
         _buf = nullptr;
         _topic = nullptr;
         _len = 0;
         _capacity = 0;
+        _last_rx_ms = 0;
         _active = false;
 
         out_msg.release();
         out_msg.set_source(_source);
+
         if (!out_msg.set_msg_ptr(payload, len, true)) {
+            heap_caps_free(payload);
             if (topic) {
                 heap_caps_free(topic);
             }
             out_msg.release();
             return false;
         }
+
         if (topic) {
             out_msg.set_topic_ptr(topic, true);
         }
+
         return true;
     }
 
@@ -316,61 +424,95 @@ class HaspMessageWriter {
     char *_buf = nullptr;
     char *_topic = nullptr;
     size_t _len = 0;
-    size_t _capacity = 0;
+    size_t _capacity = 0;  // Total expected payload length, excluding the null terminator.
     uint32_t _last_rx_ms = 0;
     bool _active = false;
 
-    bool start_stream(const char *topic_str)
+    /**
+     * @brief Starts a new message reassembly stream.
+     *
+     * Allocates a payload buffer with room for exactly `_capacity` payload
+     * bytes plus one trailing null terminator.
+     *
+     * Attempts PSRAM allocation first when enabled, falling back to internal
+     * 8-bit RAM and limiting payload capacity to `_max_internal_bytes`.
+     *
+     * Copies the optional topic using its explicit length, without assuming
+     * the source is null-terminated.
+     *
+     * @param topic_str Topic data pointer (may be nullptr when topic_len is zero).
+     * @param topic_len Topic length in bytes, excluding the null terminator.
+     * @return OK required allocations succeed, false otherwise.
+     *
+     * @note The writer owns the allocated buffers until abort_stream() or
+     *       finalize_chunked() transfers their ownership.
+     */
+    AppendStatus start_stream(const char *topic_str, int topic_len, int total_len)
     {
         abort_stream();
 
-        size_t alloc_size = _max_bytes;
-        bool used_psram = false;
-
-        if (_prefer_psram && alloc_size > 0) {
-            _buf = static_cast<char *>(heap_caps_malloc(alloc_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
-            if (_buf) {
-                used_psram = true;
-            }
+        if (total_len < 0 || static_cast<size_t>(total_len) > _max_bytes || topic_len < 0 ||
+            (!topic_str && topic_len > 0)) {
+            return AppendStatus::InvalidInput;
         }
 
+        bool used_psram = false;
+        // Allocate configured payload capacity plus null terminator.
+        _capacity = total_len;
+
+        if (_prefer_psram) {
+            _buf = static_cast<char *>(heap_caps_malloc(_capacity + 1, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+            used_psram = (_buf != nullptr);
+        }
+
+        // Fall back to internal RAM if PSRAM is unavailable.
         if (!_buf) {
-            if (_max_internal_bytes > 0 && alloc_size > _max_internal_bytes) {
-                alloc_size = _max_internal_bytes;
+            if (_max_internal_bytes > 0) {
+                if (_capacity > _max_internal_bytes) {
+                    return AppendStatus::AllocFailed;  // Requested capacity exceeds configured internal RAM limit.
+                }
             }
-            if (alloc_size > 0) {
-                _buf = static_cast<char *>(heap_caps_malloc(alloc_size, MALLOC_CAP_8BIT));
-            }
+
+            _buf = static_cast<char *>(heap_caps_malloc(_capacity + 1, MALLOC_CAP_8BIT));
         }
 
         if (!_buf) {
             ESP_LOGE(_tag,
-                "[%s] Failed to allocate %u-byte reassembly buffer (PSRAM & internal)",
+                "[%s] Failed to allocate %u-byte reassembly buffer",
                 message_source_name(_source),
-                static_cast<unsigned>(alloc_size));
-            return false;
+                static_cast<unsigned>(_capacity + 1));
+            _capacity = 0;
+            return AppendStatus::AllocFailed;
         }
 
         _buf[0] = '\0';
 
-        if (topic_str && *topic_str) {
-            const size_t tlen = std::strlen(topic_str) + 1;
-            _topic = static_cast<char *>(
-                heap_caps_malloc(tlen, used_psram ? (MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT) : MALLOC_CAP_8BIT));
+        // Copy optional topic using its explicit length.
+        if (topic_len > 0) {
+            const size_t tlen = static_cast<size_t>(topic_len);
+
+            const uint32_t caps = used_psram ? (MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT) : MALLOC_CAP_8BIT;
+
+            _topic = static_cast<char *>(heap_caps_malloc(tlen + 1, caps));
+
             if (!_topic && used_psram) {
-                _topic = static_cast<char *>(heap_caps_malloc(tlen, MALLOC_CAP_8BIT));
+                _topic = static_cast<char *>(heap_caps_malloc(tlen + 1, MALLOC_CAP_8BIT));
             }
+
             if (!_topic) {
                 heap_caps_free(_buf);
                 _buf = nullptr;
-                return false;
+                _capacity = 0;
+                return AppendStatus::AllocFailed;
             }
+
             std::memcpy(_topic, topic_str, tlen);
+            _topic[tlen] = '\0';
         }
 
-        _capacity = alloc_size;
         _len = 0;
         _active = true;
-        return true;
+
+        return AppendStatus::Ok;
     }
 };
