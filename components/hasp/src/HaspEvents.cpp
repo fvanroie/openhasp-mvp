@@ -7,6 +7,9 @@
 #include <string.h>
 #include <string>
 
+#include "dev_ledc_ctrl.h"
+#include "periph_ledc.h"
+
 static const char *TAG = "EVNT";
 
 HaspEvents::HaspEvents(Hasp &parent) : parent(parent)

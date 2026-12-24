@@ -13,7 +13,11 @@ jobs:
       matrix: ${{ steps.presets.outputs.matrix }}
 
     steps:
-      - uses: actions/checkout@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git safe directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
 #      - name: Verify CMakePresets.json is up to date
 #        run: python3 tools/generate_presets.py --check
@@ -27,6 +31,7 @@ jobs:
               [
                 .configurePresets[]
                 | select((.vendor["openhasp.com"].status // "official") != "deprecated")
+                | select((.cacheVariables.BSP_VENDOR // .environment.BSP_VENDOR) != null)
                 | {
                     preset: .name,
                     bsp_vendor: (.cacheVariables.BSP_VENDOR // .environment.BSP_VENDOR),
@@ -47,6 +52,7 @@ jobs:
 
     strategy:
       fail-fast: false
+      max-parallel: 10
       matrix:
         include: ${{ fromJSON(needs.presets.outputs.matrix) }}
 
