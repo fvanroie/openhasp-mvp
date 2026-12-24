@@ -346,7 +346,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_c3_lcdkit",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -374,7 +374,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_lcdkit",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -402,7 +402,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_p4_eye",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -430,7 +430,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_p4_function_ev_board",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -458,7 +458,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_p4x_c5_function_ev",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -486,7 +486,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_s31_korvo_1",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -514,7 +514,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_s3_box_3",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -542,7 +542,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_s3_box_lite",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -570,7 +570,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_s3_eye",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -598,7 +598,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_s3_korvo_2_3",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -626,7 +626,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_s3_lcd_ev_board",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -654,7 +654,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_s3_usb_otg",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -682,7 +682,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp_mosaico",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -710,7 +710,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp_sensairshuttle",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -738,7 +738,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp_vocat_1_0",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -766,7 +766,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp_vocat_1_2",
-        "BSP_AMEND": "components/board_overlays/espressif_boards/amends_1/"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
       },
       "vendor": {
         "openhasp.com": {
