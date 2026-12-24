@@ -62,7 +62,7 @@ static int compare_host_slave_version(void)
         ESP_HOSTED_VERSION_PATCH_1);
 
     /* Get slave version via RPC */
-    esp_hosted_coprocessor_fwver_t slave_version_struct = { 0 };
+    esp_hosted_coprocessor_fwver_t slave_version_struct = {};
     esp_err_t ret = esp_hosted_get_coprocessor_fwversion(&slave_version_struct);
 
     if (ret != ESP_OK) {
@@ -192,6 +192,8 @@ esp_err_t HaspWifi::start_backend()
 #ifdef CONFIG_OTA_VERSION_CHECK_HOST_SLAVE
     /* Check host-slave version compatibility */
     int host_slave_version_not_compatible = compare_host_slave_version();
+    if (host_slave_version_not_compatible != ESP_OK) {
+    }
 #endif
 
 #endif  // CONFIG_ESP_HOSTED_HOST
