@@ -797,18 +797,18 @@
       "binaryDir": "build/esp32-2424s012",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-2424s012",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32c3;configs/psram/sdkconfig.defaults.esp32c3.none;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
-        "IDF_TARGET": "esp32"
+        "IDF_TARGET": "esp32c3"
       },
       "environment": {
         "FLASH_SIZE": "4mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
         "BSP_VENDOR": "guition",
-        "CHIP_FAMILY": "esp32",
+        "CHIP_FAMILY": "esp32c3",
         "BSP_BOARD": "esp32_2424s012",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       },
       "vendor": {
         "openhasp.com": {

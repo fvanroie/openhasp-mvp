@@ -324,7 +324,11 @@ void HaspEvents::dispatchScriptEvent(const char *eventname, const char *json)
     JsonDocument filter;
     filter[eventname] = true;
 
+    #pragma GCC diagnostic push
+    #pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
     DeserializationError jsonError = deserializeJson(doc, json, DeserializationOption::Filter(filter));
+    #pragma GCC diagnostic pop
+
     if (jsonError) {
         ESP_LOGW(TAG, "JSON error in script event '%s': %s", eventname, jsonError.c_str());
         return;
