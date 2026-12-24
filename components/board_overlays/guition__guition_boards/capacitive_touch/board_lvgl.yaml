@@ -17,3 +17,4 @@ devices:
       - lcd_brightness
     dependencies:
       guition/guition_boards: "*"
+      kodediy/esp_lcd_touch_cst820: "*"

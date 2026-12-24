@@ -1,0 +1,9 @@
+menu "Guition Board Touch Options"
+    config GUITION_TOUCH_CAPACITIVE
+        bool "Enable Guition capacitive touch (CST820)"
+        default n
+
+    config GUITION_TOUCH_RESISTIVE
+        bool "Enable Guition resistive touch (XPT2046)"
+        default n
+endmenu
