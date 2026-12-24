@@ -30,7 +30,7 @@ class HaspObjects {
 #if LV_USE_OBJ_PROPERTY
     lv_prop_id_t get_property_id(lv_obj_t *obj, const char *name);
     bool reset_property(lv_obj_t *obj, const char *name, lv_part_t part, lv_state_t state);
-    bool json_to_property(lv_obj_t *obj,
+    bool parse_property(lv_obj_t *obj,
         const char *name,
         JsonVariantConst value,
         lv_part_t part,
@@ -39,7 +39,7 @@ class HaspObjects {
         HaspParseContext &ctx);
 #endif
 
-    bool property_to_json(lv_obj_t *obj, const char *property, JsonVariant output);
+    bool format_property(lv_obj_t *obj, const char *property, JsonVariant output);
 
     const char *getAction(lv_obj_t *obj);
     const char *getTag(lv_obj_t *obj);

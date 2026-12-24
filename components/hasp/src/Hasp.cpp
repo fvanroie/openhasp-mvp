@@ -56,6 +56,7 @@ void Hasp::init()
     pages.init();    // fourth so that the current page can be set and uses the default theme
     objects.init();  // last so that objects can be created and referenced by name
     parser.init(QUEUE_LENGTH);
+    events.init();  // event translation state; dispatches through the parser queue at runtime
 
     backlight.init("lcd_brightness");  // first so that idle can reference the backlight
     idle.init(display, nullptr);       // last so that idle can reference the backlight
@@ -125,7 +126,7 @@ bool Hasp::get(const char *object, const char *property, JsonVariant output)
     if (!obj)
         return false;
 
-    return objects.property_to_json(obj, property, output);
+    return objects.format_property(obj, property, output);
 }
 
 bool Hasp::parse_json_variant(const char *topic, JsonVariantConst json, HaspParseContext &ctx)

@@ -1,157 +1,128 @@
+// src/props/HaspEnums.hpp
 #pragma once
-#include "lvgl.h"
-#include <ArduinoJson.h>
-#include <cstddef>
-#include <cstdint>
 
-#include "props/HaspProperties.hpp"
+#include "HaspPropertiesTypes.hpp"
 
 #if LV_USE_OBJ_PROPERTY
-#else
-#pragma message("LV_USE_OBJ_PROPERTY is disabled, object properties cannot be set or queried by name")
-#endif
 
 namespace HaspEnums {
 
 /**
- * @brief Maps a single enum/integer constant to a string label (canonical or shorthand).
- *
- * Entries are stored in Flash (.rodata). For encoding, the first entry matching
- * `value` is treated as the canonical string, so list canonical names first.
+ * @brief Maps an integer enum value to a string label (canonical name or alias).
  */
-struct Mapping
+struct Entry
 {
     int32_t value;
-    const char *name;
+    const char *label;
 };
 
-using PropertyHandler = bool (*)(lv_property_t &prop, JsonVariantConst value, const char *prop_name);
+/**
+ * @brief Searches a flat enum @c Entry list for a matching string label and returns its integer value.
+ *
+ * @param[in]  label     Input string label to match (case-sensitive).
+ * @param[in]  entries   Pointer to the first @c Entry in the list.
+ * @param[in]  count     Number of entries in @p entries.
+ * @param[out] out_value Set to the matched enum integer value on success.
+ * @return true if @p label matched an entry and @p out_value was set; false otherwise.
+ */
+inline bool parse_label(const char *label, const Entry *entries, size_t count, int32_t &out_value)
+{
+    if (label == nullptr || entries == nullptr) {
+        return false;
+    }
 
-// Non-template code implementations (defined in HaspEnum.cpp)
+    for (size_t i = 0; i < count; ++i) {
+        if (entries[i].label != nullptr && strcmp(label, entries[i].label) == 0) {
+            out_value = entries[i].value;
+            return true;
+        }
+    }
+    return false;
+}
 
 /**
- * @brief Decodes a string label into its integer enum value using a mapping table.
+ * @brief Searches a flat enum @c Entry list for a matching integer value and returns its first label.
  *
- * Performs a case-insensitive comparison against `entries[0..count-1]`. When a
- * match is found, writes the mapped value to `out_value` and returns true. If
- * `input` or `entries` is null or no entry matches, returns false and leaves
- * `out_value` untouched.
- *
- * @param input     Null-terminated label string to decode.
- * @param table     Pointer to the first element of the mapping array.
- * @param count     Number of elements in the mapping array.
- * @param out_value Output reference receiving the decoded `int32_t` enum value on match.
- * @return true if a matching label was found, false otherwise.
+ * @param[in]  value     Integer enum value to look up.
+ * @param[in]  entries   Pointer to the first @c Entry in the list.
+ * @param[in]  count     Number of entries in @p entries.
+ * @param[out] out_label Set to the matching string label on success.
+ * @return true if @p value matched an entry and @p out_label was set; false otherwise.
  */
-bool decode(const char *input, const Mapping *table, size_t count, int32_t &out_value);
+inline bool format_value(int32_t value, const Entry *entries, size_t count, const char *&out_label)
+{
+    if (entries == nullptr) {
+        return false;
+    }
+
+    for (size_t i = 0; i < count; ++i) {
+        if (entries[i].value == value && entries[i].label != nullptr) {
+            out_label = entries[i].label;
+            return true;
+        }
+    }
+    return false;
+}
 
 /**
- * @brief Encodes an integer enum value into its first (canonical) string label.
+ * @brief Parses a JSON string value into @p prop.num using a flat enum @c Entry list.
  *
- * Scans `entries[0..count-1]` and sets `out_name` to the first entry whose
- * `value` matches. Because canonical entries are listed first in each table,
- * encoding always produces the canonical label. Leaves `out_name` untouched if
- * `value` is not found.
- *
- * @param value    Integer enum value to encode.
- * @param table    Pointer to the first element of the mapping array.
- * @param count    Number of elements in the mapping array.
- * @param out_name Output reference receiving the canonical string pointer on match.
- * @return true if `value` was found in the table, false otherwise.
+ * @param[in,out] prop    Target LVGL property; sets @c prop.num on success.
+ * @param[in]     input   Read-only ArduinoJson variant expected to hold a string label.
+ * @param[in]     entries Pointer to the first @c Entry in the enum list.
+ * @param[in]     count   Number of entries in @p entries.
+ * @return true if @p input is a string matching an entry and @c prop.num was set; false otherwise.
  */
-bool encode(int32_t value, const Mapping *table, size_t count, const char *&out_name);
+inline bool parse_entry_list(lv_property_t &prop, JsonVariantConst input, const Entry *entries, size_t count)
+{
+    if (!input.is<const char *>()) {
+        return false;
+    }
+
+    int32_t parsed = 0;
+    if (!parse_label(input.as<const char *>(), entries, count, parsed)) {
+        return false;
+    }
+
+    prop.num = parsed;
+    return true;
+}
 
 /**
- * @brief Populates an `lv_property_t` from a string value using a given enum table.
+ * @brief Formats @p prop.num into @p output as a string label using a flat enum @c Entry list.
  *
- * Decodes `str` via `table`. On success, sets `prop.id = prop_id` and stores the
- * decoded enum in `prop.num`, returning true. On invalid input, leaves `prop`
- * untouched and returns false.
- *
- * @param prop     Target `lv_property_t` to populate on success.
- * @param prop_id  LVGL property ID to assign to `prop.id`.
- * @param str      Input string value to decode.
- * @param table    Enum mapping table for this property.
- * @param count    Number of elements in the mapping array.
- * @return true if decoded and applied, false if `str` is invalid or not found.
+ * @param[in]     prop    Source LVGL property reading @c prop.num.
+ * @param[in,out] output  ArduinoJson variant slot set to the matched string label on success.
+ * @param[in]     entries Pointer to the first @c Entry in the enum list.
+ * @param[in]     count   Number of entries in @p entries.
+ * @return true if @c prop.num matched an entry and @p output was set; false otherwise.
  */
-bool apply_property(lv_property_t &prop, uint32_t prop_id, const char *str, const Mapping *table, size_t count);
-
-/**
- * @brief Serializes an enum-backed `lv_property_t` to its canonical string label.
- *
- * Looks up `prop.num` in `table` and sets `out_str` to the canonical string
- * pointer in Flash (.rodata). Returns false if `prop.num` has no matching entry.
- *
- * @param prop     Source `lv_property_t` holding the enum in `prop.num`.
- * @param table    Enum mapping table for this property.
- * @param count    Number of elements in the mapping array.
- * @param out_str  Output reference receiving the canonical string pointer on success.
- * @return true if serialized, false if `prop.num` is not found in `table`.
- */
-bool serialize_property(const lv_property_t &prop, const Mapping *table, size_t count, const char *&out_str);
-
-void log_allowed_values(const char *input, const Mapping *table, size_t count, bool include_aliases = false);
-
-bool decode_enum(lv_property_t &prop,
-    JsonVariantConst value,
-    const char *prop_name,
-    const char *enum_name,
-    const Mapping *table,
-    size_t count);
-
-// ===========================================
-// Template trampolines: Thin wrappers only!
-// ===========================================
-template <size_t N> bool decode(const char *input, const Mapping (&table)[N], int32_t &out_value)
+inline bool format_entry_list(const lv_property_t &prop, JsonVariant output, const Entry *entries, size_t count)
 {
-    return decode(input, table, N, out_value);
+    const char *label = nullptr;
+    if (!format_value(static_cast<int32_t>(prop.num), entries, count, label)) {
+        return false;
+    }
+
+    output.set(label);
+    return true;
 }
 
-template <size_t N> bool encode(int32_t value, const Mapping (&table)[N], const char *&out_name)
-{
-    return encode(value, table, N, out_name);
-}
-
-template <size_t N>
-bool apply_property(lv_property_t &prop, uint32_t prop_id, const char *str, const Mapping (&table)[N])
-{
-    return apply_property(prop, prop_id, str, table, N);
-}
-
-template <size_t N> bool serialize_property(const lv_property_t &prop, const Mapping (&table)[N], const char *&out_str)
-{
-    return serialize_property(prop, table, N, out_str);
-}
-
-template <size_t N> void log_allowed_values(const char *input, const Mapping (&table)[N], bool include_aliases = false)
-{
-    log_allowed_values(input, table, N, include_aliases);
-}
-
-// ===========================================
-// Handler generation macro: Thin wrapper only
-// ===========================================
-
-// Expands the macro to a small named handler wrapper function
-#define HASP_ENUM_HANDLER(name, description)                                                      \
-    inline bool decode_##name(lv_property_t &prop, JsonVariantConst value, const char *prop_name) \
-    {                                                                                             \
-        return decode_enum(prop,                                                                  \
-            value,                                                                                \
-            prop_name,                                                                            \
-            description,                                                                          \
-            array_##name,                                                                         \
-            sizeof(array_##name) / sizeof(array_##name[0]));                                      \
+#define HASP_ENUM_HANDLERS(name)                                                                              \
+    inline bool parse_##name(lv_property_t &prop, JsonVariantConst input, const char * /*name*/)              \
+    {                                                                                                         \
+        return parse_entry_list(prop, input, array_##name, sizeof(array_##name) / sizeof(array_##name[0]));   \
+    }                                                                                                         \
+    inline bool format_##name(const lv_property_t &prop, JsonVariant output, const char * /*name*/)           \
+    {                                                                                                         \
+        return format_entry_list(prop, output, array_##name, sizeof(array_##name) / sizeof(array_##name[0])); \
     }
 
 // ==========================================
 // CATEGORY 1: GENERAL OBJECT & STYLE ENUMS
 // ==========================================
 
-// Base Object Alignment
-inline constexpr HaspEnums::Mapping array_align[] = {
-    // Canonical
+inline constexpr Entry array_align[] = {
     { LV_ALIGN_DEFAULT, "default" },
     { LV_ALIGN_CENTER, "center" },
     { LV_ALIGN_TOP_LEFT, "top_left" },
@@ -162,34 +133,29 @@ inline constexpr HaspEnums::Mapping array_align[] = {
     { LV_ALIGN_BOTTOM_RIGHT, "bottom_right" },
     { LV_ALIGN_LEFT_MID, "left_mid" },
     { LV_ALIGN_RIGHT_MID, "right_mid" },
-    // Shorthand
     { LV_ALIGN_BOTTOM_LEFT, "btm_left" },
     { LV_ALIGN_BOTTOM_MID, "btm_mid" },
     { LV_ALIGN_BOTTOM_RIGHT, "btm_right" },
 };
-HASP_ENUM_HANDLER(align, "alignment")
+HASP_ENUM_HANDLERS(align)
 
-inline constexpr HaspEnums::Mapping array_blur_quality[] = {
-    // Canonical
+inline constexpr Entry array_blur_quality[] = {
     { LV_BLUR_QUALITY_AUTO, "auto" },
     { LV_BLUR_QUALITY_SPEED, "speed" },
     { LV_BLUR_QUALITY_PRECISION, "precision" },
 };
-HASP_ENUM_HANDLER(blur_quality, "blur quality")
+HASP_ENUM_HANDLERS(blur_quality)
 
-inline constexpr HaspEnums::Mapping array_base_dir[] = {
-    // Canonical
+inline constexpr Entry array_base_dir[] = {
     { LV_BASE_DIR_LTR, "ltr" },
     { LV_BASE_DIR_RTL, "rtl" },
     { LV_BASE_DIR_AUTO, "auto" },
     { LV_BASE_DIR_NEUTRAL, "neutral" },
     { LV_BASE_DIR_WEAK, "weak" },
 };
-HASP_ENUM_HANDLER(base_dir, "base direction")
+HASP_ENUM_HANDLERS(base_dir)
 
-// Directions (Paddings, Layouts, etc.)
-inline constexpr HaspEnums::Mapping array_dir[] = {
-    // Canonical
+inline constexpr Entry array_dir[] = {
     { LV_DIR_NONE, "none" },
     { LV_DIR_LEFT, "left" },
     { LV_DIR_RIGHT, "right" },
@@ -198,93 +164,74 @@ inline constexpr HaspEnums::Mapping array_dir[] = {
     { LV_DIR_HOR, "horizontal" },
     { LV_DIR_VER, "vertical" },
     { LV_DIR_ALL, "all" },
-    // Shorthand
     { LV_DIR_BOTTOM, "btm" },
     { LV_DIR_HOR, "hor" },
     { LV_DIR_VER, "ver" },
 };
-HASP_ENUM_HANDLER(dir, "direction")
+HASP_ENUM_HANDLERS(dir)
 
-// Scrollbar Display Mode
-inline constexpr HaspEnums::Mapping array_scrollbar_mode[] = {
-    // Canonical
+inline constexpr Entry array_scrollbar_mode[] = {
     { LV_SCROLLBAR_MODE_OFF, "off" },
     { LV_SCROLLBAR_MODE_ON, "on" },
     { LV_SCROLLBAR_MODE_AUTO, "auto" },
     { LV_SCROLLBAR_MODE_ACTIVE, "active" },
-    // Shorthand
     { LV_SCROLLBAR_MODE_ACTIVE, "act" },
 };
-HASP_ENUM_HANDLER(scrollbar_mode, "scrollbar mode")
+HASP_ENUM_HANDLERS(scrollbar_mode)
 
-// Scroll Snapping Behavior
-inline constexpr HaspEnums::Mapping array_scroll_snap[] = {
-    // Canonical
+inline constexpr Entry array_scroll_snap[] = {
     { LV_SCROLL_SNAP_NONE, "none" },
     { LV_SCROLL_SNAP_START, "start" },
     { LV_SCROLL_SNAP_CENTER, "center" },
     { LV_SCROLL_SNAP_END, "end" },
 };
-HASP_ENUM_HANDLER(scroll_snap, "scroll snap")
+HASP_ENUM_HANDLERS(scroll_snap)
 
-// Text Alignment (Inside Labels/Buttons)
-inline constexpr HaspEnums::Mapping array_text_align[] = {
-    // Canonical
+inline constexpr Entry array_text_align[] = {
     { LV_TEXT_ALIGN_LEFT, "left" },
     { LV_TEXT_ALIGN_CENTER, "center" },
     { LV_TEXT_ALIGN_RIGHT, "right" },
     { LV_TEXT_ALIGN_AUTO, "auto" },
 };
-HASP_ENUM_HANDLER(text_align, "text alignment")
+HASP_ENUM_HANDLERS(text_align)
 
-// Text Decoration (Bitmask)
-inline constexpr HaspEnums::Mapping array_text_decor[] = {
-    // Canonical
+inline constexpr Entry array_text_decor[] = {
     { LV_TEXT_DECOR_NONE, "none" },
     { LV_TEXT_DECOR_UNDERLINE, "underline" },
     { LV_TEXT_DECOR_STRIKETHROUGH, "strikethrough" },
-    // Shorthand
     { LV_TEXT_DECOR_UNDERLINE, "under" },
     { LV_TEXT_DECOR_STRIKETHROUGH, "strike" },
 };
-HASP_ENUM_HANDLER(text_decor, "text decoration")
+HASP_ENUM_HANDLERS(text_decor)
 
-// Visual Blend Mode (Layer Effects)
-inline constexpr HaspEnums::Mapping array_blend_mode[] = {
-    // Canonical
+inline constexpr Entry array_blend_mode[] = {
     { LV_BLEND_MODE_NORMAL, "normal" },
     { LV_BLEND_MODE_ADDITIVE, "additive" },
     { LV_BLEND_MODE_SUBTRACTIVE, "subtractive" },
     { LV_BLEND_MODE_MULTIPLY, "multiply" },
-    // Shorthand
     { LV_BLEND_MODE_ADDITIVE, "add" },
     { LV_BLEND_MODE_SUBTRACTIVE, "sub" },
     { LV_BLEND_MODE_MULTIPLY, "mul" },
 };
-HASP_ENUM_HANDLER(blend_mode, "blend mode")
+HASP_ENUM_HANDLERS(blend_mode)
 
-// Border Selections (Border Sides)
-inline constexpr HaspEnums::Mapping array_border_side[] = {
-    // Canonical
+inline constexpr Entry array_border_side[] = {
     { LV_BORDER_SIDE_NONE, "none" },
     { LV_BORDER_SIDE_TOP, "top" },
     { LV_BORDER_SIDE_BOTTOM, "bottom" },
     { LV_BORDER_SIDE_LEFT, "left" },
     { LV_BORDER_SIDE_RIGHT, "right" },
     { LV_BORDER_SIDE_INTERNAL, "internal" },
-    // Shorthand
     { LV_BORDER_SIDE_BOTTOM, "btm" },
     { LV_BORDER_SIDE_INTERNAL, "int" },
 };
-HASP_ENUM_HANDLER(border_side, "border side")
+HASP_ENUM_HANDLERS(border_side)
 
 // ==========================================
 // CATEGORY 2: FLEX & GRID LAYOUT ENUMS
 // ==========================================
 
-// Flex Directions (Flow)
-inline constexpr HaspEnums::Mapping array_flex_flow[] = {
-    // Canonical
+inline constexpr Entry array_flex_flow[] = {
     { LV_FLEX_FLOW_ROW, "row" },
     { LV_FLEX_FLOW_COLUMN, "column" },
     { LV_FLEX_FLOW_ROW_WRAP, "row_wrap" },
@@ -293,34 +240,28 @@ inline constexpr HaspEnums::Mapping array_flex_flow[] = {
     { LV_FLEX_FLOW_COLUMN_WRAP, "column_wrap" },
     { LV_FLEX_FLOW_COLUMN_REVERSE, "column_reverse" },
     { LV_FLEX_FLOW_COLUMN_WRAP_REVERSE, "column_wrap_reverse" },
-    // Shorthand
     { LV_FLEX_FLOW_ROW_REVERSE, "row_rev" },
     { LV_FLEX_FLOW_ROW_WRAP_REVERSE, "row_wrap_rev" },
     { LV_FLEX_FLOW_COLUMN_WRAP, "col_wrap" },
     { LV_FLEX_FLOW_COLUMN_REVERSE, "col_rev" },
     { LV_FLEX_FLOW_COLUMN_WRAP_REVERSE, "col_wrap_rev" },
 };
-HASP_ENUM_HANDLER(flex_flow, "flex flow")
+HASP_ENUM_HANDLERS(flex_flow)
 
-// Flex Alignment (Main, Cross, Track)
-inline constexpr HaspEnums::Mapping array_flex_align[] = {
-    // Canonical
+inline constexpr Entry array_flex_align[] = {
     { LV_FLEX_ALIGN_START, "start" },
     { LV_FLEX_ALIGN_CENTER, "center" },
     { LV_FLEX_ALIGN_END, "end" },
     { LV_FLEX_ALIGN_SPACE_EVENLY, "space_evenly" },
     { LV_FLEX_ALIGN_SPACE_BETWEEN, "space_between" },
     { LV_FLEX_ALIGN_SPACE_AROUND, "space_around" },
-    // Shorthand
     { LV_FLEX_ALIGN_SPACE_EVENLY, "evenly" },
     { LV_FLEX_ALIGN_SPACE_BETWEEN, "between" },
     { LV_FLEX_ALIGN_SPACE_AROUND, "around" },
 };
-HASP_ENUM_HANDLER(flex_align, "flex alignment")
+HASP_ENUM_HANDLERS(flex_align)
 
-// Grid Alignment (Row & Column)
-inline constexpr HaspEnums::Mapping array_grid_align[] = {
-    // Canonical
+inline constexpr Entry array_grid_align[] = {
     { LV_GRID_ALIGN_START, "start" },
     { LV_GRID_ALIGN_CENTER, "center" },
     { LV_GRID_ALIGN_END, "end" },
@@ -328,112 +269,135 @@ inline constexpr HaspEnums::Mapping array_grid_align[] = {
     { LV_GRID_ALIGN_SPACE_EVENLY, "space_evenly" },
     { LV_GRID_ALIGN_SPACE_BETWEEN, "space_between" },
     { LV_GRID_ALIGN_SPACE_AROUND, "space_around" },
-    // Shorthand
     { LV_GRID_ALIGN_SPACE_EVENLY, "evenly" },
     { LV_GRID_ALIGN_SPACE_BETWEEN, "between" },
     { LV_GRID_ALIGN_SPACE_AROUND, "around" },
 };
-HASP_ENUM_HANDLER(grid_align, "grid alignment")
+HASP_ENUM_HANDLERS(grid_align)
 
 // ==========================================
 // CATEGORY 3: WIDGET SPECIFIC ENUMS
 // ==========================================
 
-// Label Long Mode (Text behavior on overflow)
-inline constexpr HaspEnums::Mapping array_label_long_mode[] = {
-    // Canonical
+inline constexpr Entry array_label_long_mode[] = {
     { LV_LABEL_LONG_MODE_WRAP, "wrap" },
     { LV_LABEL_LONG_MODE_DOTS, "dots" },
     { LV_LABEL_LONG_MODE_SCROLL, "scroll" },
     { LV_LABEL_LONG_MODE_SCROLL_CIRCULAR, "circular" },
     { LV_LABEL_LONG_MODE_CLIP, "clip" },
-    // Shorthand
     { LV_LABEL_LONG_MODE_SCROLL_CIRCULAR, "circ" },
 };
-HASP_ENUM_HANDLER(label_long_mode, "label long mode")
+HASP_ENUM_HANDLERS(label_long_mode)
 
-// Bar Mode (Progress bar)
-inline constexpr HaspEnums::Mapping array_bar_mode[] = {
-    // Canonical
+inline constexpr Entry array_bar_mode[] = {
     { LV_BAR_MODE_NORMAL, "normal" },
     { LV_BAR_MODE_SYMMETRICAL, "symmetrical" },
     { LV_BAR_MODE_RANGE, "range" },
-    // Shorthand
     { LV_BAR_MODE_SYMMETRICAL, "sym" },
 };
-HASP_ENUM_HANDLER(bar_mode, "bar mode")
+HASP_ENUM_HANDLERS(bar_mode)
 
-// Slider Orientation
-inline constexpr HaspEnums::Mapping array_slider_orientation[] = {
-    // Canonical
+inline constexpr Entry array_slider_orientation[] = {
     { LV_SLIDER_ORIENTATION_AUTO, "auto" },
     { LV_SLIDER_ORIENTATION_HORIZONTAL, "horizontal" },
     { LV_SLIDER_ORIENTATION_VERTICAL, "vertical" },
-    // Shorthand
     { LV_SLIDER_ORIENTATION_HORIZONTAL, "hor" },
     { LV_SLIDER_ORIENTATION_VERTICAL, "ver" },
 };
-HASP_ENUM_HANDLER(slider_orientation, "slider orientation")
+HASP_ENUM_HANDLERS(slider_orientation)
 
-// Image Inner Alignment (LVGL v9 image modes)
-inline constexpr HaspEnums::Mapping array_image_align[] = {
-    // Canonical
+inline constexpr Entry array_image_align[] = {
     { LV_IMAGE_ALIGN_DEFAULT, "default" },
     { LV_IMAGE_ALIGN_CENTER, "center" },
     { LV_IMAGE_ALIGN_TILE, "tile" },
 };
-HASP_ENUM_HANDLER(image_align, "image align")
+HASP_ENUM_HANDLERS(image_align)
 
-// Arc Mode
-inline constexpr HaspEnums::Mapping array_arc_mode[] = {
-    // Canonical
+inline constexpr Entry array_arc_mode[] = {
     { LV_ARC_MODE_NORMAL, "normal" },
     { LV_ARC_MODE_SYMMETRICAL, "symmetrical" },
     { LV_ARC_MODE_REVERSE, "reverse" },
-    // Shorthand
     { LV_ARC_MODE_SYMMETRICAL, "sym" },
     { LV_ARC_MODE_REVERSE, "rev" },
 };
-HASP_ENUM_HANDLER(arc_mode, "arc mode")
+HASP_ENUM_HANDLERS(arc_mode)
 
-#undef HASP_ENUM_HANDLER
+#undef HASP_ENUM_HANDLERS
 
 inline const HaspProperties::Mapping property_handlers[] = {
-    { LV_PROPERTY_ARC_MODE, decode_arc_mode, nullptr },
-    { LV_PROPERTY_BAR_MODE, decode_bar_mode, nullptr },
-    { LV_PROPERTY_DROPDOWN_DIR, decode_dir, nullptr },
-    { LV_PROPERTY_IMAGE_INNER_ALIGN, decode_image_align, nullptr },
-    { LV_PROPERTY_IMAGE_BLEND_MODE, decode_blend_mode, nullptr },
-    { LV_PROPERTY_LABEL_LONG_MODE, decode_label_long_mode, nullptr },
-    { LV_PROPERTY_OBJ_ALIGN, decode_align, nullptr },
-    { LV_PROPERTY_OBJ_SCROLLBAR_MODE, decode_scrollbar_mode, nullptr },
-    { LV_PROPERTY_OBJ_SCROLL_DIR, decode_dir, nullptr },
-    { LV_PROPERTY_OBJ_SCROLL_SNAP_X, decode_scroll_snap, nullptr },
-    { LV_PROPERTY_OBJ_SCROLL_SNAP_Y, decode_scroll_snap, nullptr },
-    { LV_PROPERTY_SPINBOX_DIGIT_STEP_DIRECTION, decode_dir, nullptr },
-    { LV_PROPERTY_TABVIEW_TAB_BAR_POSITION, decode_dir, nullptr },
-    // { LV_PROPERTY_SLIDER_ORIENTATION, decode_slider_orientation, nullptr },
-    // { LV_PROPERTY_BARCODE_DIRECTION, decode_dir, nullptr },
-    { LV_PROPERTY_STYLE_ALIGN, decode_align, nullptr },
-    //    { LV_PROPERTY_STYLE_BG_GRAD_DIR, decode_grad_dir, nullptr },
-    { LV_PROPERTY_STYLE_TEXT_ALIGN, decode_text_align, nullptr },
-    { LV_PROPERTY_STYLE_TEXT_DECOR, decode_text_decor, nullptr },
-    //  { LV_PROPERTY_STYLE_TEXT_LEADING_TRIM, decode_text_leading_trim, nullptr },
-    { LV_PROPERTY_STYLE_BASE_DIR, decode_base_dir, nullptr },
-    { LV_PROPERTY_STYLE_BLEND_MODE, decode_blend_mode, nullptr },
-    { LV_PROPERTY_STYLE_BLUR_QUALITY, decode_blur_quality, nullptr },
-    { LV_PROPERTY_STYLE_DROP_SHADOW_QUALITY, decode_blur_quality, nullptr },
-    { LV_PROPERTY_STYLE_BORDER_SIDE, decode_border_side, nullptr },
-    { LV_PROPERTY_STYLE_FLEX_FLOW, decode_flex_flow, nullptr },
-    { LV_PROPERTY_STYLE_FLEX_MAIN_PLACE, decode_flex_align, nullptr },
-    { LV_PROPERTY_STYLE_FLEX_CROSS_PLACE, decode_flex_align, nullptr },
-    { LV_PROPERTY_STYLE_FLEX_TRACK_PLACE, decode_flex_align, nullptr },
-    { LV_PROPERTY_STYLE_GRID_COLUMN_ALIGN, decode_grid_align, nullptr },
-    { LV_PROPERTY_STYLE_GRID_ROW_ALIGN, decode_grid_align, nullptr },
-    { LV_PROPERTY_STYLE_GRID_CELL_X_ALIGN, decode_grid_align, nullptr },
-    { LV_PROPERTY_STYLE_GRID_CELL_Y_ALIGN, decode_grid_align, nullptr },
+    { LV_PROPERTY_ARC_MODE, parse_arc_mode, format_arc_mode },
+    { LV_PROPERTY_BAR_MODE, parse_bar_mode, format_bar_mode },
+    { LV_PROPERTY_DROPDOWN_DIR, parse_dir, format_dir },
+    { LV_PROPERTY_IMAGE_INNER_ALIGN, parse_image_align, format_image_align },
+    { LV_PROPERTY_IMAGE_BLEND_MODE, parse_blend_mode, format_blend_mode },
+    { LV_PROPERTY_LABEL_LONG_MODE, parse_label_long_mode, format_label_long_mode },
+    { LV_PROPERTY_OBJ_ALIGN, parse_align, format_align },
+    { LV_PROPERTY_OBJ_SCROLLBAR_MODE, parse_scrollbar_mode, format_scrollbar_mode },
+    { LV_PROPERTY_OBJ_SCROLL_DIR, parse_dir, format_dir },
+    { LV_PROPERTY_OBJ_SCROLL_SNAP_X, parse_scroll_snap, format_scroll_snap },
+    { LV_PROPERTY_OBJ_SCROLL_SNAP_Y, parse_scroll_snap, format_scroll_snap },
+    { LV_PROPERTY_SPINBOX_DIGIT_STEP_DIRECTION, parse_dir, format_dir },
+    { LV_PROPERTY_TABVIEW_TAB_BAR_POSITION, parse_dir, format_dir },
+    { LV_PROPERTY_STYLE_ALIGN, parse_align, format_align },
+    { LV_PROPERTY_STYLE_TEXT_ALIGN, parse_text_align, format_text_align },
+    { LV_PROPERTY_STYLE_TEXT_DECOR, parse_text_decor, format_text_decor },
+    { LV_PROPERTY_STYLE_BASE_DIR, parse_base_dir, format_base_dir },
+    { LV_PROPERTY_STYLE_BLEND_MODE, parse_blend_mode, format_blend_mode },
+    { LV_PROPERTY_STYLE_BLUR_QUALITY, parse_blur_quality, format_blur_quality },
+    { LV_PROPERTY_STYLE_DROP_SHADOW_QUALITY, parse_blur_quality, format_blur_quality },
+    { LV_PROPERTY_STYLE_BORDER_SIDE, parse_border_side, format_border_side },
+    { LV_PROPERTY_STYLE_FLEX_FLOW, parse_flex_flow, format_flex_flow },
+    { LV_PROPERTY_STYLE_FLEX_MAIN_PLACE, parse_flex_align, format_flex_align },
+    { LV_PROPERTY_STYLE_FLEX_CROSS_PLACE, parse_flex_align, format_flex_align },
+    { LV_PROPERTY_STYLE_FLEX_TRACK_PLACE, parse_flex_align, format_flex_align },
+    { LV_PROPERTY_STYLE_GRID_COLUMN_ALIGN, parse_grid_align, format_grid_align },
+    { LV_PROPERTY_STYLE_GRID_ROW_ALIGN, parse_grid_align, format_grid_align },
+    { LV_PROPERTY_STYLE_GRID_CELL_X_ALIGN, parse_grid_align, format_grid_align },
+    { LV_PROPERTY_STYLE_GRID_CELL_Y_ALIGN, parse_grid_align, format_grid_align },
 };
 
 inline constexpr size_t property_handler_count = sizeof(property_handlers) / sizeof(property_handlers[0]);
 
+/**
+ * @brief Parses a JSON enum property into @p prop.num by scanning @c property_handlers.
+ *
+ * @param[in,out] prop  Target LVGL property; sets @c prop.num on match.
+ * @param[in]     input Read-only ArduinoJson variant holding the enum string.
+ * @param[in]     name  Property name passed to the matched parser.
+ * @return true if @p prop.id was found and parsed into @c prop.num; false otherwise.
+ */
+inline bool parse(lv_property_t &prop, JsonVariantConst input, const char *name)
+{
+    for (size_t i = 0; i < property_handler_count; ++i) {
+        const HaspProperties::Mapping &item = property_handlers[i];
+        if (prop.id == item.prop_id) {
+            return (item.parse != nullptr) && item.parse(prop, input, name);
+        }
+    }
+    return false;
+}
+
+/**
+ * @brief Formats @p prop.num into @p output as an enum string by scanning @c property_handlers.
+ *
+ * @param[in]     prop   Source LVGL property reading @c prop.id and @c prop.num.
+ * @param[in,out] output ArduinoJson variant slot set to the matched enum string on success.
+ * @param[in]     name   Property name passed to the matched formatter.
+ * @return true if @p prop.id was found and formatted into @p output; false otherwise.
+ */
+inline bool format(const lv_property_t &prop, JsonVariant output, const char *name)
+{
+    for (size_t i = 0; i < property_handler_count; ++i) {
+        const HaspProperties::Mapping &item = property_handlers[i];
+        if (prop.id == item.prop_id) {
+            return (item.format != nullptr) && item.format(prop, output, name);
+        }
+    }
+    return false;
+}
+
 }  // namespace HaspEnums
+
+#else
+#pragma message("LV_USE_OBJ_PROPERTY is disabled, object properties cannot be set or queried by name")
+#endif  // LV_USE_OBJ_PROPERTY

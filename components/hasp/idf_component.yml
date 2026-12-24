@@ -13,3 +13,6 @@ dependencies:
   bblanchon/arduinojson:
     require: public
     version: ^7.4.3
+  espressif/esp_board_manager:
+    require: public
+    version: ^0.7.3

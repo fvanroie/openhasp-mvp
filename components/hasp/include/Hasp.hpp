@@ -10,6 +10,7 @@
 #include "HaspStyles.hpp"
 
 #include "HaspBacklight.hpp"
+#include "HaspEvents.hpp"
 #include "HaspIdle.hpp"
 
 #include "utils/HaspParseContext.hpp"
@@ -59,6 +60,7 @@ class Hasp {
 
     HaspBacklight backlight{ *this };
     HaspIdle idle{ *this, backlight };
+    HaspEvents events{ *this };
 
     bool enqueue(HaspMessage &msg);
 

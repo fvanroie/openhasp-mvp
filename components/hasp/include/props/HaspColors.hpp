@@ -1,9 +1,6 @@
 #pragma once
 
-#include "HaspProperties.hpp"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
+#include "HaspPropertiesTypes.hpp"
 
 namespace HaspColors {
 
@@ -37,22 +34,22 @@ inline void to_json(lv_color_t color, JsonVariant output)
     output.set(buffer);
 }
 
-inline bool decode_color(lv_property_t &prop, JsonVariantConst input, const char * /*name*/)
+inline bool parse_color(lv_property_t &prop, JsonVariantConst input, const char * /*name*/)
 {
     return from_json(input, prop.color);
 }
 
-inline bool encode_color(const lv_property_t &prop, JsonVariant output, const char * /*name*/)
+inline bool format_color(const lv_property_t &prop, JsonVariant output, const char * /*name*/)
 {
     to_json(prop.color, output);
     return true;
 }
 
 inline const HaspProperties::Mapping property_handlers[] = {
-    { LV_STYLE_BG_COLOR, decode_color, encode_color },
-    { LV_STYLE_BORDER_COLOR, decode_color, encode_color },
-    { LV_STYLE_OUTLINE_COLOR, decode_color, encode_color },
-    { LV_STYLE_SHADOW_COLOR, decode_color, encode_color },
+    { LV_STYLE_BG_COLOR, parse_color, format_color },
+    { LV_STYLE_BORDER_COLOR, parse_color, format_color },
+    { LV_STYLE_OUTLINE_COLOR, parse_color, format_color },
+    { LV_STYLE_SHADOW_COLOR, parse_color, format_color },
 };
 
 inline const size_t property_handler_count = sizeof(property_handlers) / sizeof(property_handlers[0]);
