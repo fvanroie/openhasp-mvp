@@ -22,4 +22,5 @@ idf_component_register(
         heap
         log
         freertos
+        esp_board_manager
 )

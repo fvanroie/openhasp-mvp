@@ -7,12 +7,19 @@
 #include "esp_log.h"
 #include <string.h>
 
+#if CONFIG_ESP_BOARD_DEV_LEDC_CTRL_SUPPORT
+#include "dev_ledc_ctrl.h"
+#include "periph_ledc.h"
+#endif
+
 static const char *TAG = "BLGT";
 
+#if CONFIG_ESP_BOARD_DEV_LEDC_CTRL_SUPPORT
 const HaspBacklight::Ops HaspBacklight::s_ledcOps = {
     .hwSetBrightness = &HaspBacklight::ledcHwSetBrightness,
     .hwSetPower = &HaspBacklight::bmgrDefaultSetPower,
 };
+#endif
 
 const HaspBacklight::Ops HaspBacklight::s_binaryOps = {
     .hwSetBrightness = &HaspBacklight::binaryHwSetBrightness,
@@ -49,6 +56,7 @@ esp_err_t HaspBacklight::init(const char *dev_name)
 
     // 3. Dispatch on `dev_info->type`
     if (strcmp(dev_info->type, "ledc_ctrl") == 0) {
+        #if CONFIG_ESP_BOARD_DEV_LEDC_CTRL_SUPPORT
         dev_ledc_ctrl_config_t *dev_cfg = nullptr;
         esp_board_manager_get_device_config(dev_name, (void **)&dev_cfg);
         esp_board_periph_get_config(dev_cfg->ledc_name, &_hwHandle);
@@ -56,6 +64,7 @@ esp_err_t HaspBacklight::init(const char *dev_name)
         _ops = &s_ledcOps;
         _brightness = dev_cfg->default_percent;
         _power = (dev_cfg->default_percent > 0);
+        #endif
     } else if (strcmp(dev_info->type, "power_ctrl") == 0 || strcmp(dev_info->type, "gpio_ctrl") == 0) {
         _ops = &s_binaryOps;
         _brightness = 100;
@@ -153,6 +162,7 @@ esp_err_t HaspBacklight::bmgrDefaultSetPower(HaspBacklight *self, bool on)
     return esp_board_device_power_ctrl(self->_devName, on);
 }
 
+#if CONFIG_ESP_BOARD_DEV_LEDC_CTRL_SUPPORT
 esp_err_t HaspBacklight::ledcHwSetBrightness(HaspBacklight *self, uint8_t percent)
 {
     auto *cfg = static_cast<periph_ledc_config_t *>(self->_hwHandle);
@@ -162,6 +172,7 @@ esp_err_t HaspBacklight::ledcHwSetBrightness(HaspBacklight *self, uint8_t percen
     ESP_ERROR_CHECK_WITHOUT_ABORT(ledc_set_duty(cfg->handle.speed_mode, cfg->handle.channel, duty));
     return ledc_update_duty(cfg->handle.speed_mode, cfg->handle.channel);
 }
+#endif
 
 esp_err_t HaspBacklight::binaryHwSetBrightness(HaspBacklight *self, uint8_t percent)
 {
