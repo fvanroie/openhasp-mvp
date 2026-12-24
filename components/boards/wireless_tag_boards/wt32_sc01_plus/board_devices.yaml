@@ -137,10 +137,6 @@ devices:
           touch: touch
           backlight: lcd_brightness
           rotation: 0
-          double_buffer: true
-          use_psram: false
-          buffer_height: 40
-
     depends_on:                  # Optional; initialization dependencies (list of device names)
       - display_lcd
       - touch
