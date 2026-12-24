@@ -30,6 +30,7 @@
 #include "hasp_wifi.hpp"
 
 #include "Hasp.hpp"
+#include "credentials.hpp"
 
 static const char *TAG = "main";
 
@@ -131,24 +132,28 @@ extern "C" void app_main()
     mgr.add(&ftp);
     mgr.add(&time_svc);
 
+#if defined(WIFI_SSID) && defined(WIFI_PASSWORD) && defined(WIFI_HOSTNAME)
     // First-time credentials (comment out after first run)
     {
         JsonDocument doc;
-        doc["wifi"]["ssid"] = "YOUR_SSID";
-        doc["wifi"]["password"] = "YOUR_PASSWORD";
-        doc["wifi"]["hostname"] = "openhasp";
-        // mgr.set_config(doc.as<JsonObject>());
+        doc["wifi"]["ssid"] = WIFI_SSID;
+        doc["wifi"]["password"] = WIFI_PASSWORD;
+        doc["wifi"]["hostname"] = WIFI_HOSTNAME;
+        mgr.set_config(doc.as<JsonObject>());
     }
+#endif
 
+#if defined(MQTT_USERNAME) && defined(MQTT_PASSWORD) && defined(MQTT_BROKER)
     {
         JsonDocument doc;
-        doc["mqtt"]["host"] = "YOUR_MQTT_BROKER";
-        doc["mqtt"]["port"] = 1883;
-        doc["mqtt"]["user"] = "YOUR_USERNAME";
-        doc["mqtt"]["password"] = "YOUR_PASSWORD";
-        doc["mqtt"]["client_id"] = "YOUR_CLIENT_ID";
-        // mgr.set_config(doc.as<JsonObject>());
+        doc["mqtt"]["host"] = MQTT_BROKER;
+        doc["mqtt"]["port"] = MQTT_PORT;
+        doc["mqtt"]["user"] = MQTT_USERNAME;
+        doc["mqtt"]["password"] = MQTT_PASSWORD;
+        doc["mqtt"]["client_id"] = MQTT_CLIENT_ID;
+        mgr.set_config(doc.as<JsonObject>());
     }
+#endif
 
     {
         JsonDocument doc;
