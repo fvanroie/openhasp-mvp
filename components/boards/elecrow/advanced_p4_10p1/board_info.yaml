@@ -1,0 +1,5 @@
+board: advanced_p4_10p1
+chip: esp32p4
+version: 1.0.0
+description: "Elecrow CrowPanel Advanced 10.1 inch ESP32-P4"
+manufacturer: "Elecrow"

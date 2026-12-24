@@ -1,0 +1,65 @@
+CONFIG_ESP_HOSTED=y
+CONFIG_ESP_HOSTED_HOST=y
+# CONFIG_ESP_HOSTED_CP is not set
+
+#
+# Common config (Host & Coprocessor)
+#
+# default:
+CONFIG_ESP_HOSTED_AUTO_CALL_INIT_BEFORE_APP_MAIN=y
+# end of Common config (Host & Coprocessor)
+
+# default:
+CONFIG_ESP_HOSTED_P4_DEV_BOARD_NONE=y
+# default:
+# CONFIG_ESP_HOSTED_P4_DEV_BOARD_FUNC_BOARD is not set
+# default:
+# CONFIG_ESP32P4_EYE_C6_BOARD is not set
+# default:
+# CONFIG_ESP32P4_TAB5_C6_BOARD is not set
+# default:
+# CONFIG_ESP_HOSTED_P4_C6_CORE_BOARD is not set
+
+#
+# Configure host
+#
+# default:
+CONFIG_ESP_HOSTED_HOST_TYPE_MCU=y
+# default:
+# CONFIG_ESP_HOSTED_HOST_TYPE_POSIX is not set
+# default:
+# CONFIG_ESP_HOSTED_HOST_TYPE_LINUX_KMOD is not set
+# default:
+CONFIG_ESP_HOSTED_CP_TARGET_FROM_WIFI_REMOTE=y
+CONFIG_ESP_HOSTED_CP_TARGET_ESP32C6=y
+
+#
+# <<< Hint: To change to different Wi-Fi co-processor -
+#
+
+#
+#           'Component config -> Wi-Fi Remote' => 'choose slave target' >>>
+#
+# CONFIG_ESP_HOSTED_CP_TARGET_ESP32H2 is not set
+# CONFIG_ESP_HOSTED_CP_TARGET_ESP32H4 is not set
+# default:
+CONFIG_ESP_HOSTED_IDF_SLAVE_TARGET="esp32c6"
+# default:
+CONFIG_ESP_HOSTED_PRIV_ENABLE_WIFI_OPTIONS=y
+
+
+#
+# Host transport
+#
+CONFIG_ESP_HOSTED_HOST_RESET_GPIO=32
+
+#
+# GPIO Configuration
+#
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_CMD=19
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_CLK=18
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D0=17
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D1=16
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D2=15
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D3=14
+# end of GPIO Configuration

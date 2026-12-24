@@ -1,0 +1,58 @@
+peripherals:
+
+  # GT911 touch controller
+  - name: i2c_master
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 45
+        scl: 46
+
+  # ESP32-P4 MIPI DSI PHY power
+  - name: ldo_mipi
+    type: ldo
+    config:
+      chan_id: 3
+      voltage_mv: 2500
+      adjustable: 1
+      owned_by_hw: 0
+
+  # CrowPanel MIPI DSI interface
+  - name: dsi_display
+    type: dsi
+    config:
+      bus_id: 0
+      data_lanes: 2
+      phy_clk_src: 0
+      lane_bit_rate_mbps: 900
+
+  # LCD backlight brightness control via LEDC PWM
+  - name: ledc_backlight
+    type: ledc
+    config:
+      gpio_num: 31
+      channel: LEDC_CHANNEL_0
+      timer_sel: LEDC_TIMER_0
+      freq_hz: 20000
+      duty: 0
+      duty_resolution: LEDC_TIMER_10_BIT
+      speed_mode: LEDC_LOW_SPEED_MODE
+      output_invert: false
+  # Backlight driver enable: low shuts the IC down; high (or floating, 100k external pull-up) enables it.
+  - name: gpio_backlight_control
+    type: gpio
+    role: io
+    config:
+      pin: 29
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  - name: gpio_power_sdcard
+    type: gpio
+    role: io
+    config:
+      pin: 38             # Power pin for SD card slot
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1    # Enable power to SD card slot by default
