@@ -1160,16 +1160,16 @@
       "binaryDir": "build/jc1060f570c",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc1060f570c",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
-        "IDF_TARGET": "esp32"
+        "IDF_TARGET": "esp32p4"
       },
       "environment": {
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
-        "CHIP_REVISION": "",
+        "CHIP_REVISION": ".v1",
         "BSP_VENDOR": "guition",
-        "CHIP_FAMILY": "esp32",
+        "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "jc1060f570c",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
       },

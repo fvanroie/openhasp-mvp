@@ -267,7 +267,7 @@
       "environment": {
         "BSP_VENDOR": "espressif",
         "BSP_BOARD": "esp32_s3_lcd_ev_board",
-        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_1"
+        "BSP_AMEND": "components/board_overlays/espressif__esp_boards/amends_3"
       },
       "vendor": {
         "openhasp.com": {

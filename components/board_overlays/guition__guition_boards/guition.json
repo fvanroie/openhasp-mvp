@@ -104,7 +104,7 @@
     {
       "name": "jc1060f570c",
       "displayName": "Guition JC1060F570C_I - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32p4.v1","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_VENDOR": "guition",
         "BSP_BOARD": "jc1060f570c",
