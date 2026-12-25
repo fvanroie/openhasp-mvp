@@ -161,10 +161,10 @@
     {
       "name": "jc3636k518",
       "displayName": "Guition JC3636K518 QSPI display (hardware unverified) - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc3636k518",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
@@ -233,28 +233,28 @@
     {
       "name": "jc8048f543",
       "displayName": "Guition JC8048F543 - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s31","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc8048f543",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
       "name": "jc8048f550",
       "displayName": "Guition JC8048F550C_I - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s31","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc8048f550",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
       "name": "jc8048w550",
       "displayName": "Guition JC8048W550 RGB display (hardware unverified) - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc8048w550",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     }
   ]

@@ -18,7 +18,7 @@
         "stage-dev"
       ],
       "environment": {
-        "BSP_BOARD": "m5stack-core"
+        "BSP_BOARD": "m5stack_core"
       }
     },
     {
@@ -34,7 +34,7 @@
         "stage-dev"
       ],
       "environment": {
-        "BSP_BOARD": "m5stack-core_2"
+        "BSP_BOARD": "m5stack_core_2"
       }
     },
     {

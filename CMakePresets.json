@@ -1358,18 +1358,18 @@
       "binaryDir": "build/jc3636k518",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc3636k518",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
-        "IDF_TARGET": "esp32"
+        "IDF_TARGET": "esp32s3"
       },
       "environment": {
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
         "BSP_VENDOR": "guition",
-        "CHIP_FAMILY": "esp32",
+        "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "jc3636k518",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       },
       "vendor": {
         "openhasp.com": {
@@ -1622,18 +1622,18 @@
       "binaryDir": "build/jc8048f543",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc8048f543",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s31;configs/psram/sdkconfig.defaults.esp32s31.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
-        "IDF_TARGET": "esp32"
+        "IDF_TARGET": "esp32s31"
       },
       "environment": {
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
         "BSP_VENDOR": "guition",
-        "CHIP_FAMILY": "esp32",
+        "CHIP_FAMILY": "esp32s31",
         "BSP_BOARD": "jc8048f543",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       },
       "vendor": {
         "openhasp.com": {
@@ -1655,18 +1655,18 @@
       "binaryDir": "build/jc8048f550",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc8048f550",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s31;configs/psram/sdkconfig.defaults.esp32s31.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
-        "IDF_TARGET": "esp32"
+        "IDF_TARGET": "esp32s31"
       },
       "environment": {
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
         "BSP_VENDOR": "guition",
-        "CHIP_FAMILY": "esp32",
+        "CHIP_FAMILY": "esp32s31",
         "BSP_BOARD": "jc8048f550",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       },
       "vendor": {
         "openhasp.com": {
@@ -1688,18 +1688,18 @@
       "binaryDir": "build/jc8048w550",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.jc8048w550",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.none;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "guition",
-        "IDF_TARGET": "esp32"
+        "IDF_TARGET": "esp32s3"
       },
       "environment": {
         "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "none",
         "CHIP_REVISION": "",
         "BSP_VENDOR": "guition",
-        "CHIP_FAMILY": "esp32",
+        "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "jc8048w550",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       },
       "vendor": {
         "openhasp.com": {
@@ -1741,7 +1741,7 @@
         "CHIP_REVISION": "",
         "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32",
-        "BSP_BOARD": "m5stack-core"
+        "BSP_BOARD": "m5stack_core"
       },
       "vendor": {
         "openhasp.com": {
@@ -1774,7 +1774,7 @@
         "CHIP_REVISION": "",
         "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32s3",
-        "BSP_BOARD": "m5stack-core_2"
+        "BSP_BOARD": "m5stack_core_2"
       },
       "vendor": {
         "openhasp.com": {
