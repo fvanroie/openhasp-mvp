@@ -16,7 +16,7 @@ dependencies:
   #   public: true
   espressif/button: ==4.2.1
   espressif/esp_board_manager:
-    version: ^0.7.3
+    version: <0.7.6
     require: public
   espressif/esp_lcd_touch: '*'
   espressif/esp_lvgl_adapter: ^0.7.4
