@@ -114,21 +114,21 @@
       }
     },
     {
-      "name": "jc1060p470",
+      "name": "jc1060p470-v3",
       "displayName": "Guition JC1060P470C_I_W (without enclosure) - 16MB",
-      "inherits": ["vendor-guition","target-esp32p4v1","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32p4v3","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc1060p470",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
       "name": "jc1060p470-i-w-y",
       "displayName": "Guition JC1060P470C_I_W_Y (with enclosure, IP101 Ethernet) - 16MB",
-      "inherits": ["vendor-guition","target-esp32p4v1","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32p4v3","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc1060p470_i_w_y",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
@@ -143,19 +143,19 @@
     {
       "name": "jc3248w535",
       "displayName": "Guition JC3248W535 QSPI display (hardware unverified) - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc3248w535",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
       "name": "jc3636f118",
       "displayName": "Guition JC3636F118 QSPI display with CST816S capacitive touch - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s31","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc3636f118",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
@@ -170,7 +170,7 @@
     {
       "name": "jc3636k718",
       "displayName": "Guition JC3636K718 QSPI display (hardware unverified) - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc3636k718",
         "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
@@ -179,46 +179,55 @@
     {
       "name": "jc3636w518",
       "displayName": "Guition JC3636W518 QSPI display (hardware unverified) - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc3636w518",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
       "name": "jc4827w543",
       "displayName": "Guition JC4827W543 QSPI display (hardware unverified) - 4MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s3","psram-none","flash-4mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc4827w543",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
-      "name": "jc4880p443",
-      "displayName": "Guition JC4880P443C_I_W_Y - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "name": "jc4880p443-v1",
+      "displayName": "Guition JC4880P443C_I_W_Y Rev 1.x - 16MB",
+      "inherits": ["vendor-guition","target-esp32p4v1","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc4880p443",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
+      }
+    },
+    {
+      "name": "jc4880p443-v3",
+      "displayName": "Guition JC4880P443C_I_W_Y Rev 3.x - 16MB",
+      "inherits": ["vendor-guition","target-esp32p4v3","psram-none","flash-16mb","tier-official","stage-dev"],
+      "environment": {
+        "BSP_BOARD": "jc4880p443",
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
       "name": "jc5454f328",
       "displayName": "Guition JC5454F328 540x540 RGB display with AXS15260 capacitive touch - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32s31","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc5454f328",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
-      "name": "jc8012p4a1",
-      "displayName": "Guition JC8012P4A1C_I_W_Y - 16MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-16mb","tier-official","stage-dev"],
+      "name": "jc8012p4a1-v3",
+      "displayName": "Guition JC8012P4A1C_I_W_Y Rev 3.x - 16MB",
+      "inherits": ["vendor-guition","target-esp32p4v3","psram-none","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "jc8012p4a1",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {
