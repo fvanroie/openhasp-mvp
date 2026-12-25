@@ -20,7 +20,7 @@ dependencies:
     require: public
   espressif/esp_lcd_touch: '*'
   espressif/esp_lvgl_adapter: ^0.7.4
-  espressif/esp_codec_dev: ^1.6.2
+  espressif/esp_codec_dev: ^2.0.0-beta1
   espressif/freetype: '*'
 # 3rd Party Libraries
   bblanchon/arduinojson: ^7.4.3
