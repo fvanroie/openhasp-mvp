@@ -8,10 +8,10 @@
     {
       "name": "esp32-2424s012",
       "displayName": "Guition ESP32-2424S012 SPI display (hardware unverified) - 4MB",
-      "inherits": ["vendor-guition","target-esp32","psram-none","flash-4mb","tier-official","stage-dev"],
+      "inherits": ["vendor-guition","target-esp32c3","psram-none","flash-4mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "esp32_2424s012",
-        "BSP_AMEND": "components/board_overlays/guition__guition_boards/no_touch"
+        "BSP_AMEND": "components/board_overlays/guition__guition_boards/capacitive_touch"
       }
     },
     {

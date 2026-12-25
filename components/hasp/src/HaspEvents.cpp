@@ -321,11 +321,11 @@ void HaspEvents::dispatchScriptEvent(const char *eventname, const char *json)
     }
 
     JsonDocument doc;
-    JsonDocument filter;
-    filter[eventname] = true;
 
     #pragma GCC diagnostic push
     #pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+    JsonDocument filter;
+    filter.to<JsonObject>()[eventname] = true;
     DeserializationError jsonError = deserializeJson(doc, json, DeserializationOption::Filter(filter));
     #pragma GCC diagnostic pop
 
