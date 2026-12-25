@@ -10,9 +10,11 @@
 #include "esp_board_manager.h"
 #include "esp_board_periph.h"
 
-#include "esp_lcd_panel_ops.h"
+#if CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT == 1
 #include "esp_lcd_touch.h"
+#endif
 
+#include "esp_lcd_panel_ops.h"
 #include "dev_display_lcd.h"  // for dev_display_lcd_handles_t
 // or the generated / device headers that declare the structs
 

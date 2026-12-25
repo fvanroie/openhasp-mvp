@@ -22,7 +22,9 @@ extern "C" {
 #include "lvgl.h"
 
 #include "dev_display_lcd.h"
+#if CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT == 1
 #include "dev_lcd_touch.h"
+#endif
 // #include "dev_ledc_ctrl.h"
 #include "gen_board_device_custom.h"
 
@@ -46,8 +48,10 @@ typedef struct
     /* BMGR-resolved device objects. */
     dev_display_lcd_handles_t *lcd_handles;
     dev_display_lcd_config_t *lcd_cfg;
+    #if CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT == 1
     dev_lcd_touch_handles_t *touch_handles; // Pointer to the touch handles for this display, if any.
-
+    #endif
+    
     /* Optional backlight BMGR object. */
     // void *backlight;
     board_lvgl_backlight_t backlight;

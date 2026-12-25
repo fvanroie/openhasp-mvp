@@ -56,9 +56,23 @@ static esp_lv_adapter_rotation_t board_lvgl_rotation_from_degrees(int16_t degree
     }
 }
 
+#if CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT == 1
 #include "esp_lcd_touch.h"
+#endif
+
 #include "esp_lv_adapter.h"  // Voor esp_lv_adapter_rotation_t
 
+static esp_err_t board_lvgl_get_device_handle(const char *name, void **handle)
+{
+    if (!name || !name[0] || !handle) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
+    *handle = nullptr;
+    return esp_board_manager_get_device_handle(name, handle);
+}
+
+#if CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT == 1
 static void apply_touch_rotation(esp_lcd_touch_handle_t tp, esp_lv_adapter_rotation_t rot)
 {
     auto &flags = tp->config.flags;
@@ -92,17 +106,9 @@ static void apply_touch_rotation(esp_lcd_touch_handle_t tp, esp_lv_adapter_rotat
             break;
     }
 }
+#endif
 
-static esp_err_t board_lvgl_get_device_handle(const char *name, void **handle)
-{
-    if (!name || !name[0] || !handle) {
-        return ESP_ERR_INVALID_ARG;
-    }
-
-    *handle = nullptr;
-    return esp_board_manager_get_device_handle(name, handle);
-}
-
+#if CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT == 1
 static esp_err_t board_lvgl_attach_touch(board_lvgl_display_t *d)
 {
     const char *touch_name = static_cast<const char *>(d->lvgl_cfg->touch);
@@ -140,6 +146,7 @@ static esp_err_t board_lvgl_attach_touch(board_lvgl_display_t *d)
 
     return ESP_OK;
 }
+#endif
 
 static esp_err_t board_lvgl_attach_backlight(board_lvgl_display_t *d)
 {
@@ -482,10 +489,12 @@ static esp_err_t board_lvgl_display_create(const dev_custom_lvgl_displays_t *lvg
         goto fail;
     }
 
+#if CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT == 1
     ret = board_lvgl_attach_touch(d);
     if (ret != ESP_OK) {
         goto fail;
     }
+#endif
 
     ret = board_lvgl_attach_backlight(d);
     if (ret != ESP_OK) {
