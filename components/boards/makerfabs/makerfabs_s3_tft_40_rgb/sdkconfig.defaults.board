@@ -3,8 +3,6 @@
 # ESP32-S3-WROOM-1-N16R8
 # ============================================================
 
-CONFIG_BOARD_LVGL_USE_RGB_3WIRE_SPI=y
-
 # 16 MB Flash
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
 
