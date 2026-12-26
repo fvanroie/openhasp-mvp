@@ -17,11 +17,10 @@ dependencies:
   espressif/button: ==4.2.1
   espressif/esp_board_manager:
     version: ">=0.7.6"
-    matches:
-      - if: '$BSP_VENDOR == "guition"'
-        version: "^0.7.3"
+    rules:
       - if: '$BSP_VENDOR != "guition"'
-        version: ">=0.7.6"
+      - if: '$BSP_VENDOR == "guition"'
+        version: "==0.7.3~1"
     require: public
   espressif/esp_lcd_touch: '*'
   espressif/esp_lvgl_adapter: ^0.7.4
@@ -42,7 +41,7 @@ dependencies:
     rules:
     - if: $BSP_VENDOR == espressif
   espressif/m5stack_boards:
-    version: ~0.6.0
+    version: '>=0.6.2'
     rules:
     - if: $BSP_VENDOR == m5stack
   guition/guition_boards:
