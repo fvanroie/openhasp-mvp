@@ -2,12 +2,29 @@ name: Build
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      full_matrix:
+        description: "Build all non-deprecated presets instead of the smoke subset"
+        type: boolean
+        default: true
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CCACHE_DIR: /github/home/.cache/ccache
 
 jobs:
   presets:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     outputs:
       matrix: ${{ steps.presets.outputs.matrix }}
@@ -19,36 +36,110 @@ jobs:
       - name: Configure Git safe directory
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
-#      - name: Verify CMakePresets.json is up to date
-#        run: python3 tools/generate_presets.py --check
-
-      - name: Generate build matrix
+      - name: Generate and validate build matrix
         id: presets
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          FULL_MATRIX: ${{ inputs.full_matrix }}
         run: |
-          matrix="$(
-            jq -c '
-              [
-                .configurePresets[]
-                | select((.vendor["openhasp.com"].status // "official") != "deprecated")
-                | select((.cacheVariables.BSP_VENDOR // .environment.BSP_VENDOR) != null)
-                | {
-                    preset: .name,
-                    bsp_vendor: (.cacheVariables.BSP_VENDOR // .environment.BSP_VENDOR),
-                    bsp_board: .environment.BSP_BOARD,
-                    bsp_amend: (.environment.BSP_AMEND // "")
-                  }
-              ]
-            ' CMakePresets.json
-          )"
+          set -euo pipefail
 
-          echo "Build matrix:"
+          base_filter='
+            [
+              .configurePresets[]
+              | select((.vendor["openhasp.com"].status // "official") != "deprecated")
+              | select((.cacheVariables.BSP_VENDOR // .environment.BSP_VENDOR) != null)
+              | {
+                  preset: .name,
+                  bsp_vendor: (.cacheVariables.BSP_VENDOR // .environment.BSP_VENDOR),
+                  bsp_board: .environment.BSP_BOARD,
+                  bsp_amend: (.environment.BSP_AMEND // "")
+                }
+            ]
+          '
+
+          all_presets="$(jq -c "$base_filter" CMakePresets.json)"
+
+          missing_boards="$(echo "$all_presets" | jq -r '[.[] | select(.bsp_board == null or .bsp_board == "") | .preset] | join(", ")')"
+          if [[ -n "$missing_boards" ]]; then
+            echo "::error::Presets missing BSP_BOARD: $missing_boards"
+            exit 1
+          fi
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$FULL_MATRIX" == "true" ]]; then
+            matrix="$all_presets"
+          else
+            # Mandatory preferred representative per SoC family + explicitly pinned critical boards (deduped)
+            preferred='{"esp32-p4":"esp32-p4-wifi6-touch-lcd-7","esp32-s3":"esp32-s3-touch-lcd-7","esp32-c6":"esp32-c6-touch-amoled-2-06"}'
+            pinned='["m5stack-core-2","m5stack-cores3"]'
+
+            matrix="$(
+              jq -cn \
+                --argjson all "$all_presets" \
+                --argjson preferred "$preferred" \
+                --argjson pinned "$pinned" '
+                def soc_family:
+                  if (.preset | startswith("esp32-p4")) then "esp32-p4"
+                  elif (.preset | startswith("esp32-s31")) then "esp32-s31"
+                  elif (.preset | startswith("esp32-s3")) then "esp32-s3"
+                  elif (.preset | startswith("esp32-s2")) then "esp32-s2"
+                  elif (.preset | startswith("esp32-c6")) then "esp32-c6"
+                  elif (.preset | startswith("esp32-c5")) then "esp32-c5"
+                  elif (.preset | startswith("esp32-c3")) then "esp32-c3"
+                  elif (.preset | startswith("esp32-c2")) then "esp32-c2"
+                  elif (.preset | startswith("esp32")) then "esp32"
+                  else .bsp_vendor
+                  end;
+
+                (
+                  [
+                    $preferred
+                    | to_entries[]
+                    | .key as $family
+                    | .value as $preset
+                    | select([$all[] | select(.preset == $preset)] | length == 0)
+                    | "\($family): \($preset)"
+                  ]
+                ) as $missing
+                | if ($missing | length) > 0 then
+                    error("Missing preferred smoke presets: \($missing | join(", "))")
+                  else
+                    .
+                  end
+                | (
+                    $all
+                    | group_by(soc_family)
+                    | map(
+                        . as $grp
+                        | ($grp[0] | soc_family) as $fam
+                        | ($preferred[$fam] // null) as $pref
+                        | ([$grp[] | select(.preset == $pref)] + $grp)[0]
+                      )
+                  ) as $soc_reps
+                | ([$all[] | select(.preset as $p | $pinned | index($p))]) as $pinned_items
+                | ($soc_reps + $pinned_items)
+                | unique_by(.preset)
+              '
+            )"
+          fi
+
+          count="$(echo "$matrix" | jq 'length')"
+          if [[ "$count" -eq 0 ]]; then
+            echo "::error::Build matrix is empty"
+            exit 1
+          fi
+
+          echo "Matrix count: $count"
           echo "$matrix" | jq .
-
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   build:
     needs: presets
+    timeout-minutes: 25
+
+    permissions:
+      contents: read
 
     strategy:
       fail-fast: false
@@ -63,39 +154,71 @@ jobs:
         shell: bash
 
     container:
-      #image: espressif/idf:latest
       image: espressif/idf:v6.1.1
 
     steps:
-      - uses: actions/checkout@v5
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Verify committed lockfile
+        run: |
+          set -euo pipefail
+          test -s dependencies.lock || {
+            echo "::error::Missing or empty committed dependencies.lock"
+            exit 1
+          }
+
+      - name: Restore managed_components (exact lockfile key, no cross-preset fallback)
+        uses: actions/cache@v5
+        with:
+          path: managed_components
+          key: managed-comp-v6.1.1-${{ matrix.preset }}-${{ hashFiles('dependencies.lock') }}
 
       - name: Restore ccache
         uses: actions/cache@v5
         with:
           path: /github/home/.cache/ccache
-          key: ccache-${{ runner.os }}-${{ matrix.preset }}-${{ hashFiles('CMakePresets.json', '**/CMakeLists.txt', 'configs/**') }}
+          key: ccache-v6.1.1-${{ matrix.preset }}-${{ hashFiles('CMakePresets.json', '**/CMakeLists.txt', 'configs/**') }}
           restore-keys: |
-            ccache-${{ runner.os }}-${{ matrix.preset }}-
+            ccache-v6.1.1-${{ matrix.preset }}-
+            ccache-v6.1.1-
 
       - name: Install project requirements
         run: |
+          set -euo pipefail
           source "$IDF_PATH/export.sh"
-          python -m pip install -r requirements.txt
+          python -m pip install --no-input -r requirements.txt
+
+      - name: Log toolchain and Board Manager lockfile entries
+        run: |
+          set -euo pipefail
+          source "$IDF_PATH/export.sh"
+          echo "Preset: ${{ matrix.preset }}"
+          echo "ESP-IDF: $(idf.py --version)"
+
+          lockfiles="$(find . -name dependencies.lock -not -path './build/*' -not -path './.git/*')"
+          if [[ -n "$lockfiles" ]]; then
+            while IFS= read -r file; do
+              echo "Dependency lockfile: $file"
+              grep -in -A 5 -B 2 "esp_board_manager" "$file" || true
+            done <<< "$lockfiles"
+          else
+            echo "::warning::No dependencies.lock found"
+          fi
 
       - name: Board Manager
         env:
           BSP_VENDOR: ${{ matrix.bsp_vendor }}
         run: |
+          set -euo pipefail
           source "$IDF_PATH/export.sh"
 
-          # Create minimal stub component so initial reconfigure downloads managed_components
           mkdir -p components/gen_bmgr_codes
           touch components/gen_bmgr_codes/board_manager.defaults
           if [[ ! -f components/gen_bmgr_codes/CMakeLists.txt ]]; then
             echo 'idf_component_register()' > components/gen_bmgr_codes/CMakeLists.txt
           fi
 
-          # Populate managed_components so idf.py bmgr extension is available
           idf.py --preset "${{ matrix.preset }}" reconfigure
 
           args=(-b "${{ matrix.bsp_board }}")
@@ -106,28 +229,47 @@ jobs:
           echo "Running: idf.py --preset ${{ matrix.preset }} bmgr ${args[*]}"
           idf.py --preset "${{ matrix.preset }}" bmgr "${args[@]}"
 
-          echo "Removing build intermediate artifacts for preset ${{ matrix.preset }}"
-          rm -rf "build/${{ matrix.preset }}" "build/sdkconfig.${{ matrix.preset }}"
+          test -f components/gen_bmgr_codes/CMakeLists.txt
+          test -s components/gen_bmgr_codes/board_manager.defaults
 
-      - name: Build
+          generated_source="$(
+            find components/gen_bmgr_codes \
+              -type f \
+              \( -name '*.c' -o -name '*.cpp' -o -name '*.h' \) \
+              -print -quit
+          )"
+          if [[ -z "$generated_source" ]]; then
+            echo "::error::Board Manager generated no source files"
+            exit 1
+          fi
+          echo "Generated source detected: $generated_source"
+
+          # Preserve generated sdkconfig/board state; only drop build intermediates
+          echo "Removing build directory for preset ${{ matrix.preset }}"
+          rm -rf "build/${{ matrix.preset }}"
+
+      - name: Build & Merge firmware
         run: |
+          set -euo pipefail
           source "$IDF_PATH/export.sh"
           echo "Running: idf.py --preset ${{ matrix.preset }} build"
           idf.py --preset "${{ matrix.preset }}" build
 
-      - name: Merge firmware
-        run: |
-          source "$IDF_PATH/export.sh"
+          out_bin="openhasp-${{ matrix.preset }}.bin"
+          idf.py --preset "${{ matrix.preset }}" merge-bin -o "$out_bin" -f raw
+          if [[ ! -f "$out_bin" && -f "build/${{ matrix.preset }}/$out_bin" ]]; then
+            cp "build/${{ matrix.preset }}/$out_bin" "$out_bin"
+          fi
 
-          idf.py --preset "${{ matrix.preset }}" merge-bin \
-            -o "openhasp-${{ matrix.preset }}.bin" \
-            -f raw
-
-          ls -lh "build/${{ matrix.preset }}/openhasp-${{ matrix.preset }}.bin"
+          test -s "$out_bin" || {
+            echo "::error::Merged firmware not found or empty: $out_bin"
+            exit 1
+          }
+          ls -lh "$out_bin"
 
       - name: Upload firmware
         uses: actions/upload-artifact@v6
         with:
           name: openhasp-${{ matrix.preset }}
-          path: build/${{ matrix.preset }}/openhasp-${{ matrix.preset }}.bin
+          path: openhasp-${{ matrix.preset }}.bin
           if-no-files-found: error
