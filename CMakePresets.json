@@ -700,12 +700,12 @@
     },
     {
       "name": "esp-sensairshuttle",
-      "displayName": "ESP-SensairShuttle - 0MB",
+      "displayName": "ESP-SensairShuttle - 16MB",
       "binaryDir": "build/esp-sensairshuttle",
       "cacheVariables": {
         "IDF_TARGET": "esp32c5",
         "SDKCONFIG": "build/sdkconfig.esp-sensairshuttle",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32c5;configs/partitions/sdkconfig.defaults.0mb"
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults;configs/sdkconfig.defaults.esp32c5;configs/partitions/sdkconfig.defaults.16mb"
       },
       "environment": {
         "BSP_VENDOR": "espressif",
