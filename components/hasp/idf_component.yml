@@ -14,5 +14,8 @@ dependencies:
     require: public
     version: ^7.4.3
   espressif/esp_board_manager:
+    version: ">=0.7.6"
+    matches:
+      - if: "$BSP_VENDOR == guition"
+        version: "^0.7.3"
     require: public
-    version: ^0.7.3
