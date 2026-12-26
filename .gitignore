@@ -38,7 +38,6 @@ sdkconfig
 **/components/.idf/
 # For modern ESP-IDF component manager
 managed_components/
-dependencies.lock
 # If ESP-IDF tools are installed/referenced locally to the project
 .espressif/
 
