@@ -1731,17 +1731,18 @@
       "binaryDir": "build/m5stack-core",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.m5stack-core",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;configs/partitions/sdkconfig.defaults.4mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "m5stack",
         "IDF_TARGET": "esp32"
       },
       "environment": {
-        "FLASH_SIZE": "4mb",
+        "FLASH_SIZE": "16mb",
         "PSRAM_MODE": "quad",
         "CHIP_REVISION": "",
         "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32",
-        "BSP_BOARD": "m5stack_core"
+        "BSP_BOARD": "m5stack_core",
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend"
       },
       "vendor": {
         "openhasp.com": {
@@ -1774,7 +1775,8 @@
         "CHIP_REVISION": "",
         "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32s3",
-        "BSP_BOARD": "m5stack_core_2"
+        "BSP_BOARD": "m5stack_core_2",
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend"
       },
       "vendor": {
         "openhasp.com": {
@@ -1807,7 +1809,8 @@
         "CHIP_REVISION": "",
         "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32s3",
-        "BSP_BOARD": "m5stack_cores3"
+        "BSP_BOARD": "m5stack_cores3",
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend"
       },
       "vendor": {
         "openhasp.com": {
@@ -1840,7 +1843,8 @@
         "CHIP_REVISION": "",
         "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32s3",
-        "BSP_BOARD": "m5stack_tough"
+        "BSP_BOARD": "m5stack_tough",
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend"
       },
       "vendor": {
         "openhasp.com": {
