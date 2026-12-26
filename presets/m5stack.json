@@ -12,7 +12,7 @@
       "inherits": ["vendor-m5stack","target-esp32","psram-quad","flash-16mb","tier-official","stage-dev"],
       "environment": {
         "BSP_BOARD": "m5stack_core",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend"
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
       }
     },
     {
@@ -24,7 +24,7 @@
       ],
       "environment": {
         "BSP_BOARD": "m5stack_core_2",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend"
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
       }
     },
     {
@@ -41,7 +41,7 @@
       ],
       "environment": {
         "BSP_BOARD": "m5stack_cores3",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend"
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
       }
     },
     {
@@ -58,7 +58,7 @@
       ],
       "environment": {
         "BSP_BOARD": "m5stack_tough",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend"
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
       }
     }
   ]
