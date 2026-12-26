@@ -1726,8 +1726,8 @@
     },
     {
       "name": "m5stack-core",
-      "displayName": "WT32-SC01 - 4MB",
-      "description": "    ESP32 version with 4MB quad PSRAM and 4MB flash",
+      "displayName": "M5Stack Core",
+      "description": "    ESP32 version with PSRAM and 16MB flash (verify PSRAM size in your repo preset)",
       "binaryDir": "build/m5stack-core",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.m5stack-core",
@@ -1760,21 +1760,21 @@
     },
     {
       "name": "m5stack-core-2",
-      "displayName": "WT32-SC01 Plus - 8MB",
-      "description": "    ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
+      "displayName": "M5Stack Core2",
+      "description": "    ESP32 version with 8MB quad PSRAM and 16MB flash",
       "binaryDir": "build/m5stack-core-2",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.m5stack-core-2",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.8mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "m5stack",
-        "IDF_TARGET": "esp32s3"
+        "IDF_TARGET": "esp32"
       },
       "environment": {
-        "FLASH_SIZE": "8mb",
-        "PSRAM_MODE": "octal",
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "quad",
         "CHIP_REVISION": "",
         "BSP_VENDOR": "m5stack",
-        "CHIP_FAMILY": "esp32s3",
+        "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "m5stack_core_2",
         "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
       },
@@ -1794,18 +1794,18 @@
     },
     {
       "name": "m5stack-cores3",
-      "displayName": "WT32-SC01 Plus - 8MB",
-      "description": "    ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
+      "displayName": "M5Stack CoreS3",
+      "description": "    ESP32-S3 version with 8MB quad PSRAM and 16MB flash",
       "binaryDir": "build/m5stack-cores3",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.m5stack-cores3",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.8mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.quad;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "m5stack",
         "IDF_TARGET": "esp32s3"
       },
       "environment": {
-        "FLASH_SIZE": "8mb",
-        "PSRAM_MODE": "octal",
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "quad",
         "CHIP_REVISION": "",
         "BSP_VENDOR": "m5stack",
         "CHIP_FAMILY": "esp32s3",
@@ -1828,21 +1828,21 @@
     },
     {
       "name": "m5stack-tough",
-      "displayName": "WT32-SC01 Plus - 8MB",
-      "description": "    ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
+      "displayName": "M5Stack Tough",
+      "description": "    ESP32 version with 8MB quad PSRAM and 16MB flash",
       "binaryDir": "build/m5stack-tough",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.m5stack-tough",
-        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.8mb;components/gen_bmgr_codes/board_manager.defaults",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
         "BSP_VENDOR": "m5stack",
-        "IDF_TARGET": "esp32s3"
+        "IDF_TARGET": "esp32"
       },
       "environment": {
-        "FLASH_SIZE": "8mb",
-        "PSRAM_MODE": "octal",
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "quad",
         "CHIP_REVISION": "",
         "BSP_VENDOR": "m5stack",
-        "CHIP_FAMILY": "esp32s3",
+        "CHIP_FAMILY": "esp32",
         "BSP_BOARD": "m5stack_tough",
         "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
       },

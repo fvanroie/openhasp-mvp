@@ -5,11 +5,11 @@
       "name": "m5stack-boards",
       "displayName": "─── M5STACK BOARDS ───"
     },
-    {
+{
       "name": "m5stack-core",
-      "displayName": "WT32-SC01 - 4MB",
-      "description": "ESP32 version with 4MB quad PSRAM and 4MB flash",
-      "inherits": ["vendor-m5stack","target-esp32","psram-quad","flash-16mb","tier-official","stage-dev"],
+      "displayName": "M5Stack Core",
+      "description": "ESP32 version with PSRAM and 16MB flash (verify PSRAM size in your repo preset)",
+      "inherits": ["vendor-m5stack", "target-esp32", "psram-quad", "flash-16mb", "tier-official", "stage-dev"],
       "environment": {
         "BSP_BOARD": "m5stack_core",
         "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
@@ -17,11 +17,9 @@
     },
     {
       "name": "m5stack-core-2",
-      "displayName": "WT32-SC01 Plus - 8MB",
-      "description": "ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
-      "inherits": [
-        "vendor-m5stack","target-esp32s3","psram-octal","flash-8mb","tier-official","stage-dev"
-      ],
+      "displayName": "M5Stack Core2",
+      "description": "ESP32 version with 8MB quad PSRAM and 16MB flash",
+      "inherits": ["vendor-m5stack", "target-esp32", "psram-quad", "flash-16mb", "tier-official", "stage-dev"],
       "environment": {
         "BSP_BOARD": "m5stack_core_2",
         "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
@@ -29,16 +27,9 @@
     },
     {
       "name": "m5stack-cores3",
-      "displayName": "WT32-SC01 Plus - 8MB",
-      "description": "ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
-      "inherits": [
-        "vendor-m5stack",
-        "target-esp32s3",
-        "psram-octal",
-        "flash-8mb",
-        "tier-official",
-        "stage-dev"
-      ],
+      "displayName": "M5Stack CoreS3",
+      "description": "ESP32-S3 version with 8MB quad PSRAM and 16MB flash",
+      "inherits": ["vendor-m5stack", "target-esp32s3", "psram-quad", "flash-16mb", "tier-official", "stage-dev"],
       "environment": {
         "BSP_BOARD": "m5stack_cores3",
         "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
@@ -46,16 +37,9 @@
     },
     {
       "name": "m5stack-tough",
-      "displayName": "WT32-SC01 Plus - 8MB",
-      "description": "ESP32-S3 version with 8MB octal PSRAM and 8MB flash",
-      "inherits": [
-        "vendor-m5stack",
-        "target-esp32s3",
-        "psram-octal",
-        "flash-8mb",
-        "tier-official",
-        "stage-dev"
-      ],
+      "displayName": "M5Stack Tough",
+      "description": "ESP32 version with 8MB quad PSRAM and 16MB flash",
+      "inherits": ["vendor-m5stack", "target-esp32", "psram-quad", "flash-16mb", "tier-official", "stage-dev"],
       "environment": {
         "BSP_BOARD": "m5stack_tough",
         "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
