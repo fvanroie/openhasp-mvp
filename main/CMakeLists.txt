@@ -41,15 +41,15 @@ idf_build_set_property(
 )
 
 # Strict compiler warnings for this component
-idf_component_get_property(
-    simple_ftp_lib
-    cezap__simple_ftp_server
-    COMPONENT_LIB
-)
+#idf_component_get_property(
+#    simple_ftp_lib
+#    cezap__simple_ftp_server
+#    COMPONENT_LIB
+#)
 
-target_compile_options(${simple_ftp_lib} PRIVATE
-    -Wno-error=format-truncation
-    -Wno-error=stringop-truncation
-)
+#target_compile_options(${simple_ftp_lib} PRIVATE
+#    -Wno-error=format-truncation
+#    -Wno-error=stringop-truncation
+#)
 
 message(STATUS "simple_ftp_server library = ${simple_ftp_lib}")

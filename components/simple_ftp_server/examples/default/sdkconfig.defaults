@@ -1,0 +1,2 @@
+# WiFi + SPIFFS example defaults
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y

@@ -1,0 +1,17 @@
+examples/**/sdkconfig
+examples/**/sdkconfig.old
+examples/**/build/
+examples/**/dependencies.lock
+examples/**/managed_components/
+*.swp
+*.bak
+*.orig
+build/
+.vscode/
+.idea/
+*.pyc
+__pycache__/
+.DS_Store
+dist/
+.component_hash
+CHECKSUMS.json
