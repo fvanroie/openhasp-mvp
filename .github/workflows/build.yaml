@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "33 2 * * *"   # 02:33 UTC nightly
   workflow_dispatch:
     inputs:
       full_matrix:
@@ -28,6 +30,7 @@ jobs:
 
     outputs:
       matrix: ${{ steps.presets.outputs.matrix }}
+      should_build: ${{ steps.presets.outputs.should_build }}
 
     steps:
       - name: Checkout repository
@@ -66,8 +69,26 @@ jobs:
             echo "::error::Presets missing BSP_BOARD: $missing_boards"
             exit 1
           fi
+          run_full=false
 
           if [[ "$EVENT_NAME" == "workflow_dispatch" && "$FULL_MATRIX" == "true" ]]; then
+            run_full=true
+          elif [[ "$EVENT_NAME" == "schedule" ]]; then
+            latest_commit="$(git log -1 --format=%ct HEAD)"
+            now="$(date +%s)"
+            age=$((now - latest_commit))
+
+            if (( age >= 0 && age <= 86400 )); then
+              echo "Recent commit detected. Running full matrix."
+              run_full=true
+            else
+              echo "No commit in the last 24 hours. Skipping nightly build."
+            fi
+          fi
+
+          if [[ "$EVENT_NAME" == "schedule" && "$run_full" == "false" ]]; then
+            matrix='[]'
+          elif [[ "$run_full" == "true" ]]; then
             matrix="$all_presets"
           else
             # Mandatory preferred representative per SoC family + explicitly pinned critical boards (deduped)
@@ -125,7 +146,8 @@ jobs:
           fi
 
           count="$(echo "$matrix" | jq 'length')"
-          if [[ "$count" -eq 0 ]]; then
+
+          if [[ "$count" -eq 0 && "$EVENT_NAME" != "schedule" ]]; then
             echo "::error::Build matrix is empty"
             exit 1
           fi
@@ -134,8 +156,16 @@ jobs:
           echo "$matrix" | jq .
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
+          if [[ "$count" -gt 0 ]]; then
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     needs: presets
+    if: needs.presets.outputs.should_build == 'true'
+
     timeout-minutes: 25
 
     permissions:
