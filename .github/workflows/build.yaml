@@ -71,7 +71,7 @@ jobs:
             matrix="$all_presets"
           else
             # Mandatory preferred representative per SoC family + explicitly pinned critical boards (deduped)
-            preferred='{"esp32-p4":"esp32-p4-wifi6-touch-lcd-7","esp32-s3":"esp32-s3-touch-lcd-7","esp32-c6":"esp32-c6-touch-amoled-2-06"}'
+            preferred='{"esp32-p4":"esp32-p4-wifi6-touch-lcd-7b","esp32-s3":"esp32-s3-touch-lcd-7","esp32-c6":"esp32-c6-touch-amoled-2-06"}'
             pinned='["m5stack-core-2","m5stack-cores3"]'
 
             matrix="$(
