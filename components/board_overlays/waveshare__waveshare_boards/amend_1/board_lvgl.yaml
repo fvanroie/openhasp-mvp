@@ -1,0 +1,16 @@
+devices:
+  - name: lvgl
+    type: custom
+    init_skip: true
+    config:
+      displays:
+        - lcd: display_lcd
+          touch: lcd_touch
+          backlight: null
+          backlight_power: null
+          rotation: 0
+    depends_on:
+      - display_lcd
+      - lcd_touch
+    dependencies:
+      espressif/m5stack_boards: "*"

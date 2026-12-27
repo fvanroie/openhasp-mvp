@@ -1928,7 +1928,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32c6",
         "BSP_BOARD": "esp32_c6_touch_amoled_2_06",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
       },
       "vendor": {
         "openhasp.com": {
@@ -2517,7 +2517,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_lcd_7",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
       },
       "vendor": {
         "openhasp.com": {
