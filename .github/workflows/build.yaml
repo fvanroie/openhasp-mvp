@@ -249,7 +249,7 @@ jobs:
             echo 'idf_component_register()' > components/gen_bmgr_codes/CMakeLists.txt
           fi
 
-          idf.py --preset "${{ matrix.preset }}" reconfigure
+          idf.py --preset "${{ matrix.preset }}" update-dependencies
 
           args=(-b "${{ matrix.bsp_board }}")
           if [[ -n "${{ matrix.bsp_amend }}" ]]; then
