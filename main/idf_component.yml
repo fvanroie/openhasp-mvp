@@ -35,7 +35,7 @@ dependencies:
   #   rules:
   #     - if: "target not in [esp32c5, esp32s31]"
   joltwallet/littlefs: ^1.14.8
-  lvgl/lvgl: 9.6.0
+  lvgl/lvgl: ^9.6.1
 # Manufacturer Board Configs
   espressif/esp_boards:
     version: '>=0.7.3'

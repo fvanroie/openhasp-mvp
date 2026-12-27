@@ -3,9 +3,9 @@ Minimal Viable Project for openHASP testing
 
 ## Tooling and Framework
 
-- ESP IDF 6.1.0
-- Board Manager 0.7.5
-- LVGL 9.6
+- ESP IDF 6.1.1
+- Board Manager 0.7.6
+- LVGL 9.6.1
 
 ## Services and testing
 
@@ -19,6 +19,9 @@ Minimal Viable Project for openHASP testing
 
 ## Tested hardware
 
+The Actions CI/CD compiles for over 80+ boards.
+
+Not all are owned and tested yet, I have a handful on the test bench:
 - CYD ESP32-8040S043C (@fvanroie)
 - CYD ESP32-8040S050C (@fvanroie)
 - CYD ESP32-8040S070C (@fvanroie)
