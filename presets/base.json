@@ -57,6 +57,7 @@
     { "name": "vendor-espressif", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "espressif" }, "environment": { "BSP_VENDOR": "espressif"} },
     { "name": "vendor-guition", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "guition" }, "environment": { "BSP_VENDOR": "guition"} },
     { "name": "vendor-lanbon", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "lanbon" }, "environment": { "BSP_VENDOR": "lanbon"} },
+    { "name": "vendor-lilygo", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "lilygo" }, "environment": { "BSP_VENDOR": "lilygo"} },
     { "name": "vendor-m5stack", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "m5stack" }, "environment": { "BSP_VENDOR": "m5stack"} },
     { "name": "vendor-makerfabs", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "makerfabs" }, "environment": { "BSP_VENDOR": "makerfabs"} },
     { "name": "vendor-seedstudio", "hidden": true, "inherits":"openhasp-base", "cacheVariables":{ "BSP_VENDOR": "seedstudio" }, "environment": { "BSP_VENDOR": "seedstudio"} },

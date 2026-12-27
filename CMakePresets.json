@@ -1716,6 +1716,367 @@
       }
     },
     {
+      "name": "lilygo-boards",
+      "displayName": "\u2500\u2500\u2500 LILYGO BOARDS \u2500\u2500\u2500",
+      "vendor": {
+        "openhasp.com": {
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-deck",
+      "displayName": "LilyGO T-Deck (320x240 ST7789 SPI, GT911 touch)",
+      "description": "    ESP32-S3 with GT911 touch, ES7210 capture, I2S speaker, MicroSD, trackball",
+      "binaryDir": "build/lilygo-t-deck",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-deck",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32s3"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "octal",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32s3",
+        "BSP_BOARD": "lilygo_t_deck",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-embed",
+      "displayName": "LilyGO T-Embed (320x170 ST7789 SPI, rotary encoder)",
+      "description": "    ESP32-S3 with ES7210 capture, MAX98357A, MicroSD, rotary encoder",
+      "binaryDir": "build/lilygo-t-embed",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-embed",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32s3"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "octal",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32s3",
+        "BSP_BOARD": "lilygo_t_embed",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-embed-plus",
+      "displayName": "LilyGO T-Embed-Plus (320x170 ST7789 SPI, rotary encoder)",
+      "description": "    ESP32-S3 with MAX98357A, SPM1423 PDM mic, MicroSD, rotary encoder",
+      "binaryDir": "build/lilygo-t-embed-plus",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-embed-plus",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32s3"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "octal",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32s3",
+        "BSP_BOARD": "lilygo_t_embed_plus",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-embed-plus-v2",
+      "displayName": "LilyGO T-Embed-Plus V2 (320x170 ST7789 SPI, XL9555)",
+      "description": "    ESP32-S3 with XL9555, MAX98357A, SPM1423 PDM mic, MicroSD, rotary encoder",
+      "binaryDir": "build/lilygo-t-embed-plus-v2",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-embed-plus-v2",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32s3"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "octal",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32s3",
+        "BSP_BOARD": "lilygo_t_embed_plus_v2",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-lora-pager",
+      "displayName": "LilyGO T-LoRa-Pager (480x222 ST7796 SPI, ES8311)",
+      "description": "    ESP32-S3 with XL9555, ES8311, MicroSD, rotary encoder",
+      "binaryDir": "build/lilygo-t-lora-pager",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-lora-pager",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32s3"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "octal",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32s3",
+        "BSP_BOARD": "lilygo_t_lora_pager",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-watch-s3",
+      "displayName": "LilyGO T-Watch-S3 (240x240 ST7789V3 SPI, FT6336U touch)",
+      "description": "    ESP32-S3 with AXP2101, MAX98357A, SPM1423 PDM mic",
+      "binaryDir": "build/lilygo-t-watch-s3",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-watch-s3",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32s3"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "octal",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32s3",
+        "BSP_BOARD": "lilygo_t_watch_s3",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-watch-ultra",
+      "displayName": "LilyGO T-Watch-Ultra (410x502 CO5300 QSPI AMOLED)",
+      "description": "    ESP32-S3 with CST9217 touch, AXP2101, XL9555, MAX98357A, T3902 PDM mic, MicroSD",
+      "binaryDir": "build/lilygo-t-watch-ultra",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-watch-ultra",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32s3"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "octal",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32s3",
+        "BSP_BOARD": "lilygo_t_watch_ultra",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-watch-2020-v3",
+      "displayName": "LilyGO T-Watch-2020-V3 (240x240 ST7789 SPI, FT6336 touch)",
+      "description": "    ESP32 with AXP202, MAX98357A, SPM1423 PDM mic",
+      "binaryDir": "build/lilygo-t-watch-2020-v3",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-watch-2020-v3",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "quad",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32",
+        "BSP_BOARD": "lilygo_t_watch_2020_v3",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-watch-2019",
+      "displayName": "LilyGO T-Watch-2019 (240x240 ST7789 SPI, FT6236/FT6336 touch)",
+      "description": "    ESP32 with AXP202, GPIO36 button, optional MicroSD",
+      "binaryDir": "build/lilygo-t-watch-2019",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-watch-2019",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32;configs/psram/sdkconfig.defaults.esp32.quad;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "quad",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32",
+        "BSP_BOARD": "lilygo_t_watch_2019",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-display-p4-v1",
+      "displayName": "LilyGO T-Display-P4 V1 (DSI TFT/AMOLED, touch, ES8311)",
+      "description": "    ESP32-P4 with HI8561 540x1168 TFT or RM69A10 568x1232 AMOLED over DSI",
+      "binaryDir": "build/lilygo-t-display-p4-v1",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-display-p4-v1",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32p4.v1;configs/psram/sdkconfig.defaults.esp32p4.hex;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32p4"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "hex",
+        "CHIP_REVISION": ".v1",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32p4",
+        "BSP_BOARD": "lilygo_t_display_p4_v1",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
+      "name": "lilygo-t-display-s3",
+      "displayName": "LilyGO T-Display-S3 (320x170 ST7789 i80)",
+      "description": "    ESP32-S3 with LEDC backlight and CST816S wiring template for touch variants",
+      "binaryDir": "build/lilygo-t-display-s3",
+      "cacheVariables": {
+        "SDKCONFIG": "build/sdkconfig.lilygo-t-display-s3",
+        "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;configs/partitions/sdkconfig.defaults.16mb;components/gen_bmgr_codes/board_manager.defaults",
+        "BSP_VENDOR": "lilygo",
+        "IDF_TARGET": "esp32s3"
+      },
+      "environment": {
+        "FLASH_SIZE": "16mb",
+        "PSRAM_MODE": "octal",
+        "CHIP_REVISION": "",
+        "BSP_VENDOR": "lilygo",
+        "CHIP_FAMILY": "esp32s3",
+        "BSP_BOARD": "lilygo_t_display_s3",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      },
+      "vendor": {
+        "openhasp.com": {
+          "status": "community",
+          "channels": [],
+          "maintainers": [],
+          "testers": [],
+          "support": "maintained",
+          "stage": "development",
+          "sourceFile": "presets/lilygo.json"
+        }
+      }
+    },
+    {
       "name": "m5stack-boards",
       "displayName": "\u2500\u2500\u2500 M5STACK BOARDS \u2500\u2500\u2500",
       "vendor": {

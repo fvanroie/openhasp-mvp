@@ -1,0 +1,196 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "lilygo-boards",
+      "displayName": "─── LILYGO BOARDS ───"
+    },
+    {
+      "name": "lilygo-t-deck",
+      "displayName": "LilyGO T-Deck (320x240 ST7789 SPI, GT911 touch)",
+      "description": "ESP32-S3 with GT911 touch, ES7210 capture, I2S speaker, MicroSD, trackball",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32s3",
+        "psram-octal",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_deck",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-embed",
+      "displayName": "LilyGO T-Embed (320x170 ST7789 SPI, rotary encoder)",
+      "description": "ESP32-S3 with ES7210 capture, MAX98357A, MicroSD, rotary encoder",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32s3",
+        "psram-octal",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_embed",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-embed-plus",
+      "displayName": "LilyGO T-Embed-Plus (320x170 ST7789 SPI, rotary encoder)",
+      "description": "ESP32-S3 with MAX98357A, SPM1423 PDM mic, MicroSD, rotary encoder",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32s3",
+        "psram-octal",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_embed_plus",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-embed-plus-v2",
+      "displayName": "LilyGO T-Embed-Plus V2 (320x170 ST7789 SPI, XL9555)",
+      "description": "ESP32-S3 with XL9555, MAX98357A, SPM1423 PDM mic, MicroSD, rotary encoder",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32s3",
+        "psram-octal",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_embed_plus_v2",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-lora-pager",
+      "displayName": "LilyGO T-LoRa-Pager (480x222 ST7796 SPI, ES8311)",
+      "description": "ESP32-S3 with XL9555, ES8311, MicroSD, rotary encoder",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32s3",
+        "psram-octal",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_lora_pager",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-watch-s3",
+      "displayName": "LilyGO T-Watch-S3 (240x240 ST7789V3 SPI, FT6336U touch)",
+      "description": "ESP32-S3 with AXP2101, MAX98357A, SPM1423 PDM mic",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32s3",
+        "psram-octal",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_watch_s3",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-watch-ultra",
+      "displayName": "LilyGO T-Watch-Ultra (410x502 CO5300 QSPI AMOLED)",
+      "description": "ESP32-S3 with CST9217 touch, AXP2101, XL9555, MAX98357A, T3902 PDM mic, MicroSD",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32s3",
+        "psram-octal",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_watch_ultra",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-watch-2020-v3",
+      "displayName": "LilyGO T-Watch-2020-V3 (240x240 ST7789 SPI, FT6336 touch)",
+      "description": "ESP32 with AXP202, MAX98357A, SPM1423 PDM mic",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32",
+        "psram-quad",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_watch_2020_v3",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-watch-2019",
+      "displayName": "LilyGO T-Watch-2019 (240x240 ST7789 SPI, FT6236/FT6336 touch)",
+      "description": "ESP32 with AXP202, GPIO36 button, optional MicroSD",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32",
+        "psram-quad",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_watch_2019",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-display-p4-v1",
+      "displayName": "LilyGO T-Display-P4 V1 (DSI TFT/AMOLED, touch, ES8311)",
+      "description": "ESP32-P4 with HI8561 540x1168 TFT or RM69A10 568x1232 AMOLED over DSI",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32p4v1",
+        "psram-hex",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_display_p4_v1",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    },
+    {
+      "name": "lilygo-t-display-s3",
+      "displayName": "LilyGO T-Display-S3 (320x170 ST7789 i80)",
+      "description": "ESP32-S3 with LEDC backlight and CST816S wiring template for touch variants",
+      "inherits": [
+        "vendor-lilygo",
+        "target-esp32s3",
+        "psram-octal",
+        "flash-16mb",
+        "tier-community",
+        "stage-dev"
+      ],
+      "environment": {
+        "BSP_BOARD": "lilygo_t_display_s3",
+        "BSP_AMEND": "components/board_overlays/lilygo__lilygo_boards/amend_1"
+      }
+    }
+  ]
+}
