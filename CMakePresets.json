@@ -1928,7 +1928,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32c6",
         "BSP_BOARD": "esp32_c6_touch_amoled_2_06",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_2"
       },
       "vendor": {
         "openhasp.com": {
@@ -1959,7 +1959,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_knob_touch_amoled_1_75",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -1990,7 +1990,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_nano",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2021,7 +2021,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_nano_wifi6_db",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2052,7 +2052,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2083,7 +2083,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_db",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2114,7 +2114,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_db_poe_eth",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2145,7 +2145,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_db_touch_lcd_7c",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2161,7 +2161,7 @@
     },
     {
       "name": "esp32-p4-wifi6-touch-lcd-3-5",
-      "displayName": "ESP32-P4-WIFI6-Touch-LCD-3.5 - 0MB",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-3.5 - 16MB",
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-3-5",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-3-5",
@@ -2176,7 +2176,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_3_5",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2192,7 +2192,7 @@
     },
     {
       "name": "esp32-p4-wifi6-touch-lcd-4-3",
-      "displayName": "ESP32-P4-WIFI6-Touch-LCD-4.3 - 0MB",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-4.3 - 16MB",
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-4-3",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-4-3",
@@ -2207,7 +2207,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_4_3",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2238,7 +2238,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_4b",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2269,7 +2269,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_7b",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2285,7 +2285,7 @@
     },
     {
       "name": "esp32-p4-wifi6-touch-lcd-x",
-      "displayName": "ESP32-P4-WIFI6-Touch-LCD-X - 0MB",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-X - 16MB",
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-x",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-x",
@@ -2300,7 +2300,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_x",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2316,7 +2316,7 @@
     },
     {
       "name": "esp32-p4-wifi6-touch-lcd-xc",
-      "displayName": "ESP32-P4-WIFI6-Touch-LCD-XC - 0MB",
+      "displayName": "ESP32-P4-WIFI6-Touch-LCD-XC - 16MB",
       "binaryDir": "build/esp32-p4-wifi6-touch-lcd-xc",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-p4-wifi6-touch-lcd-xc",
@@ -2331,7 +2331,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32p4",
         "BSP_BOARD": "esp32_p4_wifi6_touch_lcd_xc",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2347,7 +2347,7 @@
     },
     {
       "name": "esp32-s31-touch-lcd-4-3c",
-      "displayName": "Waveshare ESP32-S31-Touch-LCD-4.3C - 0MB",
+      "displayName": "Waveshare ESP32-S31-Touch-LCD-4.3C - 16MB",
       "binaryDir": "build/esp32-s31-touch-lcd-4-3c",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-s31-touch-lcd-4-3c",
@@ -2362,7 +2362,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s31_touch_lcd_4_3c",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2393,7 +2393,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_amoled_1_75c",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2424,7 +2424,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_amoled_1_8",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2455,7 +2455,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_amoled_2_06",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2486,7 +2486,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_amoled_2_16",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_1"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_1"
       },
       "vendor": {
         "openhasp.com": {
@@ -2502,7 +2502,7 @@
     },
     {
       "name": "esp32-s3-touch-lcd-7",
-      "displayName": "Waveshare ESP32-S3-Touch-LCD-7 (N16R8) - 0MB",
+      "displayName": "Waveshare ESP32-S3-Touch-LCD-7 (N16R8) - 16MB",
       "binaryDir": "build/esp32-s3-touch-lcd-7",
       "cacheVariables": {
         "SDKCONFIG": "build/sdkconfig.esp32-s3-touch-lcd-7",
@@ -2517,7 +2517,7 @@
         "BSP_VENDOR": "waveshare",
         "CHIP_FAMILY": "esp32s3",
         "BSP_BOARD": "esp32_s3_touch_lcd_7",
-        "BSP_AMEND": "components/board_overlays/espressif__m5stack_boards/amend_2"
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/amend_2"
       },
       "vendor": {
         "openhasp.com": {
