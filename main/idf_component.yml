@@ -24,7 +24,7 @@ dependencies:
         version: ">=0.7.6"
     require: public
   espressif/esp_lcd_touch: '*'
-  espressif/esp_lvgl_adapter: ^0.7.4
+  espressif/esp_lvgl_adapter: ^0.8.0~1
   espressif/esp_codec_dev: ^2.0.0-beta1
   espressif/esp_new_jpeg: ^1.0.2
   espressif/freetype: '*'
@@ -34,7 +34,7 @@ dependencies:
   #   version: "^1.0.0"
   #   rules:
   #     - if: "target not in [esp32c5, esp32s31]"
-  joltwallet/littlefs: ^1.14.8
+  joltwallet/littlefs: ^1.23.4
   lvgl/lvgl: ^9.6.1
 # Manufacturer Board Configs
   espressif/esp_boards:
@@ -53,3 +53,7 @@ dependencies:
     version: '>=0.4.1'
     rules:
     - if: $BSP_VENDOR == waveshare
+  lilygo/lilygo_boards:
+    version: '>=0.1.0'
+    rules:
+    - if: $BSP_VENDOR == lilygo

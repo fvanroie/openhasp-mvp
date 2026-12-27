@@ -7,7 +7,7 @@ devices:
     version: 1.0.0
     sub_type: flash
     dependencies:
-      joltwallet/littlefs: "^1.14.8"
+      joltwallet/littlefs: "^1.23.4"
     config:
       vfs_config:
         base_path: "/littlefs"          # Matches HASP_FS_BASE_PATH
